@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Kena Saman</title>
-<meta name="claude:search" content="Kena Saman is an original low-poly 3D delivery riding game on one squeezed Singapore map: Orchard Road, City Hall and a made-up HDB neighbourhood. You race food orders, follow one-way streets, and avoid fines from traffic police and cameras to earn a COE renewal before time runs out. Fines and demerit points follow Singapore's Basic Theory of Driving handbook. Bright tropical colours with pink ticket slips. A settings page changes the speed, time limit, fines, button size, sound and graphics. Touch or keyboard, arcade driving game.">
+<meta name="claude:search" content="Kena Saman is an original low-poly 3D delivery riding game on real Singapore streets at half size: Orchard Road, City Hall and Marina Bay. You race food orders, follow one-way streets, and avoid fines from traffic police and cameras to earn a COE renewal before time runs out. Fines and demerit points follow Singapore's Basic Theory of Driving handbook. Bright tropical colours with pink ticket slips. A settings page changes the speed, time limit, fines, button size, sound and graphics. Touch or keyboard, arcade driving game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Overpass:wght@500;700&family=Overpass+Mono:wght@500;700&display=swap">
 <style>
-/* Look: a pink saman slip over a bright tropical estate. Asphalt ink, double-yellow paint, stamp red. */
+/* Look: a pink saman slip over a bright tropical city. Asphalt ink, double-yellow paint, stamp red. */
 :root{color-scheme:light;--ink:#241b2e;--yel:#ffd21c;--slip:#ffdce2;--red:#d9143a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -43,14 +43,14 @@ dt{font-weight:700}dd{margin:0}
   <h1>Kena<br>Saman</h1>
   <div class="slip">
     <p class="hd"><b>Ministry of Cannot</b><span>Notice 88-4404</span></p>
-    <h2 id="lead">One broke rider, from Orchard Road to the heartland. COE expires in 5 minutes.</h2>
+    <h2 id="lead">One broke rider, from Orchard Road to Marina Bay. COE expires in 5 minutes.</h2>
     <dl>
       <dt>Earn</dt><dd><span class="goal">$700</span>. Stop in the light to collect food, then at the next one to deliver.</dd>
-      <dt>Obey</dt><dd id="obey">Real Basic Theory fines, dearer in School and Silver Zones. 24 points: suspended.</dd>
+      <dt>Obey</dt><dd id="obey">Real Basic Theory fines, dearer in the School Zone. 24 points: suspended.</dd>
       <dt>Cheat</dt><dd>Chiong breaks the speed limit. Cameras always catch you, traffic police only if they see you.</dd>
     </dl>
     <div class="two"><button class="cta" id="go" disabled>Building the city</button><button class="alt" id="cog">Settings</button></div>
-    <small><b id="best0"></b><span id="about">Squeezed map. The HDB blocks, buildings, pay, ERP and camera spots are made up, and so are the $50 fines. Map facts © OpenStreetMap contributors.</span> <span class="keys">Keys: arrows, Shift to chiong.</span></small>
+    <small><b id="best0"></b><span id="about">Real streets, one-way roads, buildings and red light cameras, at half size. Shop names, people, pay, U-turn spots and the $50 fines are made up. Map data © OpenStreetMap contributors.</span> <span class="keys">Keys: arrows, Shift to chiong.</span></small>
   </div>
 </section>
 
@@ -147,41 +147,48 @@ dt{font-weight:700}dd{margin:0}
   <button id="bigX">Back to riding</button></div></section>
 <style>
 #settings{z-index:3;background:#241b2ecc}#settings .slip{margin:auto}
-#opts small{margin:4px 0 0}#kofi{display:grid;place-items:center;background:var(--yel);color:var(--ink);text-decoration:none;font-size:16px;text-align:center}
-fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0 0 5px;font-weight:700}
+#kofi{display:grid;place-items:center;background:var(--yel);color:var(--ink);text-decoration:none;font-size:16px;text-align:center}
+fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:700}legend i{font-style:normal;font-weight:400}summary{padding:12px 0;font-weight:700;cursor:pointer}.tick :checked+span::before{content:'\2713\a0'}.tick span{display:flex;align-items:center;justify-content:center}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{flex:1 1 auto;position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .seg span{display:grid;place-items:center;min-height:44px;padding:4px 10px;border:2px solid var(--ink);text-align:center}.seg :checked+span{background:var(--ink);color:var(--yel);font-weight:700}.seg :focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
 .two{display:flex;gap:8px}.two .cta{flex:1}.two .alt{width:auto;padding:0 14px;margin-top:12px}
 .lefty #pads,.lefty #row{flex-direction:row-reverse}.lefty .pedal{margin-left:0;margin-right:auto}.lefty #gas{margin-right:0}
 .bigb .slip{font-size:17px}.bigb .slip small{font-size:15px}.bigb #job b{font-size:22px}.bigb #job span,.bigb #cash span,.bigb #time span{font-size:16px}.bigb #say,.bigb #eye{font-size:20px}.bigb #spd span b{font-size:26px}.bigb #spd i,.bigb #lic{font-size:15px}
 .bigb #steer{height:112px;border-radius:56px}.bigb #knob{top:24px}.bigb .pedal{width:88px;height:88px;border-radius:44px}.bigb #gas{width:124px;height:124px;border-radius:62px;font-size:34px}.bigb #chi{width:124px;height:62px;border-radius:31px;font-size:19px}
-@media (max-height:460px){.bigb #side{position:relative}.bigb #lic{position:absolute;right:82px;top:0;padding:4px 8px;white-space:nowrap}.bigb #steer{height:88px;border-radius:44px}.bigb #knob{top:12px}.bigb .pedal{width:72px;height:72px}.bigb #gas{width:100px;height:100px;border-radius:50px;font-size:28px}.bigb #chi{width:100px;height:46px;border-radius:23px;font-size:18px}}
+@media (max-height:460px){#side{position:relative}#lic{position:absolute;right:82px;top:0;padding:4px 8px;white-space:nowrap}.bigb #steer{height:88px;border-radius:44px}.bigb #knob{top:12px}.bigb .pedal{width:72px;height:72px}.bigb #gas{width:100px;height:100px;border-radius:50px;font-size:28px}.bigb #chi{width:100px;height:46px;border-radius:23px;font-size:18px}
+  #cash,#time{padding:5px 12px}#job{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:4px 12px}#job b{order:-1;flex-basis:100%}#job>:last-child{flex-basis:100%}}
+/* small phones: smaller pedals, so the steering stays wide enough to use */
+@media (max-width:350px){.pedal{width:62px;height:62px}#gas{width:86px;height:86px}.bigb .pedal{width:60px;height:60px;font-size:13px}.bigb #gas{width:94px;height:94px;font-size:28px}.bigb #chi{width:94px;height:52px}}
+@media (min-width:351px) and (max-width:385px){.bigb .pedal{width:72px;height:72px}.bigb #gas{width:108px;height:108px;font-size:30px}.bigb #chi{width:108px;height:56px}}
+#money{white-space:nowrap}
 </style>
 <section id="settings" hidden><div class="slip"><p class="hd"><b>Ministry of Cannot</b><span>Settings</span></p><div id="opts" style="margin-top:12px"></div>
   <a class="cta" id="kofi" target="_blank" rel="noopener" hidden>Buy me a coffee on Ko-fi</a>
-  <button class="cta" id="setX">Done</button><button class="alt" id="setR">Reset settings</button></div></section>
+  <button class="cta" id="setX">Done</button></div></section>
 <section id="over" hidden><div class="slip"><p class="hd"><b>Ministry of Cannot</b><span>Final statement</span></p><h2 id="oT"></h2><p id="oS" style="margin:0"></p><ul id="oL"></ul><p id="oR"></p><button class="cta" id="again">Ride again</button><button class="alt" id="brag">Copy result to share</button><textarea id="bragT" readonly hidden aria-label="Your result to copy"></textarea><small id="oB"></small></div></section>
 
 <script type="module">
 await new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,300)});  // let the start screen appear first
 /* ---------- settings: key, label, choices, default, hint ---------- */
-const KOFI='';  // put the Ko-fi page link here, such as https://ko-fi.com/name, and the button appears in Settings
+const KOFI='https://ko-fi.com/limkopi_';  // Luke's Ko-fi page. Make this '' to hide the button in Settings, for example in a copy for clients
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,OPT=[
-  ['pace','Game speed',[[.7,'Slow'],[1,'Normal'],[1.2,'Fast']],1],
-  ['time','Time limit',[[300,'5 min'],[600,'10 min'],[0,'No limit']],300,'Used from the next ride.'],
-  ['strict','Fines',[[0,'Only if caught'],[1,'Every offence']],0,'Every offence is best for learning the rules.'],
-  ['steer','Steering',[[.7,'Gentle'],[1,'Normal'],[1.35,'Sharp']],1],
-  ['size','Buttons and text',[[0,'Normal'],[1,'Big']],0],
-  ['hand','Go button',[['l','Left side'],['r','Right side']],'r'],
-  ['sound','Sound',[[1,'On'],[0,'Off']],1],
-  ...(navigator.vibrate?[['buzz','Vibration',[[1,'On'],[0,'Off']],1]]:[]),
-  ['flash','Flashes and shaking',[[1,'On'],[0,'Off']],calm?0:1],
-  ['gfx','Graphics',[['auto','Automatic'],['fast','Fastest'],['sharp','Sharpest']],'auto','Pick Fastest if the game feels jerky.']],SET={};
+  // key, name, choices, default, short note, and where it goes: '' on top, 'tick' for on or off, 'more' under More settings
+  ['from','Start at',[['orchard','Orchard'],['city','City Hall'],['bay','Marina Bay']],'orchard','(next ride)'],
+  ['time','Time limit',[[300,'5 min'],[600,'10 min'],[0,'No limit']],300,'(next ride)'],
+  ['pace','Speed',[[.7,'Slow'],[1,'Normal'],[1.2,'Fast']],1],
+  ['strict','Fines',[[0,'If caught'],[1,'Every time']],0],
+  ['sound','Sound',[[1],[0]],1,'','tick'],
+  ...(navigator.vibrate?[['buzz','Vibration',[[1],[0]],1,'','tick']]:[]),
+  ['size','Big buttons',[[0],[1]],0,'','tick'],
+  ['steer','Steering',[[.7,'Gentle'],[1,'Normal'],[1.35,'Sharp']],1,'','more'],
+  ['hand','Go button',[['l','Left'],['r','Right']],'r','','more'],
+  ['flash','Flashes and shaking',[[1,'On'],[0,'Off']],calm?0:1,'','more'],
+  ['gfx','Graphics',[['auto','Auto'],['fast','Fastest'],['sharp','Sharpest']],'auto','(Fastest if it feels jerky)','more']],SET={};
 {let d={};try{d=JSON.parse(localStorage.getItem('kenasaman.set')||'null')||{gfx:localStorage.getItem('kenasaman.gfx')}}catch{}
   for(const[k,,c,v]of OPT)SET[k]=c.some(q=>q[0]===d[k])?d[k]:v}
 
 /* ---------- tuning: change the feel of the game here ---------- */
-const RUN=300,GOAL=1000,SIGHT=17,ERP=5,REPAIR=50,KMH=2.2,LIMIT=24;
+const RUN=300,GOAL=1000,SIGHT=17,ERP=2,REPAIR=50,KMH=2.2,LIMIT=24;
 /* key: [offence, fine, demerit points, 1 = dearer in a school or silver zone, tip, handbook page].
    Penalties are the light-vehicle ones in the Basic Theory of Driving handbook (updated 2 Jan 2026), printed pages 6-7.
    School and silver zones add $100 and 2 points, up to $500 (page 76). 24 points means suspension (page 7).
@@ -207,7 +214,7 @@ const LAW={
   plaza:['Riding through a plaza',50,0,0,'City rule, made up for this game.',0],
   grass:['Riding on the grass',50,0,0,'City rule, made up for this game.',0]};
 
-const $=i=>document.getElementById(i),{sin,cos,abs,min,max,hypot,floor,round,random,exp,atan2,PI}=Math,TAU=PI*2;
+const $=i=>document.getElementById(i),{sin,cos,abs,min,max,hypot,floor,ceil,sqrt,round,random,exp,atan2,PI}=Math,TAU=PI*2;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,pick=a=>a[floor(random()*a.length)];
 const wrap=a=>{while(a>PI)a-=TAU;while(a<-PI)a+=TAU;return a};
 const cash=n=>(round(n)<0?'\u2212$':'$')+abs(round(n)).toLocaleString('en-SG');
@@ -339,7 +346,7 @@ function blob(x,y,z,rx,ry,rz,c,m=8,J=3,n=7){const k=hex(c),P=(i,j)=>{i%=n;const 
 function gable(x,y,z,w,h,d,c){const k=hex(c),A=[x-w/2,y,z+d/2],B=[x+w/2,y,z+d/2],C=[x+w/2,y+h,z],D=[x-w/2,y+h,z],E=[x+w/2,y,z-d/2],F=[x-w/2,y,z-d/2];quad(A,B,C,D,k,0);quad(E,F,D,C,k,0);tri(B,E,C,k,0);tri(F,A,D,k,0)}
 /* f: 0 faces +z, 1 -z, 2 +x, 3 -x */
 function board(t,x,y,z,w,h,f,bg,fg=0xffffff){let i=SG.findIndex(s=>s.t===t);if(i<0)i=SG.push({t,w,h,bg,fg})-1;
-  const u=(i%4)/4,v=floor(i/4)/30,X=[1,-1,0,0][f]*w/2,Z=[0,0,-1,1][f]*w/2,a=[u,v+1/30,0],b=[u+1/4,v+1/30,0],c=[u+1/4,v,0],d=[u,v,0];
+  const u=(i%4)/4,v=floor(i/4)/40,X=[1,-1,0,0][f]*w/2,Z=[0,0,-1,1][f]*w/2,a=[u,v+1/40,0],b=[u+1/4,v+1/40,0],c=[u+1/4,v,0],d=[u,v,0];
   quad([x-X,y-h/2,z-Z],[x+X,y-h/2,z+Z],[x+X,y+h/2,z+Z],[x-X,y+h/2,z-Z],a,9,b,c,d)}
 const solid=(x,z,w,d,b=99,a=0)=>COL.push({x,z,w:w/2,d:d/2,a,b,c:1,s:0});
 const bld=(x,y,z,w,h,d,c,m)=>{box(x,y,z,w,h,d,c,m);solid(x,z,w,d,y+h,y)};
@@ -351,56 +358,164 @@ function mesh(fn,mode=gl.TRIANGLES){V=[];fn();return upload(new Float32Array(V),
 function upload(data,mode=gl.TRIANGLES){const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
   [3,3,3,1].reduce((o,n,i)=>(gl.enableVertexAttribArray(i),gl.vertexAttribPointer(i,n,gl.FLOAT,false,40,o),o+n*4),0);return{a,n:data.length/10,mode}}
 
-/* ---------- the map: Orchard Road, City Hall and the HDB blocks ----------
-   Road order, one-way directions and station positions follow OpenStreetMap, LTA and Wikipedia pages (checked 30 Dec 2026).
-   Distances are squeezed to 38%, small streets are left out, and side streets I could not confirm are two-way.
-   Points are metres east and south of 1.2970 N, 103.8440 E. */
-const SQ=.38,N={},E=[],ARMS=[],ux=x=>(x+60)*SQ,uz=z=>(z+150)*SQ;
-/* the made-up HDB blocks north of Bras Basah: 5 by 5 roads around OX,OZ, in game units. IX and IZ turn those into metres */
-const GR=[-132,-66,0,66,132],BX=[-99,-34.5,34.5,99],BZ=[-99,-33,33,99],EN=(i,j)=>'e'+i+j,OX=426,OZ=-214,IX=x=>(OX+x)/SQ-60,IZ=z=>(OZ+z)/SQ-150;
-for(const[id,x,z,sig]of[['SC',-1200,-1110,0],['OR0',-1570,-990,0],['OR1',-1310,-850,1],['OR2',-1010,-690,0],['OR3',-740,-540,1],['OR4',-385,-415,1],['OR5',-70,-345,1],
-  ['BB1',560,-85,1],['BB2',925,118,1],['BB3',1060,192,1],['BB4',1226,283,1],['BB5',1365,357,1],['ST5',1235,555,1],['ST4',1090,478,1],['ST3',938,388,1],['ST2',802,312,1],['ST1',655,215,0],
-  ['PN2',-105,-205,1],['PN3',-405,-295,0],['SM1',-850,-415,0],['OB1',-1085,-530,0],['PT1',-1345,-645,1],['PT2',-1500,-330,0],['RV2',-600,285,0],['RV1',-50,535,1],
-  ['HL2',505,690,1],['HL1',690,468,1],['NB1',818,532,0],['NB2',640,742,0],['SA3',800,815,0],...GR.flatMap((x,i)=>GR.map((z,j)=>[EN(i,j),IX(x),IZ(z),i===2?1:0]))])N[id]={id,x:ux(x),z:uz(z),sig,arms:[],r:9};
-// name, half width, one-way, km/h, path (junctions, or bends in metres)
-for(const[name,hw,one,lim,way]of[
-  ['Scotts Rd',8,0,50,['SC','OR1']],['Paterson Rd',8,0,50,['OR1','PT1','PT2']],['Orchard Rd',8.5,1,50,['OR0','OR1','OR2','OR3','OR4','OR5',[330,-215],'BB1']],
-  ['Bras Basah Rd',8.5,1,50,['BB1','BB2','BB3','BB4','BB5']],['Nicoll Hwy',8,0,50,['e44',[1470,170],'BB5','ST5']],['Stamford Rd',7.5,1,50,['ST5','ST4','ST3','ST2','ST1',[578,60],'BB1']],
-  ['Fort Canning Tunnel',6.5,1,50,['ST1',[480,120],[300,0],[90,-130],'PN2']],['Penang Rd',6.5,1,50,['PN2','PN3']],['Somerset Rd',6.5,1,50,['PN3',[-545,-358],'SM1']],
-  ['Orchard Blvd',6.5,1,50,['SM1','OB1','PT1']],['Grange Rd',6,0,50,['OR3','SM1',[-1150,-330],'PT2']],['Orchard Turn',6,0,50,['OR2','OB1']],['Killiney Rd',6,0,50,['OR4','PN3','RV2']],
-  ['Clemenceau Ave',8,0,60,['OR5','PN2',[-95,150],'RV1']],['River Valley Rd',6,0,50,['RV2','RV1',[250,640],'HL2']],['Hill St',8,0,60,['ST2','HL1','HL2']],['Victoria St',6.5,0,50,['BB2','ST2']],
-  ['North Bridge Rd',7.5,1,50,['BB3','ST3','NB1','NB2']],['Coleman St',6,0,50,['HL1','NB1']],['High St',6,0,50,['HL2','NB2','SA3']],["St Andrew's Rd",6.5,0,50,['SA3','ST4']],['Beach Rd',6.5,0,50,['ST4','BB4']],
-  // made up: the roads that join the HDB blocks to the city, then the roads between the blocks
-  ['Balik Kampung Rd',6.5,0,50,['BB1','e04']],['North Bridge Rd',7.5,1,50,['e24','BB3']],...GR.map((_,j)=>['Lorong '+(j+1),6,0,50,GR.map((_,i)=>EN(i,j))]),...['Kiasu Ave','Lobang Ave','Chiong Ave','Shiok Ave','Huat Ave'].map((n,i)=>[n,i===2?9:6,0,i===2?70:50,GR.map((_,j)=>EN(i,j))])]){
-  let a,p=[];for(const q of way){const n=N[q],v=n?[n.x,n.z]:[ux(q[0]),uz(q[1])];p.push(v);if(!n)continue;
-    if(a){let s=0;const g=p.slice(1).map((c,i)=>{const b=p[i],l=hypot(c[0]-b[0],c[1]-b[1]),o={x:b[0],z:b[1],dx:(c[0]-b[0])/l,dz:(c[1]-b[1])/l,l,s};s+=l;return o}),z=g[g.length-1],e={i:E.length,a,b:q,name,hw,one,lim,g,len:s,tun:/Tunnel/.test(name),est:/^e\d/.test(a)&&/^e\d/.test(q)};
+/* ---------- the map: Tanglin and Orchard, City Hall, Marina Bay ----------
+   Streets, one-way directions, speed limits, traffic lights, ERP gantries, parks, shoreline, and the place, size, angle and height
+   of the buildings: OpenStreetMap contributors (openstreetmap.org/copyright), read on 30 Dec 2026.
+   Red light cameras and the speed laser stretch: Singapore Police Force lists, July 2026.
+   Distances are halved and roads are wider than life. Small lanes and tunnels are left out, and a few complicated junctions are made simpler.
+   Points are metres east and south of 1.2969 N, 103.84315 E. */
+const SQ=.5,N={},E=[],ARMS=[],ux=x=>(x+60)*SQ,uz=z=>(z+150)*SQ;
+const pairs=a=>a.reduce((o,v,i)=>(i&1?o[o.length-1].push(uz(v)):o.push([ux(v)]),o),[]);
+// junctions: id,x,z and 1 for traffic lights
+for(const t of '0,-2179,-783 1,-1998,-962 2,-1947,-860 3,-1886,-724,1 4,-1714,-1130,1 5,-1621,-1093,1 6,-1517,-521 7,-1464,-262,1 8,-1397,-305 9,-1379,-775,1 10,-1317,-1130 11,-1266,-905,1 12,-1224,-666,1 13,-1197,-1026 14,-1143,-594 15,-1088,-1260,1 16,-891,-377,1 17,-861,-506 18,-797,117 19,-795,-649,1 20,-741,-438,1 21,-682,-921 22,-642,117,1 23,-634,-308 24,-631,-558,1 25,-599,-685 26,-538,-77 27,-394,-258,1 28,-329,-351,1 29,-294,108 30,-276,-425,1 31,-258,-29 32,-207,-546,1 33,-202,-239,1 34,-168,-322,1 35,-17,-262 36,-12,-344,1 37,-4,382 38,7,-443,1 39,63,429,1 40,89,172 41,96,15 42,160,-286 43,311,-879 44,480,-177,1 45,574,747,1 46,616,-63,1 47,619,-186,1 48,636,655,1 49,709,-116,1 50,711,-306 51,716,486,1 52,764,741,1 53,765,-519,1 54,774,160 55,799,-44,1 56,828,267,1 57,870,568,1 58,884,24,1 59,921,841 60,948,-390,1 61,980,101,1 62,990,366,1 63,1031,-325,1 64,1108,196,1 65,1119,-253,1 66,1165,475,1 67,1213,-177,1 68,1288,334,1 69,1312,610,1 70,1323,-87,1 71,1419,417,1 72,1466,45,1 73,1585,151,1 74,-762,-748 75,-1076,-676 76,-976,-748,1 77,-884,-1255 78,262,-398 79,92,-199,1 80,1187,1154,1 81,1595,518 82,1973,616,1 83,1979,811,1 84,1558,1995,1 85,1687,365 86,2210,656,1 87,880,1786,1 88,798,1735,1 89,1080,1432 90,1150,1734,1 91,1385,1885,1 92,1274,2058,1 93,1036,1903,1 94,908,1585,1 95,1447,2167,1 96,983,1627'.split(' ')){const[id,x,z,sig]=t.split(',');N[id]={id,x:ux(+x),z:uz(+z),sig:+sig||0,arms:[],r:9}}
+// name|half width|one-way|km/h|path: junction ids, or x,z for a bend
+for(const l of `St Thomas Walk|6|0|50|18 -853,-115 -840,-121 -683,-61 22
+River Valley Rd|7.5|0|50|18 -669,139 22 -591,143 29 -251,112 -214,136 -112,306 37 39 462,710 45
+Paterson Rd|8|0|50|11 9 6
+Orchard Blvd|7.5|1|50|16 -977,-427 14 12 9 -1534,-850 -1676,-854 -1769,-819 3
+Orchard Link|7|1|50|16 17 19
+Grange Rd|7.5|0|50|16 -1016,-329 8 7
+Tomlinson Rd|7|0|50|3 2
+Orchard Rd|8.5|1|50|4 5 11 76 19 24 -473,-486 30 -134,-381 36 42 463,-198 44
+Paterson Hill|7.5|0|50|7 -1532,-421 6
+Paterson Rd|8|1|50|8 -1450,-440 6
+Tomlinson Rd|7|1|50|2 1
+Cuscaden Rd|7|0|50|2 -2053,-791 0
+Cuscaden Rd|7|0|50|2 -1659,-1017 5
+Tanglin Rd|7.5|1|50|1 -1758,-1122 4
+Claymore Rd|6|0|50|5 -1549,-1202 -1512,-1223 10
+Claymore Hill|6|1|50|10 -1333,-1097 13
+Prinsep St|7.5|1|50|46 47 50
+Orchard Rd|8.5|1|50|46 44
+Fort Canning Rd|6.5|1|50|46 388,-70 270,-47 205,-19 41
+Hill St|8.5|0|60|45 48 51 56
+Bras Basah Rd|8.5|1|50|44 545,-203 47 49 55 58 61 64 68 71
+Oxley Rise|6.5|1|50|41 30,30 -14,-21 -97,-187 33
+Clemenceau Ave|8.5|0|60|39 109,324 40 41 79
+Oxley Rd|6|0|50|31 29
+Oxley Rd|6|0|50|31 33 34
+Lloyd Rd|6|0|50|31 -364,-23 26
+Killiney Rd|6.5|0|50|22 26 27 28
+Devonshire Rd|6|0|50|26 23
+Tank Rd|6|1|50|40 18,258 37
+Grange Rd|7.5|1|50|24 20 16
+Kramat Rd|6|1|50|38 -32,-492 32
+Buyong Rd|7|0|50|38 36
+Buyong Rd|7|1|50|35 36
+Penang Rd|7.5|1|50|44 424,-119 378,-105 79 35 34 28
+Koek Rd|6|1|50|32 -233,-541 30
+Eber Rd|6.5|1|50|33 -293,-267 27
+Wilkie Rd|6|1|50|43 370,-776 530,-650 690,-586 53
+Exeter Rd|6.5|1|50|27 23
+Killiney Rd|6.5|1|50|30 28
+Devonshire Rd|6|1|50|23 -800,-325 16
+Cairnhill Rd|6.5|1|50|21 -668,-846 -604,-760 25 -600,-617 24
+Somerset Rd|7|1|50|28 20
+Nicoll Hwy|9|0|70|69 71 73
+Stamford Rd|7.5|1|50|69 66 62 56 54 778,117 717,66 46
+Victoria St|8.5|0|60|56 61 67
+High St|6.5|1|50|48 52
+Bencoolen St|6.5|1|50|60 49 46
+Beach Rd|8|1|50|66 68
+Beach Rd|8|0|50|72 68
+Middle Rd|8|0|50|72 73
+Middle Rd|8|0|50|72 70 67 65 63 60 53
+Queen St|6.5|1|50|54 58 65
+Coleman St|6.5|1|50|57 51
+North Bridge Rd|7.5|1|30|62 57 52
+North Bridge Rd|7.5|1|50|70 64 62
+Waterloo St|6.5|0|50|55 63
+Parliament Place|6|1|50|52 59
+Selegie Rd|7.5|1|50|50 53
+Scotts Rd|8.5|0|50|11 13 15
+Sophia Rd|6|1|50|53 581,-544 416,-597 313,-687 258,-769 43
+St Andrew's Rd|7|1|50|59 1124,499 66
+Bideford Rd|6.5|1|50|19 -804,-676 74 21
+Bideford Rd|6.5|0|50|74 25
+Orchard Turn|6.5|0|50|12 -1158,-741 75 17
+Orchard Turn|6.5|1|50|75 14
+Penang Lane|6|1|50|42 177,-250 79
+Mount Elizabeth|6|0|50|76 -940,-820 -868,-803 -838,-818 -806,-900 -800,-990 -826,-1163 77
+Handy Rd|6|0|50|44 483,-215 462,-262 400,-288 330,-335 78
+Esplanade Dr|9|0|70|69 1266,753 80
+Raffles Blvd|8|1|50|71 81 1743,596 82 2145,625 86
+Temasek Ave|7.5|0|50|83 82
+Temasek Ave|7.5|1|50|82 1961,393 1943,351 1863,303 1819,301 1748,321 85
+Temasek Blvd|7.5|1|50|85 81
+Raffles Ave|8|1|50|86 2146,817 83 1528,782 69
+Bayfront Ave|8.5|0|50|83 1967,1251 1938,1379 84 95
+Fullerton Rd|8.5|0|60|80 89
+Collyer Quay|8|1|60|94 985,1530 89 1072,1518 96
+Raffles Quay|8|1|60|96 87
+Robinson Rd|8|1|50|88 94
+Cross St|7.5|1|50|87 88
+Marina Blvd|8|1|50|96 90 91 84
+Marina Way|6.5|1|50|92 91
+Marina View|6.5|1|50|93 90
+Central Blvd|8|1|50|95 92 93 87`.split('\n')){const[name,w,o,k,way]=l.split('|'),hw=+w,one=+o,lim=+k;
+  let a,p=[];for(const q of way.split(' ')){const n=N[q],c=q.split(','),v=n?[n.x,n.z]:[ux(+c[0]),uz(+c[1])];p.push(v);if(!n)continue;
+    if(a){let s=0;const g=p.slice(1).map((c,i)=>{const b=p[i],l=hypot(c[0]-b[0],c[1]-b[1]),o={x:b[0],z:b[1],dx:(c[0]-b[0])/l,dz:(c[1]-b[1])/l,l,s};s+=l;return o}),z=g[g.length-1],e={i:E.length,a,b:q,name,hw,one,lim,g,len:s};
       E.push(e);N[a].arms.push({e,end:0,dx:g[0].dx,dz:g[0].dz});n.arms.push({e,end:1,dx:-z.dx,dz:-z.dz})}
     a=q;p=[v]}}
-for(const[a,b,n]of[['e11','e21','School zone'],['e02','e12','Silver zone']])Object.assign(E.find(e=>e.a===a&&e.b===b),{zone:n,lim:40});
 for(const n of Object.values(N)){const M=n.arms;let r=0;for(const p of M)for(const q of M)if(p!==q){const c=p.dx*q.dx+p.dz*q.dz,k=abs(p.dx*q.dz-p.dz*q.dx);if(k>.35||c>0)r=max(r,(p.e.hw*c+q.e.hw)/max(k,.3))}
+  n.join=M.length===2&&M[0].e.one===M[1].e.one;  // two like roads end to end: not a real junction
   n.r=M.length<2?3:clamp(r+1.5,8,24);
-  for(const p of M){const t=p.end?'b':'a';p.e['r'+t]=n.r;p.e['g'+t]=abs(p.dx*M[0].dx+p.dz*M[0].dz)>.7?0:1;const k=p.e['k'+t]=n.sig?2:M.length>2&&!p.e.tun&&(p.e.i+p.end)%2===0?1:0;
-    if(k===1)ARMS.push({x:n.x+p.dx*(n.r+2.9),z:n.z+p.dz*(n.r+2.9),dx:p.dx,dz:p.dz,hw:p.e.hw,est:p.e.est})}}
+  for(const p of M){const t=p.end?'b':'a';p.e['r'+t]=n.r;p.e['g'+t]=abs(p.dx*M[0].dx+p.dz*M[0].dz)>.7?0:1;const k=p.e['k'+t]=n.sig?2:M.length>2&&(p.e.i+p.end)%2===0?1:0;
+    if(k===1)ARMS.push({x:n.x+p.dx*(n.r+2.9),z:n.z+p.dz*(n.r+2.9),dx:p.dx,dz:p.dz,hw:p.e.hw})}}
 /* point and direction at distance s along road e; left of travel is (dz,-dx) */
 const on=(e,s)=>{let g=e.g[0];for(const q of e.g)if(s>=q.s)g=q;const t=s-g.s;return{x:g.x+g.dx*t,z:g.z+g.dz*t,dx:g.dx,dz:g.dz}};
-/* what is under a point: nearest road, distance along it, offset to its left, and junction */
-function surf(x,z){let b,B=1e9;for(const e of E)for(const g of e.g){const ax=x-g.x,az=z-g.z,t=clamp(ax*g.dx+az*g.dz,0,g.l),d=hypot(ax-g.dx*t,az-g.dz*t)-e.hw;if(d<B){B=d;b={e,s:g.s+t,x:ax*g.dz-az*g.dx,dx:g.dx,dz:g.dz}}}
+/* what is under a point: nearest road, distance along it, offset to its left, and junction. Each 50 by 50 square keeps the few road pieces that can be nearest */
+const CELL=new Map();function near(x,z){const i=floor(x/50),j=floor(z/50),k=i*9999+j;let c=CELL.get(k);if(!c){const X=i*50+25,Z=j*50+25,L=[];let m=1e9;for(const e of E)for(const g of e.g){const ax=X-g.x,az=Z-g.z,t=clamp(ax*g.dx+az*g.dz,0,g.l),d=hypot(ax-g.dx*t,az-g.dz*t)-e.hw;L.push([d,e,g]);m=min(m,d)}CELL.set(k,c=L.filter(q=>q[0]<=m+71))}return c}
+function surf(x,z){let b,B=1e9;for(const[,e,g]of near(x,z)){const ax=x-g.x,az=z-g.z,t=clamp(ax*g.dx+az*g.dz,0,g.l),d=hypot(ax-g.dx*t,az-g.dz*t)-e.hw;if(d<B){B=d;b={e,s:g.s+t,x:ax*g.dz-az*g.dx,dx:g.dx,dz:g.dz}}}
   const e=b.e,a=b.s<e.len/2,n=N[a?e.a:e.b];b.end=a?0:1;b.dj=a?b.s-e.ra:e.len-e.rb-b.s;b.d=B;b.n=n;b.jn=b.dj<0&&n.arms.length>1;b.road=B<0||hypot(x-n.x,z-n.z)<n.r*.9;b.pave=B<3.2;return b}
 const spot=(a,b,f)=>{const e=E.find(e=>e.a===a&&e.b===b);return{e,s:e.ra+(e.len-e.ra-e.rb)*f}};
-// not from the real map: where I put ERP gantries, speed cameras and legal U-turn points
-const START=['OR3','OR4',.3],BIGRD=/^(Orchard Rd|Chiong Ave)$/,MB=[ux(-1620),uz(-1160),ux(1420),uz(900)];
-const ERPS=[spot('OR1','OR2',.55),spot('BB3','ST3',.5),spot('e22','e23',.5),spot('e20','e21',.5)],CAMS=[spot('OR3','OR4',.75),spot('BB1','BB2',.62),spot('HL1','HL2',.5),spot('PN2','RV1',.45),spot('RV1','HL2',.6),spot('OB1','PT1',.5),spot('e21','e22',.55),spot('e23','e24',.5),spot('e11','e21',.62),spot('e02','e12',.62),spot('e23','e33',.55),spot('e32','e33',.5)],
-  UTURN=[spot('SC','OR1',.12),spot('e44','BB5',.55),spot('RV2','RV1',.5),spot('SM1','PT2',.6),spot('PT1','PT2',.6),spot('e13','e23',.5),spot('e32','e42',.5),spot('e01','e11',.5),spot('e21','e31',.5)];
-const RLC=['OR1','OR5','BB2','ST4','RV1','HL1','e21','e23'];  // junctions with a red light camera, made up too
+/* the nearest point on a road to a real place given in metres */
+const snap=(x,z)=>{const q=surf(ux(x),uz(z)),e=q.e;return{e,s:clamp(q.s,e.ra+6,e.len-e.rb-6),g:e.one||q.x>=0?1:-1}};
+const START={orchard:['24','30',.35],city:['59','66',.4],bay:['69','80',.62]},BIGRD=/^Orchard Rd$/;
+// real: the ERP gantries on these roads, and the stretch of Nicoll Highway where police use a speed laser
+const ERPS=[[-913,-411],[-1174,-729],[-1205,-869],[355,-96],[70,-97],[535,-127],[545,-203],[85,436],[-197,-265],[4,-406],[-370,-295],[-130,-522]].map(p=>snap(...p)),CAMS=[snap(1495,285)];
+// real: red light cameras, as junction and the road each one watches
+const RLC=[['36','38'],['3','9'],['7','6'],['61','56']].map(([n,f])=>{const e=E.find(e=>e.b===n&&e.a===f||!e.one&&e.a===n&&e.b===f),d=e.b===n?1:-1;return{e,n:N[n],d,s:d>0?e.len-e.rb-3:e.ra+3}});
+// made up: the U-turn spots
+const UTURN=[[-1190,-1105],[-1420,-560],[-1190,-335],[-1640,-1030],[-490,155],[210,540],[100,90],[1096,-38],[1394,-21],[1240,880],[1960,1090],[1740,1700]].map(p=>snap(...p));
+Object.assign(snap(330,-690).e,{zone:'School zone',lim:40});  // real: the primary school between Sophia Road and Wilkie Road
 const hull=P=>{P=[...P].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const h=L=>{const o=[];for(const p of L){while(o.length>1&&(o[o.length-1][0]-o[o.length-2][0])*(p[1]-o[o.length-2][1])-(o[o.length-1][1]-o[o.length-2][1])*(p[0]-o[o.length-2][0])<=0)o.pop();o.push(p)}o.pop();return o};return[...h(P),...h(P.reverse())]};
-const PARK=([[[-330,-475],[20,-395],[190,-350],[230,-700],[-420,-760]],[[-25,-95],[110,-10],[300,110],[470,215],[600,325],[625,430],[480,615],[250,575],[10,475],[-35,200]],[[620,0],[770,85],[735,185],[655,140]],
-  [[955,440],[1040,490],[895,655],[855,565]],[[1105,545],[1215,600],[1010,900],[870,830]],[[1130,470],[1230,325],[1335,385],[1230,520]],[[272,-1140],[1461,-1140],[1461,218],[272,-400]]]).map(p=>hull(p.map(([x,z])=>[ux(x),uz(z)])));
+const PARK=[
+  ["Istana",-210,-1065,-137,-1205,120,-1419,196,-1388,330,-1205,356,-1068,293,-699,127,-313,8,-356,-187,-677],
+  ["Fort Canning Park",79,427,106,130,190,9,408,-66,650,-26,712,78,665,559,616,647,465,699],
+  ["",-1386,-693,-1342,-729,-1161,-577,-1068,-433,-1086,-343,-1281,-332],
+  ["The Padang",970,798,1100,559,1155,543,1225,580,1074,857],
+  ["Mount Emily Park",379,-837,461,-981,568,-910,592,-876,587,-772,556,-725],
+  ["Dhoby Ghaut Green",163,-176,193,-265,470,-179,470,-162,411,-119,374,-114],
+  ["War Memorial Park",1208,483,1287,358,1373,412,1375,449,1314,545,1288,554],
+  ["",-86,740,-74,714,44,676,72,674,97,690,92,757,24,798,-30,782],
+  ["Istana Park",-19,-292,-13,-329,157,-276,171,-258,143,-194,70,-227],
+  ["",-913,-279,-896,-338,-855,-341,-809,-232,-845,-180,-893,-191],
+  ["",-289,-379,-270,-406,-151,-367,-176,-327,-262,-344],
+  ["",315,-279,335,-318,454,-253,470,-209,416,-214],
+  ["",1280,2077,1133,2299,1280,2392,1419,2171],
+  ["The Lawn",1216,1790,1124,1936,1051,1887,1144,1745],
+  ["",988,1993,894,2141,948,2183,1051,2034],
+  ["",1120,1976,1085,2030,1226,2114,1253,2062],
+  ["The Promontory",1178,1638,1150,1681,1271,1759,1299,1716,1266,1634],
+  ["Merlion Park",1300,1101,1282,1086,1221,1108,1213,1145,1248,1159,1278,1137],
+  ["Empress Lawn",936,1008,996,1050,1034,1034,993,941,962,977],
+  ["Youth Olympic Park",1958,906,1923,906,1891,860,1904,821,1960,833],
+  ["",949,540,894,563,1021,636,1014,571],
+  ["",1853,1888,1879,1902,1834,1978,1831,2068,1803,2133,1730,2088],
+  ["Esplanade Park",1252,612,1282,650,1228,862,1120,905,1094,872],
+  ["Gardens by the Bay",2010,1480,2290,1440,2520,1540,2640,1800,2500,2060,2000,2110,1790,2000]].map(([n,...p])=>Object.assign(hull(pairs(p)),{n}));
 const within=(h,x,z)=>h.every((p,i)=>{const q=h[(i+1)%h.length];return(q[0]-p[0])*(z-p[1])-(q[1]-p[1])*(x-p[0])>=0});
+/* Marina Bay and the river mouth. inSea: is a point in the water. ears: cut the shape into triangles to draw it */
+const SEA=pairs([2452,1311,1820,1116,1744,1153,1744,1336,1687,1384,1615,1536,1520,1613,1506,1645,1533,1662,1416,1838,1277,1763,1308,1715,1271,1627,1189,1622,1189,1544,1157,1451,1199,1459,1202,1411,1152,1407,1162,1332,1202,1320,1278,1137,1259,1098,1159,1062,1036,1183,921,1240,794,1214,706,1081,685,891,590,781,719,861,946,1143,1015,1116,1175,883,1257,883,1433,912,1576,897,1649,1000,1740,1026,1896,1018,1902,911,2349,930,2402,894,2434,777,2950,700,2950,1560].map(Number));if(SEA.reduce((a,p,i)=>{const q=SEA[(i+1)%SEA.length];return a+p[0]*q[1]-q[0]*p[1]},0)<0)SEA.reverse();
+const inSea=(x,z)=>{let c=false;SEA.forEach((a,i)=>{const b=SEA[(i+1)%SEA.length];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c});return c};
+const ears=P=>{const I=P.map(p=>p),T=[];for(let go=1;I.length>3&&go;){go=0;for(let k=0;k<I.length;k++){const n=I.length,a=I[(k+n-1)%n],b=I[k],c=I[(k+1)%n];if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<=0||I.some(p=>p!==a&&p!==b&&p!==c&&within([a,b,c],p[0],p[1])))continue;T.push([a,b,c]);I.splice(k,1);go=1;break}}T.push(I);return T};
 
 /* ---------- things to build ---------- */
 let sd=23;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,any=a=>a[floor(rnd()*a.length)];
 const LEAF=[0x4f9440,0x5da344,0x43863f,0x6dac49],SKIN=[0xe8b48c,0xc98a5e,0x9a6243,0xf0c6a0],TEE=[0xe4604a,0x2f7f9e,0xf2b632,0x6c5ab8,0xffffff,0x3f9b6c],HUE=[0xe8614a,0x2b84a6,0xe6a21f,0xc0477a,0x3c9f70,0x7a5fc7];
 function tree(x,z,s=1){const c=any(LEAF);cyl(x,0,z,.32*s,.2*s,3.7*s,5,0x7a5c45);blob(x,4.7*s,z,2.9*s,1.5*s,2.9*s,c);blob(x+1.1*s,5.6*s,z-.6*s,1.9*s,1.2*s,1.9*s,c+0x0a0f06);solid(x,z,.7,.7)}
+const wood=(x,z,s)=>{cyl(x,0,z,.32*s,.2*s,3.7*s,4,0x7a5c45);blob(x+.3*s,5*s,z,3*s,2.1*s,3*s,any(LEAF),8,3,6);solid(x,z,.7,.7)};
 function palm(x,z,h=6){cyl(x,0,z,.22,.15,h,5,0x9a7b5c);for(let i=0;i<6;i++){const a=i/6*TAU;blob(x+sin(a)*1.3,h-.1,z+cos(a)*1.3,.4+abs(sin(a)),.22,.4+abs(cos(a)),0x55a04a,8,2,5)}solid(x,z,.5,.5)}
 const bush=(x,z,s=1)=>blob(x,.45*s,z,1.3*s,.75*s,1.1*s,any(LEAF));
 const man=(x,z,h=0)=>{cyl(x,h,z,.2,.3,1.1,6,any(TEE));blob(x,h+1.38,z,.24,.28,.24,any(SKIN),0)};
@@ -408,16 +523,20 @@ function shop(x,c,t){bld(x,0,0,6,7.6,10,c);gable(x,7.6,0,6.1,2.3,11,0xd0623f);bo
   box(x,2.8,6,5.8,.16,2.1,0xe8614a);for(const d of[-1.7,0,1.7])box(x+d,4.7,5.05,1.15,2.1,.14,0x2f7a78);box(x-2.8,0,6.9,.4,2.8,.4,c)}
 let mi=0,oi=0;const MALL=['Atas Mall','Kiasu Plaza','Tai Tai Gallery','Shiok Central','Jalan Jalan Mall','Paiseh Point','Lobang Centre','Huat Square'],TOWER=['Goondu Hotel','Huat Tower','Hotel Relak','Bo Jio Building','Kopi Chambers','Sian House'],
   SHOPS=['Zi char','Prata','Tailor','Kopi','Durian','Barber'],PASTEL=[0xf7c9b6,0xbfe0d8,0xfbe3a4,0xc9d4f0,0xf3b9c6,0xd9ecb9];
-/* invented buildings, front facing +z */
-function building(kind,w,d){const c=any(HUE),q=rnd();
-  if(kind==='mall'){const h=13+q*8,b=min(w*.8,15);box(0,0,0,w,h,d,0xf4f0ea,4);box(0,h,0,w+.6,1,d+.6,c);box(0,3.6,d/2+1,w*.94,.3,2.2,c);box(1-w/2,0,d/2+.1,1.4,h,.5,c);board(MALL[mi++%8],0,h-2.2,d/2+.12,b,b/6.5,0,c);
-    if(q>.4){const H=24+rnd()*24;box(0,h+1,-d*.1,w*.62,H,d*.62,0xfaf6ee,q>.7?2:1);box(0,h+1+H,-d*.1,w*.66,1.2,d*.66,c)}solid(0,0,w,d,h)}
-  else if(kind==='tower'){const H=30+q*34;box(0,0,0,w,5,d,0xefe8dc,4);box(0,5,0,w*.86,H,d*.8,any([0xfaf6ee,0xe8edf2,0xf6e9dc]),q>.6?4:q>.3?1:2);box(0,5+H,0,w*.9,1.4,d*.84,c);box(0,3.4,d/2+1,w*.6,.3,2.2,c);board(TOWER[oi++%6],0,4.5,d/2+.14,8,1.2,0,0x241b2e,0xffd21c);solid(0,0,w,d,5+H)}
-  else if(kind==='old'){const h=8.6;box(0,0,0,w,h,d,any([0xfdf8ee,0xf3e3c8,0xf7ecd9,0xe9efe6]),1);gable(0,h,0,w+.8,3.2,d+.8,0xc9593b);for(let x=1.2-w/2;x<w/2;x+=(w-2.4)/5)box(x,0,d/2+1,.55,h-1.6,.55,0xffffff);box(0,h-1.6,d/2+.8,w*.96,.5,1.6,0xffffff);solid(0,.8,w,d+1.6,h)}
-  else{const n=max(1,floor(w/6));for(let i=0;i<n;i++)shop((i-(n-1)/2)*6,any(PASTEL),SHOPS[(i+oi)%6]);oi++}}
+/* a real building as a plain block: w wide, d deep, H high, front facing +z. Its colours, and any name on it, are invented */
+function block(w,d,H,busy){const c=any(HUE),q=rnd(),pale=any([0xfaf6ee,0xe8edf2,0xf6e9dc,0xefe8dc]);solid(0,0,w,d,H);
+  if(H>30){const p=min(5,H*.2);box(0,0,0,w,p,d,0xefe8dc,4);box(0,p,0,w*.93,H-p,d*.93,pale,q>.6?4:q>.3?1:2);box(0,H,0,w*.96,1.4,d*.96,c);
+    if(w>9&&q>.55){box(0,3.4,d/2+.9,w*.5,.3,1.8,c);board(TOWER[oi++%6],0,4.4,d/2+.14,8,1.1,0,0x241b2e,0xffd21c)}}
+  else if(H>9){box(0,0,0,w,H,d,q>.5?0xf4f0ea:pale,q>.4?4:q>.2?1:2);box(0,H,0,w+.5,.9,d+.5,c);
+    if(busy&&w>13){const b=min(w*.6,15);box(0,3.6,d/2+.9,w*.9,.3,1.8,c);board(MALL[mi++%8],0,H-2.2,d/2+.14,b,b/6.5,0,c)}}
+  else if(w>11&&d>9.5&&d<19){const n=floor(w/6);if(d>11)box(0,0,-5,w,H*.92,d-10,any(PASTEL),1);for(let i=0;i<n;i++)place((i-(n-1)/2)*6,(d-10)/2,0,()=>{box(0,0,0,6,7.6,10,any(PASTEL));gable(0,7.6,0,6.1,2.3,10.4,0xd0623f);box(0,.05,5.05,4.6,2.5,.12,0x3a2f3f);board(SHOPS[(i+oi)%6],0,3.55,5.12,5.4,1.1,0,0x241b2e,0xffd21c);for(const t of[-1.7,0,1.7])box(t,4.7,5.05,1.15,2.1,.14,0x2f7a78)});oi++}
+  else if(d<17){box(0,0,0,w,H*.8,d,any([0xfdf8ee,0xf3e3c8,0xf7ecd9,0xe9efe6]),1);gable(0,H*.8,0,w+.8,3,d+.8,0xc9593b)}
+  else{box(0,0,0,w,H,d,pale,1);box(0,H,0,w+.5,.7,d+.5,c)}}
+/* an old civic building with a row of columns along its front */
+function civic(w,d,h=8.6){box(0,0,0,w,h,d,0xf7ecd9,1);box(0,h,0,w+1,.8,d+1,0xf4efe4);for(let x=1.2-w/2;x<w/2;x+=(w-2.4)/round(w/3.2))box(x,0,d/2+1,.7,h-1.4,.7,0xffffff);box(0,h-1.4,d/2+.8,w*.97,1.2,1.7,0xffffff);solid(0,.8,w,d+1.6,h)}
 const SIGNS=[],DONE=[];
 const hits=(q,x,z,m)=>{const a=x-q.x,b=z-q.z;return abs(a*q.c-b*q.s)<q.w+m&&abs(a*q.s+b*q.c)<q.d+m};
-const free=(x,z,h,w,d)=>{const c=cos(h),s=sin(h),me={x,z,w:w/2,d:d/2,c,s};for(const i of[-.5,-.17,.17,.5])for(const j of[-.5,0,.5]){const X=x+i*w*c+j*d*s,Z=z+j*d*c-i*w*s;if(surf(X,Z).d<4.2||PARK.some(p=>within(p,X,Z))||DONE.some(q=>hits(q,X,Z,1)))return null}return DONE.some(q=>hits(me,q.x,q.z,1))?null:me};
+const front=(mx,mz)=>{const a=ux(mx),b=uz(mz),q=surf(a,b),p=on(q.e,q.s);return[a,b,atan2(p.x-a,p.z-b)]};
 const put_=(x,z,h,w,d,fn)=>{DONE.push({x,z,w:w/2,d:d/2,c:cos(h),s:sin(h)});place(x,z,h,fn)};
 const beside=(mx,mz,off)=>{const q=surf(ux(mx),uz(mz)),g=q.x<0?-1:1,p=on(q.e,q.s),o=(q.e.hw+3.2+off)*g;return[p.x+p.dz*o,p.z-p.dx*o,atan2(-p.dz*g,p.dx*g)]};
 /* something at the roadside facing traffic that travels in direction d (1 or -1) */
@@ -426,128 +545,87 @@ function sign(e,s,d,t,n,bg=0x0096dc,w=2.7){facing(e,s,d,1.1,()=>{cyl(0,0,0,.09,.
   if(t){box(0,2.9,-.05,w,1.2,.08,0x8d99a3);board(t,0,3.5,.05,w,1.2,0,bg)}
   if(n){cyl(0,4.95,.04,.86,.86,.1,16,0xd9143a,0,2);cyl(0,4.95,.09,.66,.66,.1,16,0xffffff,0,2);board(String(n),0,4.95,.17,.9,.62,0,0xffffff,0x241b2e)}})}
 const fan=(h,y,k,m)=>{const c=h.reduce((a,p)=>[a[0]+p[0]/h.length,a[1]+p[1]/h.length],[0,0]);h.forEach((p,i)=>{const q=h[(i+1)%h.length];tri([c[0],y,c[1]],[q[0],y,q[1]],[p[0],y,p[1]],k,m)})};
-function strip(e,s0,s1,x0,x1,y,m,fn){const P=[s0,...e.g.map(g=>g.s).filter(s=>s>s0+.5&&s<s1-.5),s1].map(s=>{const a=on(e,s-.01),b=on(e,s+.01),dx=a.dx+b.dx,dz=a.dz+b.dz,l=hypot(dx,dz);return{x:b.x,z:b.z,lx:dz/l,lz:-dx/l,s}});
+function strip(e,s0,s1,x0,x1,y,m,fn){const C=[s0,...e.g.map(g=>g.s).filter(s=>s>s0+.5&&s<s1-.5),s1],P=C.flatMap((s,i)=>{const n=i?ceil((s-C[i-1])/50):1;return Array.from({length:n},(_,k)=>lerp(i?C[i-1]:s,s,(k+1)/n))}).map(s=>{const a=on(e,s-.01),b=on(e,s+.01),dx=a.dx+b.dx,dz=a.dz+b.dz,l=hypot(dx,dz);return{x:b.x,z:b.z,lx:dz/l,lz:-dx/l,s}});
   for(let i=1;i<P.length;i++){const p=P[i-1],q=P[i],v=(o,x)=>[o.x+o.lx*x,y,o.z+o.lz*x,...fn(x,o.s),m],a=v(p,x0),b=v(p,x1),c=v(q,x1),d=v(q,x0);V.push(...a,...b,...c,...a,...c,...d)}}
 
-/* ---------- HDB blocks, food centre, school and the rest of the estate ---------- */
-const turn=(x,z,r,fn)=>place(x,z,r*PI/2,fn);  // quarter turns
+/* ---------- small extras ---------- */
 function table(x,z,ppl=2){cyl(x,0,z,.2,.2,.8,5,0x9a9490);cyl(x,.8,z,1.1,1.1,.12,9,0xf3ede2);for(let i=0;i<4;i++){const a=x+[1.6,-1.6,0,0][i],b=z+[0,0,1.6,-1.6][i];cyl(a,0,b,.36,.36,.5,6,0xf08a3c);if(i<ppl)man(a,b,.45)}solid(x,z,2.6,2.6)}
 const cat=(x,z)=>{box(x,.1,z,.28,.3,.6,0xe39a4a);box(x,.32,z+.34,.3,.28,.28,0xe39a4a);box(x,.58,z+.34,.26,.08,.08,0xe39a4a);box(x,.3,z-.4,.08,.42,.08,0xc97f33)};
-function hdb(L,fl,[c,ac],num){const h=fl*3;
-  box(0,0,0,L+3,.08,14,0xdccfc2,11);
-  box(0,3.4,-2.5,L,h,5,c,1);box(0,3.4,2.5,L,h,5,c,2);solid(0,0,L+1,10.4,h+3.4,3.4);
-  for(const e of[-1,1]){box(e*(L/2+.15),3.4,0,.6,h+.9,10.4,ac);board(num,e*(L/2+.5),h-1,0,8,4,e>0?2:3,ac);
-    bld(e*L/4,0,0,4.4,h+6,11.2,ac);board(num,e*L/4,h+1.5,5.65,4,2,0,ac);board(num,e*L/4,h+1.5,-5.65,4,2,1,ac)}
-  for(const x of[-.483*L,0,.483*L])for(const z of[-4.4,4.4]){box(x,0,z,.9,3.4,.9,0xf7f1e6);solid(x,z,.9,.9)}
-  box(0,3.4+h,0,7,2.2,6,0xe5ddd2);table(L/4-4,-.5,1)}
-const PAL=[[0xfbf1df,0xe8614a],[0xeef4f5,0x2b84a6],[0xfdf1cf,0xe6a21f],[0xfae9ec,0xc0477a],[0xecf6ec,0x3c9f70],[0xf3effa,0x7a5fc7]];
-const twin=(a,fa,b,fb,p)=>()=>{turn(0,-14,2,()=>hdb(36,fa,p,a));turn(0,14,0,()=>hdb(36,fb,p,b));
-  box(0,0,0,5,.1,16,0xe3d5c6,11);box(0,2.9,0,3.4,.22,17,p[1]);for(const z of[-7,0,7])for(const x of[-1.5,1.5]){box(x,0,z,.22,2.9,.22,0xf7f1e6);solid(x,z,.3,.3)}
-  tree(-13,0,1.3);tree(13,1,1.35);bush(-7,-3);bush(8,3);bush(-18,3);cat(4,-1)};
-const EAT=['Chicken rice','Laksa','Prata','Kopi','Satay'];
-function estate(){const at=(i,j,fn,r=0)=>turn(BX[i],BZ[j],r,fn);
-  at(0,0,twin('101',11,'102',13,PAL[0]));at(2,0,twin('128',13,'129',10,PAL[1]),1);at(3,2,twin('270',10,'271',14,PAL[2]));at(1,3,twin('318',14,'319',11,PAL[5]));
-  at(1,0,()=>{bld(0,0,-14,42,9.4,9,0xfaf0dc,1);box(0,9.4,-14,43,.9,10,0xe8614a);board('Kancheong Primary',0,10.9,-8.9,18,2.2,0,0xe8614a);  // school
-    box(0,0,7,42,.09,24,0xd9714e);box(0,0,7,36,.12,18,0x74b84d);for(const e of[-1,1]){box(e*15,0,7,.2,2.4,5,0xffffff);solid(e*15,7,.4,5)}box(0,0,7,.25,.14,18,0xffffff);tree(-19,-5,.9);tree(19,-5,1)});
-  at(3,0,()=>{box(0,0,0,46,.08,46,0xe9e0d4,11);for(const[x,z,h]of[[-13,-11,46],[12,-12,38]]){bld(x,0,z,11,h,11,0xfbfbf8,4);for(let y=4;y<h;y+=3)box(x,y,z+6,8,.9,1.2,0xffffff)}  // condo
-    box(0,.02,10,26,.14,9,0x35b8d6,12);solid(0,10,26,9,.2);palm(-17,10);palm(17,11,7);palm(-9,18);palm(9,18,7);box(0,0,21.5,12,3,2,0x4a3f55);solid(0,21.5,12,2);board('The Atas',0,2,22.6,9,1.5,0,0x4a3f55,0xffd21c)});
-  at(0,1,()=>{box(0,0,0,46,.09,44,0xe6d8c9,11);  // hawker centre, train line runs between the two roofs
-    for(const z of[-13,13]){box(0,5.1,z,44,.5,16,0xc94a2f);gable(0,5.6,z,44,3,16,0xe0623d);bld(0,0,z,32,3.2,3,0xfbeccb);
-      EAT.forEach((t,i)=>{board(t,-12.8+i*6.4,2.6,z+1.56,6,1.1,0,[0xe8614a,0x2b84a6,0xe6a21f,0x3c9f70,0xc0477a][i]);board(t,-12.8+i*6.4,2.6,z-1.56,6,1.1,1,0x241b2e)});
-      for(const x of[-20,-7,7,20])for(const q of[-6.8,6.8]){box(x,0,z+q,.7,5.1,.7,0xf7f1e6);solid(x,z+q,.7,.7)}
-      for(const x of[-14,0,14])for(const q of[-4.6,4.6])table(x,z+q,2+floor(rnd()*3))}
-    board('Lapar Food Centre',0,5.4,21.3,22,2,0,0x241b2e,0xffd21c)});
-  at(1,1,()=>{for(const[x,z,s]of[[-16,-14,1.9],[15,-15,2],[-17,14,1.8],[16,13,2],[0,-17,1.6],[4,18,1.5]])tree(x,z,s);  // park
-    cyl(-3,0,10,8,8,.12,12,0x3aa7bd,12);solid(-3,10,10,10,.2);box(0,0,-8,46,.07,3,0xe6d3bd,11);box(9,0,8,3,.07,30,0xe6d3bd,11);
-    cyl(15,3,-4,4.6,.2,2.2,4,0xe0623d);for(const e of[-1,1])for(const f of[-1,1]){box(15+e*2.4,0,-4+f*2.4,.3,3.1,.3,0xf7f1e6);solid(15+e*2.4,-4+f*2.4,.4,.4)}
-    for(let i=0;i<4;i++){box(4.6+i*.9,.08,14.4-i*.5,.3,.3,.9,0x6b4a38);box(4.6+i*.9,.3,15-i*.5,.26,.26,.3,0x7d5843)}  // otters
-    for(let i=0;i<12;i++)bush(-20+rnd()*40,-20+rnd()*7,.9)});
-  at(2,1,()=>{box(0,0,0,44,.08,44,0xe2d9d6,11);  // MRT station and mall
-    box(0,10.1,0,38,.5,12,0xe9e2d8);for(const e of[-1,1]){box(0,10.6,e*5.9,38,1.5,.25,0x7fb9cf);for(const x of[-18,-6,6,18])box(x,10.6,e*5.6,.3,4.4,.3,0xffffff)}box(0,15,0,41,.5,14,0xffffff);
-    bld(-12,0,0,8,10,9,0xf2e9dc);board('Kan Cheong MRT',-12,6.4,4.6,7.6,1.5,0,0xd9143a);board('Kan Cheong MRT',-12,6.4,-4.6,7.6,1.5,1,0xd9143a);
-    bld(0,0,15,42,13,12,0xf7f1ff,4);box(0,13,15,43,1,13,0x7a5fc7);board('Jalan Jalan Mall',0,11.2,21.1,22,2.6,0,0x7a5fc7);box(0,3.4,22,14,.25,2.6,0xffd21c);
-    for(let i=0;i<5;i++)man(-16+i*1.1,9);palm(-19,-14);palm(19,-14);tree(0,-16,1.3);tree(10,-15,1.1);solid(-14,9,6,1)});
-  at(3,1,()=>{const c=[0xf7c9b6,0xbfe0d8,0xfbe3a4,0xc9d4f0,0xf3b9c6,0xd9ecb9,0xf9efe0],n=['Zi char','Prata','Tailor','Kopi','Durian','Hardware','Barber'];
-    for(const[z,r]of[[-14,2],[14,0]])turn(0,z,r,()=>n.forEach((t,i)=>shop(-18+i*6,c[(i+r)%7],t)));box(0,0,0,44,.08,17,0xd9cbbd,11);for(const x of[-15,-5,5,15])table(x,-5,3);tree(20,5,1)});
-  at(0,2,()=>{turn(0,-14,2,()=>hdb(36,12,PAL[4],'244'));for(let i=0;i<4;i++){box(0,i*3+2.3,13,36,1.1,16,0xf1ece2);box(0,i*3+1.1,13,34,1.2,15,0x3a3440)}solid(0,13,36,16,13);for(const e of[-1,1])box(e*15,0,13,3,15,16.4,0x3c9f70);board('Carpark full',0,10,21.1,12,1.8,0,0x3c9f70);tree(-14,1,1.1);tree(12,1,1.2)});
-  at(1,2,()=>{turn(0,-14,2,()=>hdb(36,12,PAL[3],'251'));box(-6,0,11,28,.1,18,0xf08a3c);box(-6,0,11,20,.13,11,0x2b84a6);  // durian playground
-    blob(-8,1.6,11,3.4,3,3.4,0x86a83a,0,5,9);for(let i=0;i<34;i++){const a=i*2.4,f=.35+i/34*1.25;cyl(-8+sin(f)*sin(a)*3.3,1.3+cos(f)*2.9,11+sin(f)*cos(a)*3.3,.34,0,.95,4,0x9dbf48)}solid(-8,11,5.6,5.6);
-    for(let i=0;i<6;i++)box(-2.6+i*.7,2.6-i*.42,11,.75,.2,1.5,0xffd21c);box(3,0,16,.2,2.6,.2,0xe8614a);box(3,0,20,.2,2.6,.2,0xe8614a);box(3,2.5,18,.2,.2,4.2,0xe8614a);box(3,.7,18,.5,.12,1.2,0x241b2e);
-    man(-13,15);man(-3,16);solid(-13,15,.6,.6);solid(-3,16,.6,.6);tree(17,8,1.5);tree(16,19,1.2);bush(11,14);cat(8,3)});
-  at(2,2,()=>{turn(0,-14,2,()=>hdb(34,10,PAL[1],'263'));bld(10,0,13,22,6.6,15,0xfbf1df,1);box(10,6.6,13,24,.8,17,0x2b84a6);board('Kan Cheong CC',10,8.4,21.2,16,2,0,0x2b84a6);  // community club
-    box(-12,0,12,17,.1,20,0xd9714e);for(const e of[-1,1]){box(-12,0,12+e*9.4,15.6,.12,.2,0xffffff);box(-12,0,12+e*9,.25,3.4,.25,0x4a4450);box(-12,3,12+e*8.7,2.2,1.4,.15,0xffffff);solid(-12,12+e*9,.4,.4)}box(-12,0,12,15.6,.12,.2,0xffffff);tree(0,1,1.1)});
-  at(0,3,()=>{box(0,0,0,46,.07,46,0xcac4c4,11);bld(0,0,-14,42,8,14,0xc9d4d8);for(let i=0;i<5;i++)gable(-16.8+i*8.4,8,-14,8.4,2.4,14,0xa9b8bf);board('Goondu Logistics',0,6,-6.9,18,2,0,0xe6a21f,0x241b2e);  // container yard
-    const c=[0xe8614a,0x2b84a6,0xe6a21f,0x3c9f70,0x7a5fc7];for(let i=0;i<13;i++){const x=-17+(i%4)*11,z=1+floor(i/4)*5.4,s=1+floor(rnd()*2);for(let k=0;k<s;k++)box(x,k*2.6,z,6.6,2.5,2.6,c[floor(rnd()*5)]);solid(x,z,6.6,2.6,s*2.6)}});
-  at(2,3,()=>{turn(0,14,0,()=>hdb(36,13,PAL[0],'333'));box(0,0,-13,40,.09,18,0xe6d8c9,11);box(0,4,-13,38,.5,15,0xe6a21f);board('Kopitiam 333',0,5.4,-20.4,18,1.9,1,0x241b2e,0xffd21c);bld(0,0,-9,34,4,3,0xfbeccb);  // coffee shop
-    for(const x of[-18,-6,6,18])for(const z of[-19.8,-6.4]){box(x,0,z,.6,4,.6,0xf7f1e6);solid(x,z,.6,.6)}for(const x of[-12,0,12])table(x,-15,3);tree(14,1,1.1);cat(-4,2)});
-  at(3,3,()=>{box(0,0,0,46,.07,46,0xc9ad86,11);for(const[x,z,w,d]of[[0,22,46,.3],[22,6,.3,32],[-22,8,.3,28]]){box(x,0,z,w,2.6,d,0x3c9f70);solid(x,z,w,d,2.6)}board('Coming soon: another mall',0,1.5,22.2,26,1.8,0,0xffffff,0x241b2e);  // building site
-    for(let i=0;i<6;i++){box(-6,i*3.4+3.2,-6,20,.4,16,0xd0c6ba);for(const x of[-15,-6,3])for(const z of[-13,1])box(x,i*3.4,z,.8,3.3,.8,0xbdb2a6)}for(const x of[-15,-6,3])for(const z of[-13,1])solid(x,z,.8,.8);
-    box(13,0,4,1.5,42,1.5,0xf5b914);solid(13,4,1.5,1.5);box(4,42,4,40,1.2,1.2,0xf5b914);box(21,39.6,4,4,2.4,2,0x8d8a90);box(13,42,4,2,4,2,0xf5b914);box(-8,30,4,.1,12,.1,0x241b2e);box(-8,29,4,3,1,1.4,0xe8614a);for(let i=0;i<3;i++)bld(6+i*3,0,14,2.6,1.2,4,0xb98b5e)});
-
-  // train viaduct
-  box(0,9,-33,460,1.1,7,0xdcd3c8);for(const e of[-1,1])box(0,10.1,-33+e*3.4,460,.8,.25,0xefe8de);
-  for(const x of[-110,-88,-44,-22,22,44,88,110]){cyl(x,0,-33,1.1,1.1,8,8,0xd3c9bd);box(x,8,-33,3,1,6.6,0xd3c9bd);solid(x,-33,2,2)}
-  for(const e of[-1,1]){bld(e*143.5,0,-14.5,2,1.7,258,0x4f9440);bld(e*262,0,-33,60,15,14,0x5da344)}bld(0,0,-143.5,289,1.7,2,0x4f9440);  // hedges, and a green mound where the trains go in at each end
-}
+const rail=(a,b)=>{const l=hypot(b[0]-a[0],b[1]-a[1]);place((a[0]+b[0])/2,(a[1]+b[1])/2,atan2(b[0]-a[0],b[1]-a[1]),()=>{for(const y of[.5,1.05])box(0,y,0,.12,.1,l,0xf4efe4);for(let t=-l/2+1;t<l/2;t+=4)box(0,0,t,.18,1.1,.18,0xf4efe4);solid(0,0,.5,l,1.2)})};
+const boat=(mx,mz,h,c)=>place(ux(mx),uz(mz),h,()=>{box(0,.05,0,2.6,.9,8,0x6b4a38);box(0,.05,4.6,1.6,1.1,1.6,0x6b4a38);box(0,2.6,-.6,2.6,.2,5.4,c);for(const x of[-1.1,1.1])for(const z of[-3,1.8])box(x,.9,z,.12,1.8,.12,0xf4efe4);for(let i=0;i<3;i++)man(0,-2+i*1.6,.7)});
+const BLDG='zjhHso7D1_zU_zVjuh1h211k1Xlw92-Dy3dZ41VDiPTQGQND0gwq8uSDhORtGM4DuTWcrsTLuu2acedfRrNh2l2D17t51xTDNiLQwzUjuW0jZb5fq-yw0jUmTALrieWjoWxjqjUS21r0yuYDrMUnqmSnw_bY-sVhmBTCuuSGrRyPVbrfZHOwo1-jTmPCtiWryEg3yp1DcoQuwp6jt01hib1_sXyrnT1fqW1S1m0DcHeQey1JoIg1ut1DsJw2djU0VALome2jcperey1JtZXuntSjpUvVsrfFw7f7i12Ftf5Tel1SqpzQfeVxohVqimSnshZCrtRDdlUxxfpmQjKbvp2jY1RJtc5DuVS1ruyjpQdRimWpWqQbsk5DVXR3yi8DpMaWeaUEpteQbiUHrIspeeOYhKV4zX6EnFQIph6DfqhEeezUsnv5eZXtLjJ9qqWDPRLpte2DHHHNpnKDk1TCacjjKWFnfl3KnkOBTXADd5eshk1LrDtmXleTBkKnoeCInWUjgnRG8vhO_YiiaQcCrpqDrk0NTfEcope2opWjVhMARNgNMtIJtk2jzya42dXjmpVxELSDsWzZeTVbGFNOjXFyINE6iuWCnmh8YvVFxFWVtrzhpXRrorSCPBJVxs2hEzIhvgKj0biYop1jC-KQueLFbCOCYwREhgScrd1Fm3i2kX1DPEJfgf2rM4HjjS2DhYh7jwzCU7HeWkSPqkb2wf1js1SykYyrVUNqgl2jyqYRnmzjIqJOmn4jBgJ6qfDBbPQIYs6jpYfSjfVDgqWdZjaGoeYdimTEsSsAZgaMTjK8ZiWHrCuaIjbJm5SCmhaDqZS0udSjTNQabljjURM2dg2FkKQIZ0OjqHxmeYVOuAqy3XZipjydgdVDNmGMYtYGRsSvcYAyneZcicyEsCWumYSJrlRarfxjaGPqgt6iJiIVpj2DIsH0fjWiiZLxpbzCr9QTUtyn6Vi4zbZB1B16peUkqHQEgiylVpXFTgnvHbLZdZGunjg2bSVmqJ2hmk1DUBPgVaWDXEHFUompIgDpbZAPKoLtbXCxZyS2KbxEWUQcTWwngXhtcfzJn2ysSnVKPBTTSeQyP0TrcUAyNoT0SgKvUWbRcX5PG8JHqbKj3CilmmlCpsW1ijRDc-bHci3nn4zLTW1To8uzPP_si1inlj0CeXaHjhbDnKREjhaDKGGjXj3nUBJiZdnrCwMeZdLrncdPZoWEWoIoSmnpnhW6kiyDo5iyiPUioKcQqZWEVATYWZKurfWgcZSpojTShcRFTxXyRelxw3cYSv2jMHEvUhprIoLkXY_QU3NTUm2jLoRWWckrsGsweacHT8Y6LgdxIbRZUeeNabOsebaDJeGJhk2iVGLhLWbJNvGsYO3mgDgJcbzJqTdcNeLkUxaflR8JaXS5fUAkmwiuSP1PLuPvXcdrqZxBUbVLJKM5cPTSckT4gY1nKoSCUT1LUJVrXU-uTTVAYWDOrFYOgTSIWzLqSlvnoAv5jeWDVgQJjeQhJ-MzYRXSJ4FXWg3DrXXrYOSDEkGcmfQCrKQAcmyjoveFSYWlwRZcjWTFG2J1XYKMjuSeXi5lYeY1qYACJDRsYWfNLDEPRb-vTgXHNclue-fYci1DXKY8gYEGThaKhP_LkVV3XaTiW0X_ceUkHVJgWYKMopgmFP2LBkM0iiCiWaGafS4pXbIoSfXpVtJ-TeaoWRKAPbmoUYUyXUAOF7JzYX7JFQKPXY6JSsYXZWeJRuLiUc1oUfW9XR4OqxYCWaymKuItkc2CUsX4WRaPq8VWMTSHsGVoeUSoftVYSNhinszkXX1LWRalWWCtvfXUkRSjNKUaUWKuqgXyYTSmXvXXVb3En9TNWbSligTWNF6lm9z2XX1Kn1gHET1LR8aAXpcCndT-MUSldbaTfSWHGFIAZkKCeNWsRhBCqiQjccziswVBcgSjNlFIckYCoET9XcSFjJSTgTylEKL6YWqJpZipWqzicCTlWbZktlgCjT3Bp6deaK1EKGNxuHWFpCUjYaSlUvY0Sb9ppVUEcWSln102Zk1CjaNalWyibFTFTb8EJoNxbHWRbEXmecZirNbpUWVDLeDnYM9uJFEabRXJXDK4Rbvpp7ZDjZzCwoWMSPzpNbFCWS4rVJV3PiGGnUzHbi1CEvNVZXAmxdWjTOypw3VvOTypRfW4Ke5LUsISNaWJkeMKVZyiNQFmObYjQ5UFZMBsnCi4PIzFq1XgTYSjvXZvXhTDJcMAZS3IWHG7RZrpaoURZgaCLZQWMb9rrgq9bhJCIKFvMiWCT_ICMcdqYpYOKxgCSZVEUW_pUxUrUPgOV7JMXSvpJsLdXR7KSSWHPTfMRvVvRUfMOvNKQlQCaMaIXmWhXSYEPk2EW3OtZe5iiTPdSn4CrvTYXayDkmN9YbyjT3T5kP8EWRTeLNmiRXXsURdLryWGNZSoSDV6FGfMsKTyVayDX6bAYZ_Eo0S4JaSFK2PYEjdpLkNPbaTiauYgkRbidtcAUXYCWdOkXS5hpZuCUU-oMGHvIa2hweVaRjyjn5bgUd2EFfGMdcMBWcKvKfvnSQYPcKeJomSNUZSlbiVAUUamWAK7XNvoJPS6PhoEK_GTUi3CowU6RZSlXGVNdUTCXxPQZa5ib3ZuYboip1UUTXSFE_GymNMCbxUvLJ8GfWfoPg1DpEw9RWVGWiYkPcdkXcO_Tg5islV3UeSCpJShNbSFecZdMkeDXLO3Nc5jqGV7PfRjnoTsGYSlnxTfJbSlo3PGYRyiXCMEMYPoDHJQTfqCmEPtdU7CcwaGZbdicYY7bZdiQ2TVcYAiseSAYgyhoRTrJaSFpJVRPYSFXQabHd-IR3XzWMfJXIN2fUZinrb-WSWELkF3sJ3BkASwRb5jrHXCXZSiXsILURxnkJNuXcwiYKWFic1hngw3UbUDCdHgMmMCYwWbSc6jH3IZeRLidIXDRahDDbMTSfCitPwbRmfhpASvLaSFbYZGeU0ibgYvhR0iceZiYZciv2aMXXUDqqTIILSDTvTLgK8ErttiYMaCrHaDRZzDqUVpNgSis1u0TTqielZOKeeDVjU_KblGMVSSlJCCqFWQGjSCw6YWLJzDK_PBGodipmUjJbTFYHSqYdzhVsWBKimjplTxLYSlgCW2PdBCUmT5PRKoypkgXa_BogQmUYyCvBX_URTkbiX2eMZjKkMweHWFj2PHUHzCqcVRJZSlqyVoJZSFVqVTSglBNCGahH3iYJXqJi3CpvTjPYSjkSPhMV0DkjPwRZ0DHqFYYW2ixZ0qPj1hsbWNRZSCn7UQJYSFrrXMLbSDqufVZWVh2Ap4XbiBtYTVPXyjYwaWXPCkv2XYNYzDitMpRYzipfUzKYSFuGUCPWyjjZOyUUyCE1KohKoii6M5RXyilcPlJY4ExvXDWRyjilN8UTyCt6T3LTyjpyZ4RWSCmyydYWVBtkThLXyjtvTrLXyjpZZRWPSiZNUJXR3CWpZHHZ-kmHOqTR-iYVPnWT6hZ_WuTOACrjb1XJUDu3YQLRTkj0LiJaxi8IilKgfhD-K7RRpCjGOdTPwCb-cVHYUCxfXdUMzjwFXoGYzDc3WDTJuDmbOlOG5B';
 
 const marks=[];
 function city(){
-  for(const h of PARK)fan(h,.02,[1,1,1],17);
   for(const e of E){const a=e.ra,b=e.len-e.rb,m=(a+b)/2,n=[e.one?-e.hw:e.hw+(e.zone?/School/.test(e.zone)?50:100:0),e.ka,e.kb],h=e.hw;
     strip(e,a,m,h,-h,.07,14,(x,s)=>[...n,x,s-a,s-a+.001]);strip(e,m,b,h,-h,.07,14,(x,s)=>[...n,x,s-a,s-b-.001]);
-    if(!e.tun){strip(e,a,b,h+3.2,h,.04,16,(x,s)=>[0,1,0,x-h,s,0]);strip(e,a,b,-h,-h-3.2,.04,16,(x,s)=>[0,1,0,-x-h,s,0])}}
-  for(const n of Object.values(N))for(const[g,y,m]of[[3.2,.04,16],[0,.07,15]])fan(hull(n.arms.flatMap(p=>(n.arms.length<2?[n.r,-7]:[n.r]).flatMap(r=>[1,-1].map(k=>{const o=k*(p.e.hw+(p.e.tun?0:g));return[n.x+p.dx*r+p.dz*o,n.z+p.dz*r-p.dx*o]})))),y,[m===16?9:n.sig,0,0],m);
-  // tunnel under Fort Canning
-  const t=E.find(e=>e.tun),n0=COL.length;place(OX,OZ,0,estate);for(const q of COL.slice(n0))if(min(q.w,q.d)>1.4&&q.w<60&&q.d<60)DONE.push(q);
-  for(let s=t.len*.2;s<t.len*.8;s+=7.6){const p=on(t,s),w=t.hw;place(p.x,p.z,atan2(p.dx,p.dz),()=>{for(const k of[-1,1]){box(k*(w+.9),0,0,1.6,6,8.6,0xd8cfc4);solid(k*(w+.9),0,1.6,8.6,6);box(k*(w-.3),4.8,0,.25,.2,3,0xfff3c4,5);box(k*(w+7),0,0,11,4.6,8.6,0x5da344);solid(k*(w+7),0,11,8.6,4.6)}box(0,6,0,2*w+3.4,1,8.6,0xcfc5b9);box(0,7,0,2*w+9,1.5,8.6,0x5da344);solid(0,0,2*w+3.4,8.6,8.5,6)})}
-  for(const f of[.2,.8])place(on(t,t.len*f).x,on(t,t.len*f).z,atan2(on(t,t.len*f).dx,on(t,t.len*f).dz)+(f<.5?PI:0),()=>{box(0,6,4.2,2*t.hw+5,3,.8,0xefe6da);board('Fort Canning Tunnel',0,7.6,4.65,12,1.6,0,0x3c9f70)});
-  // old landmarks, much simplified
-  put_(ux(498),uz(45),PI/2,32,16,()=>{building('old',30,13);cyl(0,8.6,2,4,3.6,3.4,12,0xffffff);blob(0,12.2,2,3.8,3.2,3.8,0xe9eef0,0,6,14);cyl(0,15,2,.3,.1,2,6,0xffffff);board('Museum',0,7.7,8.6,8,1.2,0,0x2b84a6)});
-  put_(ux(948),uz(545),.86,16,34,()=>{const w=0xffffff;box(0,0,0,9,9,26,w,0);gable(0,9,0,9.4,4.6,26.4,0xdfe5e8);for(const k of[-1,1])for(let z=-11;z<12;z+=4.4){box(k*5.2,0,z,1.2,7,1,w);box(k*4.53,2.4,z+2.2,.1,4.4,1.3,0x5b7f9c)}box(0,0,15,6.4,17,6.4,w);cyl(0,17,15,3.6,0,15,8,w);for(const a of[-1,1])for(const b of[-1,1])cyl(a*2.8,17,15+b*2.8,.7,0,4.5,5,w);solid(0,2,10.6,32,16);board('Cathedral',0,3.4,18.26,5.4,1.1,0,0x2b84a6)});
-  put_(ux(842),uz(664),.86,40,18,()=>{for(const k of[-1,1]){box(k*10.4,0,0,19,11,14,0xe6dfd2,1);box(k*10.4,11,0,20,.8,15,0xf4efe4);for(let x=-8;x<9;x+=2.7)box(k*10.4+x,1.2,7.9,.8,8.6,.8,0xf4efe4);box(k*10.4,9.8,7.8,19,1.4,2.2,0xf4efe4);box(k*10.4,0,8.6,17,1.2,3.4,0xd8d0c2);solid(k*10.4,1,19,18,12)}cyl(10.4,11.8,0,4.4,4.2,3.4,14,0xf4efe4);blob(10.4,15.6,0,4.3,4,4.3,0x7fb7a2,0,6,14);board('Old Court',10.4,10.5,8.95,9,1.1,0,0x2b84a6)});
-  put_(...beside(1150,190,11),44,20,()=>{for(const k of[-1,1])place(k*17,-2,0,()=>building('old',9,16));place(0,-5,0,()=>building('old',24,8));for(const x of[-8,-3,3,8])palm(x,4,6.4);board('Grand Old Hotel',0,7.7,1.5,13,1.4,0,0x241b2e)});
-  put_(ux(1078),uz(335),0,24,24,()=>{box(0,0,0,22,9,22,0xf4f0ea,4);cyl(0,9,0,7.4,7.4,74,16,0xf7f3ea,1);cyl(0,83,0,7.8,7.8,2,16,0xd9143a);solid(0,0,22,22,85)});
-  put_(ux(930),uz(250),.5,14,22,()=>{box(0,0,0,8,8,17,0xffffff);gable(0,8,0,8.4,4,17.4,0xb9c4cb);box(0,0,9.6,4.4,14,4.4,0xffffff);cyl(0,14,9.6,2.9,0,9,6,0xb9c4cb);solid(0,1,8.4,22,14);board('Old Convent',0,3.2,11.86,4.2,1,0,0x2b84a6)});
-  put_(...beside(-190,-395,3),22,5,()=>{for(const k of[-1,1]){box(k*5,0,0,3,7.5,2.6,0xffffff);box(k*5,7.5,0,3.6,.7,3.2,0xe9e2d6);box(k*12.4,0,0,11,2.6,.5,0xffffff);solid(k*9.5,0,17,2.6,7)}for(let x=-3;x<3.2;x+=.8)box(x,0,0,.14,4,.14,0x2a2233);solid(0,0,7,.6,4);board('Istana',0,8.6,0,6,1.2,0,0xffffff,0x241b2e)});
-  for(const[n,x,z]of[['Orchard MRT',-1190,-800],['Somerset MRT',-545,-375],['Dhoby Ghaut MRT',204,-250],['Bras Basah MRT',738,14],['City Hall MRT',985,430],['Esplanade MRT',1290,425]])put_(...beside(x,z,3.6),11,7,()=>{box(0,0,0,9,3.4,5,0xcfe3e8,4);box(0,3.4,.4,10.4,.4,6.4,0xffffff);board(n,0,4.5,2.6,9.6,1.5,0,0xd9143a);solid(0,0,9,5,4);man(-3,3.4);man(2.4,3.7)});
-  // rows of buildings along every road, tall ones behind
-  const MIX={'Orchard Rd':['mall','mall','tower'],'Scotts Rd':['mall','tower'],'Paterson Rd':['tower','mall'],'Orchard Turn':['mall','tower'],'Killiney Rd':['shops','shops','tower'],'River Valley Rd':['shops','tower','shops'],'Penang Rd':['tower','shops'],'Somerset Rd':['tower','mall'],'North Bridge Rd':['old','mall','tower'],'Beach Rd':['old','tower'],'Bras Basah Rd':['old','tower','shops'],'Orchard Blvd':['tower'],'Grange Rd':['tower','shops'],'Clemenceau Ave':['tower','shops']};
-  for(const pass of[0,1])for(const e of E)if(!e.tun&&!e.est)for(const g of[1,-1])for(let s=e.ra+3;s<e.len-e.rb-6;){
-    const k=pass?'tower':any(MIX[e.name]||['old','old','tower']),d=k==='shops'?14:k==='old'?12:13+rnd()*5,w=k==='shops'?6*(2+floor(rnd()*3)):14+rnd()*12,p=on(e,s+w/2),o=(e.hw+3.2+(pass?24:3.4)+d/2)*g,x=p.x+p.dz*o,z=p.z-p.dx*o,h=atan2(-p.dz*g,p.dx*g),q=free(x,z,h,w,d);
-    if(q&&s+w<e.len-e.rb+6){DONE.push(q);place(x,z,h,()=>building(k,w,d));s+=w+1.6}else s+=5}
+    strip(e,a,b,h+3.2,h,.04,16,(x,s)=>[0,1,0,x-h,s,0]);strip(e,a,b,-h,-h-3.2,.04,16,(x,s)=>[0,1,0,-x-h,s,0])}
+  for(const n of Object.values(N))for(const[g,y,m]of[[3.2,.04,16],[0,.07,15]])fan(hull(n.arms.flatMap(p=>(n.arms.length<2?[n.r,-7]:[n.r]).flatMap(r=>[1,-1].map(k=>{const o=k*(p.e.hw+g);return[n.x+p.dx*r+p.dz*o,n.z+p.dz*r-p.dx*o]})))),y,[m===16?9:n.sig,0,0],m);
+  // railings along the water, with gaps for the two bridges, and along the bridges
+  SEA.forEach((p,i)=>{const q=SEA[(i+1)%SEA.length],n=ceil(hypot(q[0]-p[0],q[1]-p[1])/2),at=k=>[lerp(p[0],q[0],k/n),lerp(p[1],q[1],k/n)];if(p[0]>1300&&q[0]>1300)return;
+    for(let k=0;k<n;){let m=min(k+(surf(...at(k)).d<16?1:5),n);if(surf(...at((k+m)/2)).d>3.3)rail(at(k),at(m));k=m}});
+  for(const e of E)for(const g of[1,-1])for(let s=e.ra+3;s<e.len-e.rb-3;s+=6){const o=g*(e.hw+3.4),a=on(e,s),b=on(e,s+6),A=[a.x+a.dz*o,a.z-a.dx*o],B=[b.x+b.dz*o,b.z-b.dx*o];if(inSea(...A)||inSea(...B))rail(A,B)}
+  // landmarks at their real places, much simplified
+  put_(...front(595,39),32,18,()=>{civic(30,13);cyl(0,8.6,2,4,3.6,3.4,12,0xffffff);blob(0,12.2,2,3.8,3.2,3.8,0xe9eef0,0,6,14);cyl(0,15,2,.3,.1,2,6,0xffffff);board('Museum',0,7.7,8.6,8,1.2,0,0x2b84a6)});
+  put_(...front(1011,507),16,34,()=>{const w=0xffffff;box(0,0,0,9,9,26,w,0);gable(0,9,0,9.4,4.6,26.4,0xdfe5e8);for(const k of[-1,1])for(let z=-11;z<12;z+=4.4){box(k*5.2,0,z,1.2,7,1,w);box(k*4.53,2.4,z+2.2,.1,4.4,1.3,0x5b7f9c)}box(0,0,15,6.4,17,6.4,w);cyl(0,17,15,3.6,0,15,8,w);for(const a of[-1,1])for(const b of[-1,1])cyl(a*2.8,17,15+b*2.8,.7,0,4.5,5,w);solid(0,2,10.6,32,16);board('Cathedral',0,3.4,18.26,5.4,1.1,0,0x2b84a6)});
+  put_(...beside(930,705,10),40,18,()=>{for(const k of[-1,1])place(k*10.4,0,0,()=>civic(19,13,10));cyl(10.4,10.8,0,4.4,4.2,3.4,14,0xf4efe4);blob(10.4,14.6,0,4.3,4,4.3,0x7fb7a2,0,6,14);board('Old Court',10.4,9.2,8.4,9,1.1,0,0x2b84a6)});
+  put_(...front(1240,212),42,20,()=>{for(const k of[-1,1])place(k*16,-2,0,()=>civic(9,16));place(0,-5,0,()=>civic(22,8));for(const x of[-8,-3,3,8])palm(x,4,6.4);board('Grand Old Hotel',0,7.7,1.5,13,1.4,0,0x241b2e)});
+  put_(ux(1141),uz(399),0,24,24,()=>{box(0,0,0,22,9,22,0xf4f0ea,4);cyl(0,9,0,8.4,8.4,102,16,0xf7f3ea,1);cyl(0,111,0,8.8,8.8,2,16,0xd9143a);solid(0,0,22,22,113)});
+  put_(...front(985,205),14,22,()=>{box(0,0,0,8,8,17,0xffffff);gable(0,8,0,8.4,4,17.4,0xb9c4cb);box(0,0,9.6,4.4,14,4.4,0xffffff);cyl(0,14,9.6,2.9,0,9,6,0xb9c4cb);solid(0,1,8.4,22,14);board('Old Convent',0,3.2,11.86,4.2,1,0,0x2b84a6)});
+  put_(...beside(79,-335,3),22,5,()=>{for(const k of[-1,1]){box(k*5,0,0,3,7.5,2.6,0xffffff);box(k*5,7.5,0,3.6,.7,3.2,0xe9e2d6);box(k*12.4,0,0,11,2.6,.5,0xffffff);solid(k*9.5,0,17,2.6,7)}for(let x=-3;x<3.2;x+=.8)box(x,0,0,.14,4,.14,0x2a2233);solid(0,0,7,.6,4);board('Istana',0,8.6,0,6,1.2,0,0xffffff,0x241b2e)});
+  put_(...front(1103,1181),44,28,()=>{civic(42,24,13);box(0,13.8,0,34,3,18,0xf4efe4,1);board('Old Post Office',0,12.4,13.8,15,1.3,0,0x2b84a6)});
+  // Marina Bay: two theatre domes, three hotel towers under one roof garden, a big wheel, an old market, a fountain
+  for(const[x,z]of[[1338,832],[1392,735]])put_(ux(x),uz(z),.4,26,26,()=>{blob(0,.5,0,13,11.5,13,0xc9b98a,0,8,16);for(let i=0;i<90;i++){const a=i*2.4,f=.25+i/90*1.2;cyl(sin(f)*sin(a)*12.4,cos(f)*11,sin(f)*cos(a)*12.4,.7,0,1.5,4,0xb3a272)}solid(0,0,19,19,9)});
+  {const T=[[1896,1573],[1952,1472],[1984,1372]].map(([x,z])=>beside(x,z,16));T.forEach(([x,z,h],i)=>put_(x,z,h,28,20,()=>{box(0,0,0,26,5,18,0xefe8dc,4);box(0,5,0,24,91,15,0xe8edf2,1);solid(0,0,26,18,96);if(i===1)board('Triple Tower Hotel',0,6.6,9.2,16,1.6,0,0x241b2e,0xffd21c)}));
+    for(const[i,j]of[[0,1],[1,2]]){const[a,b]=T[i],[c,d]=T[j],l=hypot(c-a,d-b);place((a+c)/2,(b+d)/2,atan2(c-a,d-b),()=>{box(0,96,0,17,2.6,l+(i?26:16),0xf4efe4);box(0,98.6,0,9,.6,l,0x4f9440)})}}
+  put_(ux(2230),uz(834),.66,16,16,()=>{const Y=44,Rr=36;box(0,0,0,15,7,15,0xf4f0ea,4);solid(0,0,15,15,7);for(const k of[-1,1])for(const e of[-1,1])for(let i=0;i<14;i++)cyl(k*(3+(14-i)*1.05),i*Y/14,e*4,.6,.6,Y/14+.4,5,0xffffff);cyl(0,Y,0,2,2,9,10,0xd9dee0,0,2);
+    for(let i=0;i<28;i++){const a=i/28*TAU,b=(i+1)/28*TAU,P=(r,t)=>[sin(t)*r,Y+cos(t)*r,0],q=[P(Rr,a),P(Rr,b),P(Rr-1.6,b),P(Rr-1.6,a)];quad(...q,[1,1,1],0);quad(q[3],q[2],q[1],q[0],[1,1,1],0);blob(sin(a)*(Rr+1.6),Y+cos(a)*(Rr+1.6),0,1.5,1.5,2.4,any(HUE),0,4,7);
+      const s=[P(Rr-1,a),P(Rr-1,a+.012),P(1,a+.4),P(1,a)];quad(...s,[.85,.87,.88],0);quad(s[3],s[2],s[1],s[0],[.85,.87,.88],0)}});
+  put_(ux(812),uz(1832),.4,30,30,()=>{cyl(0,0,0,13,13,5,8,0xfdf8ee,1);cyl(0,5,0,15,9,3.4,8,0xc9593b);cyl(0,8.4,0,7,7,2.6,8,0xfdf8ee,1);cyl(0,11,0,8.4,3,2.6,8,0xc9593b);box(0,13.6,0,3,4,3,0xffffff);cyl(0,17.6,0,2.4,0,3,4,0xc9593b);solid(0,0,22,22,11);board('Old Market',0,4,13.3,9,1.3,0,0xe8614a)});
+  put_(...front(1236,1128),12,12,()=>{cyl(0,0,0,5,5,.7,14,0xe9e2d6);cyl(0,.1,0,4.4,4.4,.72,14,0x3aa7bd,12);cyl(0,.6,0,1.1,.8,2.6,8,0xffffff);for(let i=0;i<7;i++)blob(0,3.4+i*.55,i*.42,.3+i*.05,.42,.42,0xdff3f7,0,4,6);solid(0,0,8,8,3)});
+  {const[x,z,h]=beside(1466,772,9);put_(x,z,h,36,12,()=>{box(0,0,0,36,.09,12,0xe6d8c9,11);for(const k of[-12,-4,4,12]){box(k,0,-4,6,2.8,2.6,any(PASTEL));box(k,2.8,-3.2,6.6,.2,4,any(HUE));solid(k,-4,6,2.6,3);table(k,2,3)}board('Satay by the water',0,4,-2.6,16,1.5,0,0x241b2e,0xffd21c);cat(17,3)})}
+  boat(1380,1180,.6,0xe8614a);boat(1500,1360,2.4,0x2b84a6);boat(1130,1085,1.9,0xe6a21f);boat(1690,1240,.2,0x3c9f70);
+  for(const[n,x,z]of[['Orchard MRT',-1190,-800],['Somerset MRT',-545,-375],['Dhoby Ghaut MRT',204,-250],['Bencoolen MRT',800,-160],['Bras Basah MRT',738,14],['Fort Canning MRT',139,487],['City Hall MRT',985,430],['Esplanade MRT',1290,425],['Promenade MRT',1985,430],['Raffles Place MRT',960,1545],['Downtown MRT',1085,1935],['Bayfront MRT',1775,1710]]){const[X,Z,h]=beside(x,z,3.6);if(DONE.some(q=>hits(q,X,Z,6)))DONE.push({x:X,z:Z,w:0,d:0,c:1,s:0,mrt:1});put_(X,Z,h,11,7,()=>{box(0,0,0,9,3.4,5,0xcfe3e8,4);box(0,3.4,.4,10.4,.4,6.4,0xffffff);board(n,0,4.5,2.6,9.6,1.5,0,0xd9143a);solid(0,0,9,5,4);man(-3,3.4);man(2.4,3.7)})}
+  // the real buildings: 8 letters each, for place, size, angle and height
+  const A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',gone=DONE.slice();
+  for(let i=0;i<BLDG.length;i+=8){const v=[...BLDG.slice(i,i+8)].map(c=>A64.indexOf(c)),x=(v[0]*64+v[1])/1.7-1100,z=(v[2]*64+v[3])/2-680,w=4*1.055**v[4],d=4*1.055**v[5],h=v[6]/64*PI+(v[7]>>5)*PI,H=(v[7]&31)*4,me={x,z,w:w/2,d:d/2,c:cos(h),s:sin(h)};
+    if(gone.some(q=>hits(q,x,z,2)||hits(me,q.x,q.z,min(q.w,q.d)*.9)))continue;DONE.push(me);const q=surf(x,z);place(x,z,h,()=>block(w,d,H,q.d<40&&/Orchard|Scotts|Paterson|Somerset|Bras B|North B|Victoria|Bayfront|Raffles B|Grange|Killiney/.test(q.e.name)))}
   marks.push(V.length);  // from here on: small things
   // ERP, cameras, signals, one-way and speed signs
   for(const{e,s}of ERPS)facing(e,s,1,0,()=>{const w=e.hw;for(const k of[-1,1]){box(k*(w+1.4),0,0,.7,8,.7,0x50667a);solid(k*(w+1.4),0,.9,.9);box(k*w*.5,6,0,1.2,.6,2,0xf2f2f2)}box(0,6.6,0,2*w+3.4,.8,1,0x50667a);board('ERP $'+ERP,0,8.4,.6,9,2.2,0,0x241b2e,0xffa21c);board('ERP $'+ERP,0,8.4,-.6,9,2.2,1,0x241b2e,0xffa21c)},0);
   for(const{e,s}of CAMS){facing(e,s,1,0,()=>{box(0,.05,0,e.hw*2-1,.05,.4,0xffffff)},0);for(const d of e.one?[1]:[1,-1]){facing(e,s,d,1.3,()=>{cyl(0,0,0,.14,.14,3.6,6,0x50667a);box(0,3.5,0,1,1.2,1.3,0xf5b914);box(0,3.8,.1,.5,.6,1.3,0x241b2e);solid(0,0,.4,.4)});if(d>0?s-e.ra>18:e.len-e.rb-s>18)sign(e,s-d*13,d,'Speed check')}}
-  each_signal((e,s,d)=>{if(!RLC.includes(d>0?e.b:e.a))return;
+  each_signal((e,s,d)=>{if(!RLC.some(k=>k.e===e&&k.d===d))return;
     const words=(x,y,z)=>{box(x,y-1.15,z-.1,2.4,2.3,.08,0xffffff);box(x,y-1.05,z-.05,2.2,2.1,.06,0x0096dc);['Red','Light','Camera'].forEach((t,i)=>board(t,x,y+.66-i*.66,z+.03,2,.66,0,0x0096dc))};
     facing(e,s,d,1.1,()=>words((e.one?e.hw+1.1:e.hw*.5+1.1)/2,6.3,.3));
-    facing(e,s-d*11,d,1.4,()=>{cyl(0,0,0,.13,.13,4.4,6,0x50667a);box(0,4.2,0,.95,1.05,1.2,0xffffff);box(0,4.2,0,1,.3,1.24,0xd9143a);box(0,4.66,.12,.5,.42,1.24,0x241b2e);solid(0,0,.4,.4)});
+    facing(e,s-d*11,d,1.4,()=>{cyl(0,0,0,.13,.13,4.4,6,0x50667a);box(0,4.2,0,.95,1.05,1.2,0xffffff);box(0,4.2,0,1,.42,1.24,0xff7a1a);box(0,4.66,.12,.5,.42,1.24,0x241b2e);solid(0,0,.4,.4)});
     const q=on(e,s-d*24),k=d*(e.hw+1.1),room=d>0?s-24-e.ra:e.len-e.rb-s-24;
     if(room>8&&!SIGNS.some(g=>hypot(g[0]-q.x-q.dz*k,g[1]-q.z+q.dx*k)<7))facing(e,s-d*24,d,1.1,()=>{cyl(0,0,0,.09,.09,4.9,5,0xd9dee0);solid(0,0,.3,.3);words(0,3.8,.05)})});
   for(const{e,s}of UTURN){for(const d of[1,-1])sign(e,s-d*8,d,'U-turn');const p=on(e,s);place(p.x,p.z,atan2(p.dx,p.dz),()=>{box(3,.05,-1.4,.5,.05,7,0xffffff);box(0,.05,2.1,6.5,.05,.5,0xffffff);box(-3,.05,-.8,.5,.05,6,0xffffff);tri([-3,.11,-5.6],[-4.2,.11,-3.7],[-1.8,.11,-3.7],[1,1,1],0)})}
-  for(const e of E){const S=on(e,e.ra+9);if(!e.tun)for(const d of e.one?[1]:[1,-1])sign(e,d>0?e.ra+8:e.len-e.rb-8,d,e.name,0,0x2f8a57,4.4);
+  for(const e of E){const S=on(e,e.ra+9);for(const d of e.one?[1]:[1,-1])sign(e,d>0?e.ra+8:e.len-e.rb-8,d,e.name,0,0x2f8a57,4.4);
     if(e.zone)for(const d of[1,-1])sign(e,d>0?e.ra+12:e.len-e.rb-12,d,e.zone,40,0x2233dd);
     if(e.lim>50)for(const d of[1,-1])sign(e,d>0?e.ra+13:e.len-e.rb-13,d,'',e.lim);
     if(e.one){sign(e,e.ra+12,1,'One way',0,0x2233dd);for(const k of[1,-1])facing(e,e.len-e.rb-1,-1,1.1,()=>{cyl(0,0,0,.09,.09,3.6,5,0xd9dee0);cyl(0,3.5,.04,.85,.85,.1,16,0xd9143a,0,2);box(0,3.35,.08,1.1,.3,.06,0xffffff);solid(0,0,.3,.3)},k);
       for(let s=e.ra+20;s<e.len-e.rb-12;s+=34)for(const k of[1,-1]){const p=on(e,s),o=k*e.hw*.5;place(p.x+p.dz*o,p.z-p.dx*o,atan2(p.dx,p.dz),()=>{box(0,.05,-1,.35,.05,3,0xffffff);tri([0,.11,2.2],[.9,.11,.4],[-.9,.11,.4],[1,1,1],0)})}}}
   each_signal((e,s,d)=>{facing(e,s,d,1.1,()=>{const w=e.one?e.hw+1.1:e.hw*.5+1.1;box(0,0,0,.35,8,.35,0x50667a);solid(0,0,.5,.5);box(w/2,7.6,0,w,.3,.3,0x50667a);box(w,5,0,1,2.7,.6,0x241b2e)})});
   // trees, lamps, people and bus stops, leaving the opening shot clear
-  const open=spot(...START);
-  for(const e of E)if(!e.tun)for(const g of[1,-1])for(let s=e.ra+9;s<e.len-e.rb-9;s+=BIGRD.test(e.name)?9:12){const p=on(e,s),o=(e.hw+2.5)*g,x=p.x+p.dz*o,z=p.z-p.dx*o,q=rnd();if(SIGNS.some(k=>hypot(k[0]-x,k[1]-z)<5.5)||e===open.e&&g>0&&abs(s-open.s-6)<20)continue;
+  const open=Object.values(START).map(q=>spot(...q));
+  for(const e of E)for(const g of[1,-1])for(let s=e.ra+9;s<e.len-e.rb-9;s+=BIGRD.test(e.name)?9:15){const p=on(e,s),o=(e.hw+2.5)*g,x=p.x+p.dz*o,z=p.z-p.dx*o,q=rnd();if(inSea(x,z)&&q<.62||SIGNS.some(k=>hypot(k[0]-x,k[1]-z)<5.5)||g>0&&open.some(o=>o.e===e&&abs(s-o.s-6)<20))continue;
     if(q<.62)tree(x,z,.8+q*.6);else if(q<.8)place(x,z,atan2(-p.dz*g,p.dx*g),()=>{cyl(0,0,0,.12,.08,7.4,5,0xd9dee0);box(0,7.3,1.4,.22,.14,3,0xd9dee0);solid(0,0,.35,.35)});
     else if(q<.88)place(x,z,atan2(-p.dz*g,p.dx*g),()=>{box(0,2.7,0,7,.22,2.4,0x2f7a78);for(const k of[-3.2,3.2])box(k,0,-.8,.2,2.7,.2,0xd9dee0);box(0,.5,-.6,4.6,.14,.6,0xc9a27a);man(-1,-.5,.4);man(1.4,-.5,.4);solid(0,-.7,6.8,1)});
     if(rnd()<(e.name==='Orchard Rd'?.7:.25)){const o=(e.hw+4.6)*g,X=p.x+p.dz*o,Z=p.z-p.dx*o;if(!DONE.some(k=>hits(k,X,Z,.6))){man(X,Z);solid(X,Z,.5,.5)}}}
-  for(const h of PARK){const x0=min(...h.map(p=>p[0])),x1=max(...h.map(p=>p[0])),z0=min(...h.map(p=>p[1])),z1=max(...h.map(p=>p[1])),a=(x1-x0)*(z1-z0);for(let i=0;i<a/(h===PARK[6]?430:170);i++){const x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0);if(within(h,x,z)&&surf(x,z).d>5&&!(abs(x-OX)<146&&abs(z-OZ)<146)&&!DONE.some(q=>hits(q,x,z,4)))h===PARK[4]?0:rnd()<.75?tree(x,z,1.1+rnd()*.9):bush(x,z,1.3)}}
+  for(const h of PARK){const x0=min(...h.map(p=>p[0])),x1=max(...h.map(p=>p[0])),z0=min(...h.map(p=>p[1])),z1=max(...h.map(p=>p[1])),a=(x1-x0)*(z1-z0);for(let i=0;i<a/190;i++){const x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0);const v=surf(x,z).d;if(within(h,x,z)&&v>5&&v<120&&!DONE.some(q=>hits(q,x,z,4)))/Padang/.test(h.n)?0:rnd()<.75?(v>24?wood:tree)(x,z,1.1+rnd()*.9):bush(x,z,1.3)}}
   marks.push(V.length);
-  // the rest of the island
-  const[X0,Z0,X1,Z1]=MB;for(let i=0;i<120;i++){const a=i&1,t=rnd(),o=46+rnd()*90,h=24+rnd()*50,x=a?lerp(X0-120,X1+120,t):i&2?X0-o:X1+o,z=a?(i&2?Z0-o:Z1+o):lerp(Z0-120,Z1+120,t);if(surf(x,z).d>34)box(x,0,z,14+rnd()*16,h,14+rnd()*14,any([0xfaf6ee,0xe8edf2,0xf6e9dc,0xdfeaf0]),1+floor(rnd()*2))}
+  // made-up buildings well back from the roads, so the island doesn't end at the last street
+  for(let i=0;i<2600;i++){const x=lerp(-1190,1300,rnd()),z=lerp(-770,1340,rnd()),d=surf(x,z).d,w=11+rnd()*14,b=10+rnd()*12,H=7+rnd()**3*70;if(x>ux(870)&&z>uz(560)||d<34+min(H,30)*.4||d>240||[[0,0],[16,0],[-16,0],[0,16],[0,-16]].some(([a,c])=>inSea(x+a,z+c)||PARK.some(h=>within(h,x+a,z+c)))||DONE.some(q=>abs(q.x-x)<70&&hits(q,x,z,17)))continue;
+    DONE.push({x,z,w:w/2,d:b/2,c:1,s:0,far:1});box(x,0,z,w,H,b,H<11?any(PASTEL):any([0xfaf6ee,0xe8edf2,0xf6e9dc,0xdfeaf0]),1+floor(rnd()*2));if(H<11)gable(x,H,z,w+.6,2.6,b+.6,0xd0623f);solid(x,z,w,b,H)}
 }
 const each_signal=fn=>{for(const n of Object.values(N))if(n.sig)for(const p of n.arms)if(p.end||!p.e.one)fn(p.e,p.end?p.e.len-p.e.rb+1:p.e.ra-1,p.end?1:-1,p.e[p.end?'gb':'ga'])};
 /* the city is cut into squares so only the nearby ones are drawn */
 const CITY=(()=>{V=[];city();const all=V,m=new Map(),Z=80;for(let i=0;i<all.length;i+=30){const k=floor((all[i]+all[i+10]+all[i+20])/3/Z)+','+floor((all[i+2]+all[i+12]+all[i+22])/3/Z)+(i>=marks[0]&&i<marks[1]?',1':'');m.has(k)?m.get(k).push(i):m.set(k,[i])}
   return[...m].map(([k,ix])=>{const a=new Float32Array(ix.length*30);ix.forEach((o,n)=>{for(let q=0;q<30;q++)a[n*30+q]=all[o+q]});const[x,z,small]=k.split(',').map(Number);return{...upload(a),x:(x+.5)*Z,z:(z+.5)*Z,small,d:0}})})();
-const GROUND=mesh(()=>quad([-1600,0,1600],[1600,0,1600],[1600,0,-1600],[-1600,0,-1600],[0,0,0],10));
+const GROUND=mesh(()=>quad([-1600,0,1700],[1700,0,1700],[1700,0,-1600],[-1600,0,-1600],[0,0,0],10)),
+  // parks and water are big pieces, so they are always drawn, just above the ground
+  FLAT=mesh(()=>{for(const h of PARK)fan(h,.02,[1,1,1],17);for(const[a,b,c]of ears(SEA))tri([a[0],.03,a[1]],[c[0],.03,c[1]],[b[0],.03,b[1]],[.16,.52,.62],12)});
 const LOW=COL.filter(q=>q.a<1.5),DECK=COL.filter(q=>q.a>3),TALL=COL.filter(q=>q.b>4&&min(q.w,q.d)>1.4);
 
 /* ---------- things that move ---------- */
@@ -569,7 +647,7 @@ const OFFICER=mesh(()=>{const u=0x22386b,k=0x141a2b,f=SKIN[0];
   box(0,2,.02,.62,.4,.2,0x2a2024);box(0,2,.24,.56,.52,.4,f);box(0,2.08,.45,.22,.05,.03,0x8d4a3c);
   box(0,2.46,.2,.7,.24,.66,0xffffff);box(0,2.44,.21,.72,.08,.68,k);box(0,2.42,.6,.58,.05,.26,k);
   box(0,1.32,.72,.46,.6,.06,0xffdce2);box(.2,1.5,.78,.05,.4,.05,k)});
-const TRAIN=mesh(()=>{for(let i=-1;i<2;i++){box(0,.2,i*17,2.8,3,16.4,0xffffff);box(0,1.5,i*17,2.88,1.05,15,0x24313f);box(0,.7,i*17,2.88,.35,16.4,0xd9143a)}});
+
 const FOLK=[0,1,2,3,4].map(()=>mesh(()=>man(0,0)));
 const ARROW=mesh(()=>{const o=[[0,1.15],[-.95,-.05],[-.36,-.05],[-.36,-1],[.36,-1],[.36,-.05],[.95,-.05]],P=(i,y,g=1)=>[o[i%7][0]*g,y,o[i%7][1]*g];
   for(const[g,y,c]of[[1.22,-.12,[.14,.1,.18]],[1,.1,[1,1,1]]]){tri(P(0,y,g),P(6,y,g),P(1,y,g),c,5);quad(P(2,y,g),P(5,y,g),P(4,y,g),P(3,y,g),c,5)}});
@@ -581,7 +659,7 @@ const SIG=[0,1].map(g=>[0xff3b3b,0xffb81c,0x3bff8f].map((c,i)=>mesh(()=>each_sig
 
 /* signboard lettering, redrawn once the web font arrives */
 const atlas=gl.createTexture();
-function letters(){const c=document.createElement('canvas');c.width=2048;c.height=2880;const x=c.getContext('2d'),css=n=>'#'+n.toString(16).padStart(6,'0');x.textAlign='center';x.textBaseline='middle';
+function letters(){const c=document.createElement('canvas');c.width=2048;c.height=3840;const x=c.getContext('2d'),css=n=>'#'+n.toString(16).padStart(6,'0');x.textAlign='center';x.textBaseline='middle';
   SG.forEach((s,i)=>{const X=i%4*512,Y=floor(i/4)*96;x.fillStyle=css(s.bg);x.fillRect(X,Y,512,96);x.save();x.translate(X+256,Y+52);x.font='66px Bungee,"Arial Black",sans-serif';const k=512/s.w/(96/s.h),f=min(1.05,470/(x.measureText(s.t).width*k));x.scale(k*f,f);x.fillStyle=css(s.fg);x.fillText(s.t,0,0);x.restore()});
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,atlas);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.activeTexture(gl.TEXTURE0)}
 letters();document.fonts?.load('66px Bungee').then(letters,()=>{});
@@ -589,17 +667,19 @@ letters();document.fonts?.load('66px Bungee').then(letters,()=>{});
 /* ---------- game state ---------- */
 let mode='menu',T=0,R=0,S,best=0;const BEST='kenasaman.best';try{best=+localStorage.getItem(BEST)||0}catch{}
 const I={l:0,r:0,g:0,b:0,c:0,s:0},A=[],CARS=[],LOCK={};
-const lamp=ns=>{const p=T%11,q=ns?p:(p+5.5)%11;return q<4.3?2:q<5.2?1:0};  // 2 green, 1 amber, 0 red
+const lamp=ns=>{const p=T%11,q=ns?p:(p+5.5)%11;return q<4?2:q<5.2?1:0},redFor=ns=>(ns?T%11:(T%11+5.5)%11)-5.2;  // redFor: seconds since the light turned red
+//  // 2 green, 1 amber, 0 red
 const inside=(q,x,z)=>hits(q,x,z,0);
 
 /* ---------- finding the legal way there ---------- */
 const outs=n=>n.arms.flatMap(a=>a.end?a.e.one?[]:[{e:a.e,d:-1,to:a.e.a}]:[{e:a.e,d:1,to:a.e.b}]);
 const cut=(e,p,q)=>{const m=e.g.map(g=>g.s).filter(v=>v>min(p,q)&&v<max(p,q));if(q<p)m.reverse();return[p,...m,q].map(v=>{const o=on(e,v);return[o.x,o.z]})};
-/* shortest route from s on road e, heading d, to stop t, obeying one-way streets and with no U-turns except at dead ends */
+/* shortest route from s on road e, heading d, to stop t, obeying one-way streets and with no U-turns except where there is no other way out */
+const stuckAt=(n,e)=>!outs(n).some(o=>o.e!==e);
 function path(e,s,d,t){const te=E[t.e],p=on(e,s);if(te===e&&(t.s-s)*d>-3)return{d:abs(t.s-s),pts:cut(e,s,t.s)};
   const Q=[{e,d,to:d>0?e.b:e.a,c:d>0?e.len-s:s,up:null}],best={},done=new Set();let end=null;
   while(Q.length){Q.sort((a,b)=>a.c-b.c);const u=Q.shift(),k=u.e.i*2+(u.d>0?1:0);if(end&&u.c>=end.c)break;if(done.has(k))continue;done.add(k);
-    for(const o of outs(N[u.to])){if(o.e===u.e&&N[u.to].arms.length>1)continue;
+    for(const o of outs(N[u.to])){if(o.e===u.e&&!stuckAt(N[u.to],u.e))continue;
       if(o.e===te){const c=u.c+(o.d>0?t.s:te.len-t.s);if(!end||c<end.c)end={c,up:u,d:o.d}}
       const c=u.c+o.e.len+8,q=o.e.i*2+(o.d>0?1:0);if(!done.has(q)&&!(c>=best[q])){best[q]=c;Q.push({...o,c,up:u})}}}
   if(!end)return{d:hypot(t.x-p.x,t.z-p.z)*1.5,pts:[[p.x,p.z],[t.x,t.z]],lost:1};
@@ -614,21 +694,26 @@ const ahead=l=>{const p=S.way?.pts;if(!p)return[S.job.x,S.job.z];for(let i=1;i<p
 
 /* ---------- orders ---------- */
 const stop=(t,a,b,f,g=1)=>{const{e,s}=spot(a,b,f),p=on(e,s),o=g*e.hw*.4;return{t,e:e.i,s,x:p.x+p.dz*o,z:p.z-p.dx*o}};
-/* estate stops are given as block column, block row, side of the block, offset */
-const kerb=([t,i,j,d,o])=>{const v=d==='w'||d==='e',I=d==='e'?i+1:i,J=d==='s'?j+1:j,a=EN(I,J),b=v?EN(I,j+1):EN(i+1,J),e=E.find(q=>q.a===a&&q.b===b);return stop(t,a,b,((v?BZ[j]-GR[j]:BX[i]-GR[i])+o-e.ra)/(e.len-e.ra-e.rb),d==='s'||d==='w'?1:-1)};
-const FOOD=[stop('Ice cream uncle','OR4','OR5',.4),stop('Atas Mall food court','OR1','OR2',.35),stop('Kopi auntie','PN3','RV2',.35),stop('Zi char boss','RV1','HL2',.35),stop('Bubble tea queue','PN3','SM1',.5),stop('Nasi lemak makcik','BB2','ST2',.5),stop('Prata corner','NB1','NB2',.55),stop('Satay uncle','SA3','ST4',.45),stop('Chicken rice stall','BB1','BB2',.3),stop('Wanton mee, level 4','OB1','PT1',.35),...[['Hawker chicken rice',0,1,'s',-6],['Hawker nasi lemak',0,1,'n',8],['Shophouse zi char',3,1,'s',4],['Shophouse prata',3,1,'n',-6],['Mall bubble tea',2,1,'s',8],['Kopitiam, Blk 333',2,3,'n',6]].map(kerb)];
-const HOME=[stop('Hotel lobby, Scotts Rd','SC','OR1',.45),stop('Tai tai, Grange Rd condo','SM1','PT2',.45),stop('Paterson Rd, level 28','PT1','PT2',.45),stop('Istana guardhouse','OR4','OR5',.72),stop('Museum ticket counter','ST1','BB1',.5),stop('Student, Stamford Rd','ST2','ST1',.5),stop('Cathedral wedding','ST3','NB1',.5),stop('Team tent, the Padang','SA3','ST4',.75),stop('Office, High St','HL2','NB2',.5),stop('Porter, Grand Old Hotel','BB3','BB4',.5),stop('Fire station, Hill St','HL1','HL2',.35),stop('River Valley condo','RV2','RV1',.7),stop('Clemenceau Ave, level 9','PN2','RV1',.65),stop('Bookshop, Bras Basah Rd','BB1','BB2',.8),stop('Memorial park picnic','BB4','BB5',.5),stop('Salon, Orchard Turn','OR2','OB1',.5),...[['Blk 101 #12-88',0,0,'n',8],['Blk 102 #04-44, lift spoil',0,0,'s',5],['Kancheong Primary',1,0,'n',0],['Blk 128 #09-10',2,0,'e',6],['The Atas guardhouse',3,0,'s',-4],['Blk 244 #02-16',0,2,'w',-6],['Blk 251 #10-03',1,2,'n',10],['Kan Cheong CC',2,2,'s',4],['Blk 270 #07-21',3,2,'e',-8],['Blk 271 #15-09',3,2,'s',-6],['Goondu Logistics',0,3,'n',4],['Blk 318 #11-30',1,3,'n',-8],['Blk 319 #03-55',1,3,'s',6],['Blk 333 #08-08',2,3,'s',0],['Site office',3,3,'n',-6]].map(kerb)];
-const choose=(L,a,b)=>{const W=L.map(t=>({t,d:way(t).d})),ok=W.filter(w=>w.d>a&&w.d<b);return ok.length?pick(ok):W.sort((x,y)=>abs(x.d-a)-abs(y.d-a))[0]};
-function newJob(){const{t}=choose(FOOD.filter(f=>f.t!==S.last),45,300);S.last=t.t;S.job={...t,food:0};S.hold=0;S.wt=0}
+/* a stop at the kerb nearest to a real place, given in metres. The people and shops are invented */
+const at=(t,x,z)=>{const{e,s,g}=snap(x,z),p=on(e,s),o=g*e.hw*.4;return{t,e:e.i,s,x:p.x+p.dz*o,z:p.z-p.dx*o}},stops=l=>l.split('|').map(q=>{const[t,x,z]=q.split(':');return at(t,+x,+z)});
+const FOOD=stops("Ice cream uncle:-370,-450|Atas Mall food court:-1120,-765|Laksa stall, Tanglin:-1880,-1060|Wanton mee, level 4:-1330,-820|Dim sum auntie, Scotts Rd:-1130,-1180|Bubble tea queue:-560,-365|Kopi auntie, Killiney Rd:-480,-150|Zi char boss, River Valley:-430,140|Claypot rice, Tank Rd:30,270|Curry puff auntie, Buyong Rd:-2,-394|Prata corner, Selegie Rd:660,-430|Chicken rice, Middle Rd:1075,-289|Durian uncle, Waterloo St:868,-128|Nasi lemak makcik:985,40|Rojak man, North Bridge Rd:1216,54|Fish soup, Beach Rd:1330,130|Teh tarik, Hill St:640,560|Satay by the water:1470,790|Sandwich bar, Marina Blvd:1290,1815|Satay street, Robinson Rd:850,1660|Popiah auntie, Cross St:838,1762|Noodle bar, Bayfront Ave:1830,1560".replace(/:(-?\d+),/g,':$1:'));
+const HOME=stops("Hotel lobby, Scotts Rd:-1075,-1250|Condo, Claymore Rd:-1580,-1170|Hotel porter, Cuscaden Rd:-1790,-960|Office, Tomlinson Rd:-1972,-911|Salon, Orchard Turn:-960,-590|Clinic, Mount Elizabeth:-810,-1020|Cairnhill Rd, level 21:-640,-830|Bideford Rd, level 9:-735,-830|Tai tai, Grange Rd condo:-1150,-335|Paterson Rd, level 28:-1440,-530|Student, Somerset Rd:-660,-410|Flat, Devonshire Rd:-590,-210|St Thomas Walk, gate 3:-770,-90|Oxley Rise, gate 2:-60,-100|River Valley condo:-300,120|Clemenceau Ave, level 9:100,60|Istana guardhouse:90,-330|Teacher, Sophia Rd:350,-660|Wilkie Rd flat:600,-630|Poly student, Handy Rd:440,-275|Artist, Prinsep St:665,-246|Hostel, Bencoolen St:790,-190|Flower stall, Waterloo St:965,-243|Library, Victoria St:1110,-130|Museum ticket counter:640,70|Student, Stamford Rd:909,316|Cathedral wedding:940,450|Team tent, the Padang:1030,640|Office, High St:700,698|Fire station, Hill St:690,470|Grand Old Hotel:1275,200|Convention hall, Temasek Blvd:1640,440|Office, Raffles Blvd:1800,605|Stage door, Raffles Ave:1400,690|Big wheel ticket booth:2160,740|Old Post Office hotel:1140,1275|Banker, Collyer Quay:965,1545|Trader, Raffles Quay:935,1700|Level 50, Marina Blvd:1080,1690|Intern, Marina View:1090,1820|Office, Central Blvd:1160,1985|Triple Tower Hotel:1900,1440|Condo, Marina Way:1330,1970|Fullerton Rd jogger:1150,1230".replace(/:(-?\d+),/g,':$1:'));
+/* an order: one of the places above if it is a good distance away by legal roads, or else an invented customer on any real street */
+const WHO=[['Kopi stall','Prata shop','Chicken rice','Laksa auntie','Wanton mee','Nasi lemak','Bubble tea','Satay uncle','Kaya toast','Fish soup','Popiah uncle','Rojak man','Durian uncle','Zi char boss'],['Office lobby','Condo guardhouse','Hotel lobby','Tired nurse','Student','Tai tai','Uncle, level 12','Auntie, level 3','Hair salon','Gym','Clinic','Site office']];
+const choose=(L,a,b)=>{const P=S.p,ok=[];for(const t of L)if(t.t!==S.last&&hypot(t.x-P.x,t.z-P.z)<b){const d=way(t).d;if(d>a&&d<b)ok.push({t,d})}if(ok.length&&random()<.55)return pick(ok);
+  const by=LONG.filter(e=>{const p=on(e,e.len/2);return e.len-e.ra-e.rb>34&&hypot(p.x-P.x,p.z-P.z)<b+e.len/2});
+  for(let i=0;i<300&&by.length;i++){const e=pick(by),g=e.one||random()<.5?1:-1;const s=lerp(e.ra+14,e.len-e.rb-14,random()),p=on(e,s),o=g*e.hw*.4,t={t:pick(WHO[L===FOOD?0:1])+', '+e.name,e:e.i,s,x:p.x+p.dz*o,z:p.z-p.dx*o};if(hypot(t.x-P.x,t.z-P.z)>b)continue;const d=way(t).d;if(d>a&&d<b)return{t,d}}
+  return ok.length?pick(ok):L.map(t=>({t,d:way(t).d})).filter(w=>w.d>40).sort((x,y)=>abs(x.d-a)-abs(y.d-a))[0]};
+const newJob=(a=45,b=200)=>{const{t}=choose(FOOD,a,b);S.last=t.t;S.job={...t,food:0};S.hold=0;S.wt=0};
 function arrive(){const j=S.job;S.hold=0;S.wt=0;S.still=-5;
-  if(!j.food){const{t,d}=choose(HOME,110,430);S.job={...t,food:1,from:j.t,pay:5*round(11+d*.1),tip:70,tip0:70,dec:70/(d/11+9)};
-    say(pick(['Customer: boss, where are you ah?','Customer: extra chilli got or not?','Customer: soup don\u2019t spill hor.','Customer: I damn hungry, chiong please.','Customer: lobby lift only, other one spoil.']));tone(520,.09);tone(780,.14,.05,780,.09)}
+  if(!j.food){const far=random()<.16,{t,d}=far?choose(HOME,420,900):choose(HOME,110,340);S.job={...t,food:1,from:j.t,pay:5*round(11+d*.1),tip:70,tip0:70,dec:70/(d/11+9)};
+    say(far?'Long trip! Customer: far a bit, but I pay well.':pick(['Customer: boss, where are you ah?','Customer: extra chilli got or not?','Customer: soup don\u2019t spill hor.','Customer: I damn hungry, chiong please.','Customer: lobby lift only, other one spoil.']));tone(520,.09);tone(780,.14,.05,780,.09)}
   else{const m=S.wet?1.5:1,p=round(j.pay*m),t=round(j.tip);S.n++;S.pay+=p;S.tips+=t;S.cash+=p+t;say(`+${cash(p+t)}  ${t>45?pick(['Soup still hot!','Wah, so fast.','Five stars!']):t>15?pick(['Steady lah.','Can, can.','Thank you boss.']):pick(['Noodles become kueh.','Customer sighed.'])}`);
     [660,880,1100].forEach((f,i)=>tone(f,.12,.05,f,i*.08));if(S.cash>=GOAL&&!S.won){S.won=1;setTimeout(()=>say('Enough for COE! The rest is kopi money.'),1500)}newJob()}}
 
 /* ---------- the law ----------
-   A red light needs a red light camera or an officer watching. Speeding needs a speed camera. Yellow boxes, people crossing,
-   crashes and one-way streets always count. Everything else needs an officer watching. With Fines on "Every offence", all of it counts. */
+   A red light needs a red light camera or an officer watching. Speeding needs the police laser or an officer. Yellow boxes, people crossing,
+   crashes and one-way streets always count. Everything else needs an officer watching. With Fines on "Every time", all of it counts. */
 const ALWAYS=/^(red|fast|box|walk|care|oneway)/;
 function log(k,n,v,p=0){const e=S.log[k]||(S.log[k]=[n,0,0,0]);e[1]++;e[2]+=v;e[3]+=p}
 const flash=()=>{if(!still)$('fl').animate([{opacity:.6},{opacity:0}],320)};
@@ -644,17 +729,19 @@ function law(dt){const P=S.p,q=surf(P.x,P.z),e=q.e,f=abs(P.f),d=sin(P.h)*q.dx+co
   const passed=p=>p.e===e&&S.pe===e.i&&(S.ps-p.s)*(q.s-p.s)<0&&q.d<2;
   for(const g of ERPS)if(passed(g)){S.cash-=ERP;log('erp','ERP',ERP);buzz(40);say(`ERP beep. ${cash(-ERP)}`);tone(1500,.12,.05);tone(1500,.12,.05,1500,.18)}
   for(const c of CAMS)if(passed(c)){const o=f*KMH-S.lim;if(o>2){fine(o<=20?'fast1':o<=30?'fast2':'fast3');flash()}}
+  {const o=f*KMH-S.lim;S.fast=see&&o>2&&!q.jn?(S.fast||0)+dt:0;if(S.fast>.6){S.fast=-9;fine(o<=20?'fast1':o<=30?'fast2':'fast3',see)}}
   if(!q.jn)S.grp=q.end?e.gb:e.ga;
-  else if(!S.jn&&f>3){if(q.n.sig){if(lamp(S.grp)===0){const cam=RLC.includes(q.n.id);if(cam||see){fine('red',cam?null:see);if(cam)flash()}else say('Red light! No camera, no saman. Still dangerous.')}}else{const o=LOCK[q.n.id];if(see&&o?.j&&o.j.t<.7){const x=o.j.cx-o.j.x0,z=o.j.cz-o.j.z0;if(x*cos(P.h)-z*sin(P.h)>.5*hypot(x,z))fine('give',see)}}}
-  S.jn=q.jn;
+  S.since=q.jn?0:(S.since||0)+dt;  // seconds since the last junction. Where two sets of lights are very close, there is no fair chance to stop for the second
+  if(q.jn&&!S.jn&&f>3){if(q.n.sig){if(lamp(S.grp)===0&&redFor(S.grp)>.3&&!(S.last2<1.8&&e.len-e.ra-e.rb<30)){const cam=RLC.some(k=>k.n===q.n&&k.e===e);if(cam||see){fine('red',cam?null:see);if(cam)flash()}else say('Red light! No camera, no saman. Still dangerous.')}}else{const o=LOCK[q.n.id];if(see&&q.n.arms.length>2&&o?.j&&o.j.t<.7){const x=o.j.cx-o.j.x0,z=o.j.cz-o.j.z0;if(x*cos(P.h)-z*sin(P.h)>.5*hypot(x,z))fine('give',see)}}}
+  S.jn=q.jn;S.last2=S.since;
   if(q.jn||S.off>2)S.seg=-1;else if(q.road){
     if(!e.one&&e.hw>7.5&&S.pe===e.i&&q.x*S.px<0&&see)fine('line',see);
-    if(abs(d)>.8){const g=Math.sign(d),ok=UTURN.some(u=>u.e===e&&abs(u.s-q.s)<15);if(S.seg===e.i&&S.dir===-g&&see&&!ok&&!e.one)fine('uturn',see);S.seg=e.i;S.dir=g;
+    if(abs(d)>.8){const g=Math.sign(d),ok=UTURN.some(u=>u.e===e&&abs(u.s-q.s)<15)||q.dj<18&&stuckAt(q.n,e);if(S.seg===e.i&&S.dir===-g&&see&&!ok&&!e.one)fine('uturn',see);S.seg=e.i;S.dir=g;
       const w0=S.wrong;S.wrong=(e.one?g<0:q.x*g<-1)&&f>3?S.wrong+dt:0;if(e.one&&w0<.3&&S.wrong>=.3)say('Wrong way! One-way street.');
       if(S.wrong>(e.one?2:1.6)&&(e.one||see)){fine(e.one?'oneway':'flow',see);S.wrong=0}}}
   S.off=!q.road&&f>3?S.off+dt:0;if(see&&S.off>.35)fine(P.deck?'deck':q.pave?'kerb':PARK.some(h=>within(h,P.x,P.z))?'grass':'plaza',see);
   const red=!q.jn&&q.n.sig&&q.dj>4.5&&q.dj<26&&lamp(q.end?e.gb:e.ga)<2;  // waiting behind the line at a red light is fine
-  const ps=sin(P.h),pc=cos(P.h),held=f<1&&!q.jn&&(!q.n.sig&&q.dj>4.5&&q.dj<9||CARS.some(o=>{const x=o.x-P.x,z=o.z-P.z,a=x*ps+z*pc;return a>0&&a<10&&abs(x*pc-z*ps)<2.4})||WALK.some(o=>o.on&&hypot(o.x-P.x,o.z-P.z)<14)),
+  const ps=sin(P.h),pc=cos(P.h),held=f<1&&!(q.jn&&q.n.sig)&&(!q.n.sig&&q.dj>-2.5&&q.dj<9||CARS.some(o=>{const x=o.x-P.x,z=o.z-P.z,a=x*ps+z*pc;return a>0&&a<9+o.k.L&&abs(x*pc-z*ps)<2.6})||WALK.some(o=>o.on&&hypot(o.x-P.x,o.z-P.z)<14)),
     zb=f<1&&ARMS.some(a=>abs((P.x-a.x)*a.dx+(P.z-a.z)*a.dz)<1.7&&abs((P.x-a.x)*a.dz-(P.z-a.z)*a.dx)<a.hw);
   S.zs=zb&&q.road&&!red?(S.zs||0)+dt:0;S.still=f<1&&q.road&&!red&&!held?S.still+dt:0;const w=S.still,mid=(e.one||e.hw<7.5)&&q.dj>16;
   if(q.jn&&q.n.sig){if(w>2){fine('box');S.still=0}}
@@ -663,7 +750,7 @@ function law(dt){const P=S.p,q=surf(P.x,P.z),e=q.e,f=abs(P.f),d=sin(P.h)*q.dx+co
   S.pe=e.i;S.ps=q.s;S.px=q.x}
 
 /* ---------- people use the zebra crossings ---------- */
-const WALK=ARMS.filter((a,i)=>!a.est||i%2).map((a,i)=>{const d=random()<.5?1:-1;return{a,m:FOLK[i%5],u:-(a.hw+2.6)*d,d,wait:random()*8,x:a.x,z:a.z,h:0,on:false}});
+const WALK=ARMS.map((a,i)=>{const d=random()<.5?1:-1;return{a,m:FOLK[i%5],u:-(a.hw+2.6)*d,d,wait:random()*8,x:a.x,z:a.z,h:0,on:false}});
 function people(dt){const P=S.p;for(const w of WALK){const a=w.a,L=a.hw+2.6;
   if(w.wait>0){w.wait-=dt;if(w.wait<=0&&!w.on&&(CARS.some(c=>hypot(c.x-a.x,c.z-a.z)<(c.v>3?13:8))||abs(P.f)>5&&hypot(P.x-a.x,P.z-a.z)<18))w.wait=.5}
   else{w.u+=w.d*2.5*dt;if(w.u*w.d>L){w.u=L*w.d;w.d=-w.d;w.wait=3+random()*7}}
@@ -700,14 +787,15 @@ function bang(k,cost){if(S.ouch>0)return;S.ouch=1.4;S.shake=k;buzz(90);tone(110,
 const span=e=>e.len-e.ra-e.rb-7.7;  // from the exit of one junction to the stop line of the next
 const lanePos=(e,d,o,t)=>{const p=on(e,d>0?e.ra+1.5+t:e.len-e.rb-1.5-t),dx=p.dx*d,dz=p.dz*d;return{x:p.x+dz*o,z:p.z-dx*o,dx,dz}};
 const offs=(e)=>e.one?pick([.5,-.5])*e.hw:e.hw*.5;
-/* put a car on a random road, between a and b away from the rider */
-function drop(c,a,b){const P=S?.p||{x:0,z:0};for(let i=0;i<40;i++){const e=pick(E),L=span(e);if(L<c.k.L*2+4)continue;const d=e.one||random()<.5?1:-1,o=offs(e),t=random()*(L-c.k.L-1),p=lanePos(e,d,o,t),r=hypot(p.x-P.x,p.z-P.z);if(r<a||r>b||CARS.some(q=>q!==c&&hypot(q.x-p.x,q.z-p.z)<14))continue;
+/* put a car on a random road, long roads more often, between a and b away from the rider */
+const LONG=E.flatMap(e=>Array(max(1,ceil(span(e)/40))).fill(e));
+function drop(c,a,b){const P=S?.p||{x:0,z:0};for(let i=0;i<60;i++){const e=pick(LONG),L=span(e);if(L<c.k.L*2+4)continue;const d=e.one||random()<.5?1:-1,o=offs(e),t=random()*(L-c.k.L-1),p=lanePos(e,d,o,t),r=hypot(p.x-P.x,p.z-P.z);if(r<a||r>b||CARS.some(q=>q!==c&&hypot(q.x-p.x,q.z-p.z)<14))continue;
   Object.assign(c,{e,d,o,t,j:null,from:d>0?e.a:e.b,x:p.x,z:p.z,h:atan2(p.dx,p.dz)});return true}}
 for(let n=0;n<26;n++){const c={k:n%6===5?KIND.bus:n%4===3?KIND.van:KIND.car,v:6,c:n%6===5?[.92,.3,.28]:PAINT[n%7],x:1e4,z:1e4,j:null,t:0};if(drop(c,0,9e3))CARS.push(c)}
 function traffic(dt){const P=S.p,pq=surf(P.x,P.z),pj=mode==='play'&&pq.jn?pq.n.id:'';for(const c of CARS){
-  if(!c.j&&hypot(c.x-P.x,c.z-P.z)>300&&drop(c,130,270))continue;
+  c.idle=c.v<.3?(c.idle||0)+dt:0;const away=hypot(c.x-P.x,c.z-P.z);if(!c.j&&(away>300||away>95&&c.idle>14)&&drop(c,130,270)){c.idle=0;continue}  // a car stuck in a long queue out of sight starts again elsewhere
   const e=c.e,s=sin(c.h),k=cos(c.h),id=c.d>0?e.b:e.a,n=N[id];let go=true,rem=99,gap=99;
-  if(!c.j){rem=span(e)-c.k.L-.4-c.t;const q=LOCK[id];go=(!q||q===c)&&pj!==id&&(!n.sig||lamp(c.d>0?e.gb:e.ga)===2)&&!CARS.some(o=>o!==c&&!o.j&&(o.from===id&&o.t<o.k.L||o.e===e&&o.d===c.d&&abs(o.o-c.o)<2&&o.t>c.t))}
+  if(!c.j){rem=span(e)-c.k.L-.4-c.t;const q=LOCK[id];go=(n.join||(!q||q===c)&&pj!==id)&&(!n.sig||lamp(c.d>0?e.gb:e.ga)===2)&&!CARS.some(o=>o!==c&&!o.j&&(o.from===id&&o.t<o.k.L||o.e===e&&o.d===c.d&&abs(o.o-c.o)<2&&o.t>c.t))}
   const see=(x,z,r,wide=0)=>{const a=x-c.x,b=z-c.z,f=a*s+b*k;if(f>0&&f<24&&abs(a*k-b*s)<c.k.W+1.1+wide)gap=min(gap,f-r-c.k.L)};
   const same=(o,e,d,l)=>o.e===e&&o.d===d&&abs(o.o-l)<2;
   for(const o of CARS)if(o!==c&&(same(o,e,c.d,c.o)||c.j&&same(o,c.j.e,c.j.d,c.j.o)))see(o.x,o.z,o.k.L);
@@ -715,16 +803,17 @@ function traffic(dt){const P=S.p,pq=surf(P.x,P.z),pj=mode==='play'&&pq.jn?pq.n.i
   c.w=mode==='play'&&gap<clear&&gap<5&&c.v<.4?(c.w||0)+dt:0;if(c.w>2.5){c.w=-5;if(c.j)c.q=4;buzz(250);say(pick(['PONNN! Uncle horn you.','Driver: eh, move lah!']));tone(330,.5,.09);tone(415,.5,.09)}
   let v=min(c.q?3.5:c.k.v*(e.lim>50?1.25:1),max(0,(gap-1.4)*1.7));if(!go)v=min(v,max(0,rem*1.6));c.v+=clamp(v-c.v,-24*dt,7*dt);
   if(c.j){const j=c.j;j.t+=c.v*dt/j.len;const t=min(1,j.t),a=(1-t)*(1-t),b=2*t*(1-t),g=t*t;c.x=a*j.x0+b*j.cx+g*j.x1;c.z=a*j.z0+b*j.cz+g*j.z1;c.h=atan2((1-t)*(j.cx-j.x0)+t*(j.x1-j.cx),(1-t)*(j.cz-j.z0)+t*(j.z1-j.cz));
-    if(t>=1){delete LOCK[id];Object.assign(c,{e:j.e,d:j.d,o:j.o,t:0,from:id,j:null})}}
+    if(t>.65&&n.sig&&LOCK[id]===c)delete LOCK[id];  // on a green light the next car may follow before this one is right across
+    if(t>=1){if(LOCK[id]===c)delete LOCK[id];Object.assign(c,{e:j.e,d:j.d,o:j.o,t:0,from:id,j:null})}}
   else{c.t+=c.v*dt;const p=lanePos(e,c.d,c.o,c.t);c.x=p.x;c.z=p.z;c.h=atan2(p.dx,p.dz);
     if(go&&rem<.15){const all=outs(n).filter(o=>o.e!==e),can=all.filter(o=>span(o.e)>c.k.L*2+4&&N[o.to].arms.length>1);if(!can.length){drop(c,130,900);continue}
       const fit=can.filter(o=>!CARS.some(q=>q!==c&&!q.j&&q.e===o.e&&q.d===o.d&&q.t<q.k.L+c.k.L*2+2));if(!fit.length){c.t-=c.v*dt;c.v=0;continue}
-      const u=pick(fit),l=offs(u.e),q=lanePos(u.e,u.d,l,0),X=p.dx*q.dz-p.dz*q.dx;let m=abs(X)>.25?((q.x-c.x)*q.dz-(q.z-c.z)*q.dx)/X:-1,cx,cz;if(m>0){cx=c.x+p.dx*m;cz=c.z+p.dz*m}else{cx=(c.x+q.x)/2;cz=(c.z+q.z)/2}
-      LOCK[id]=c;c.j={e:u.e,d:u.d,o:l,t:0,x0:c.x,z0:c.z,cx,cz,x1:q.x,z1:q.z,len:(hypot(cx-c.x,cz-c.z)+hypot(q.x-cx,q.z-cz))*.92}}}}}
+      const u=pick(fit),l=n.join&&u.e.one?Math.sign(c.o)*u.e.hw*.5:offs(u.e),q=lanePos(u.e,u.d,l,0),X=p.dx*q.dz-p.dz*q.dx;let m=abs(X)>.25?((q.x-c.x)*q.dz-(q.z-c.z)*q.dx)/X:-1,cx,cz;if(m>0){cx=c.x+p.dx*m;cz=c.z+p.dz*m}else{cx=(c.x+q.x)/2;cz=(c.z+q.z)/2}
+      if(!n.join)LOCK[id]=c;c.j={e:u.e,d:u.d,o:l,t:0,x0:c.x,z0:c.z,cx,cz,x1:q.x,z1:q.z,len:(hypot(cx-c.x,cz-c.z)+hypot(q.x-cx,q.z-cz))*.92}}}}}
 
 /* ---------- traffic police officers walk up and down one pavement each, never far from the rider ---------- */
 const beatPos=(a,s)=>{const p=on(a.e,s),o=a.g*(a.e.hw+1.6);return[p.x+p.dz*o,p.z-p.dx*o]};
-function post(a){for(let i=0;i<60;i++){const e=pick(E);if(e.tun)continue;const s=lerp(e.ra+4,e.len-e.rb-4,random()),g=pick([1,-1]),p=on(e,s),r=hypot(p.x-S.p.x,p.z-S.p.z);if(r<45||r>230||A.some(b=>b!==a&&b.e===e&&b.g===g))continue;Object.assign(a,{e,g,s,d:pick([1,-1]),write:0,h:0});[a.x,a.z]=beatPos(a,s);return a}return null}
+function post(a){for(let i=0;i<60;i++){const e=pick(E),s=lerp(e.ra+4,e.len-e.rb-4,random()),g=pick([1,-1]),p=on(e,s),r=hypot(p.x-S.p.x,p.z-S.p.z);if(r<45||r>230||A.some(b=>b!==a&&b.e===e&&b.g===g))continue;Object.assign(a,{e,g,s,d:pick([1,-1]),write:0,h:0});[a.x,a.z]=beatPos(a,s);return a}return null}
 function addOfficer(){const a=post({});if(a)A.push(a)}
 function patrol(dt){const P=S.p;A.forEach((a,i)=>{
   if(mode!=='play'&&mode!=='pause'&&mode!=='map'){if(!i){a.x=P.x-sin(P.h)*3+cos(P.h)*.5;a.z=P.z-cos(P.h)*3-sin(P.h)*.5;a.h=P.h-.35;a.write=1}return}
@@ -755,13 +844,13 @@ function shadowMap(){if(shTex){gl.deleteTexture(shTex);gl.deleteFramebuffer(shFb
 function resize(){const d=min(devicePixelRatio||1,2)*scale;cv.width=max(1,round(innerWidth*d));cv.height=max(1,round(innerHeight*d))}
 addEventListener('resize',resize);
 function draw(m,M=ID,t=ONE,a=1){gl.uniformMatrix4fv(cur.u('M'),false,M);if(cur===MAIN){gl.uniform3fv(cur.u('tint'),t);gl.uniform1f(cur.u('al'),a)}gl.bindVertexArray(m.a);gl.drawArrays(m.mode,0,m.n)}
-function actors(){const P=S.p,z=view.z;if(hypot(P.x-OX,P.z-OZ)<560)metro();const g=LV[lvl];for(const c of CITY){const x=c.x-P.x,y=c.z-P.z,d=c.d=hypot(x,y);if(cur===DEPTH?d<(lvl?115:140)&&(lvl<2||!c.small):d<(c.small?g.near:g.far)&&(d<100||-x*z[0]-y*z[2]>d*.3))draw(c)}
+function actors(){const P=S.p,z=view.z;const g=LV[lvl];for(const c of CITY){const x=c.x-P.x,y=c.z-P.z,d=c.d=hypot(x,y);if(cur===DEPTH?d<(lvl?115:140)&&(lvl<2||!c.small):d<(c.small?g.near:g.far)&&(d<100||-x*z[0]-y*z[2]>d*.3))draw(c)}
   if(!(tick%15))CITY.sort((a,b)=>a.d-b.d);
   draw(BIKE,mat(P.x,0,P.z,P.h,-P.st*clamp(P.f/16,-1,1)*.5,1.12));
   for(const c of CARS)if(abs(c.x-P.x)+abs(c.z-P.z)<420)draw(c.k.m,mat(c.x,0,c.z,c.h),c.c);
   for(const a of A){const b=a.write>0?T*9:a.s*3;draw(OFFICER,mat(a.x,abs(sin(b))*(a.write>0?.03:.1),a.z,a.h,sin(b)*.05,1.08))}
   for(const w of WALK)if(abs(w.x-P.x)+abs(w.z-P.z)<260)draw(w.m,mat(w.x,w.wait>0?0:abs(sin(T*7+w.u))*.09,w.z,w.h,0,1.15))}
-const metro=()=>{const t=(T*24)%900;draw(TRAIN,t<450?mat(OX+t-225,10.2,OZ-34.6,PI/2):mat(OX+675-t,10.2,OZ-31.4,-PI/2))};
+
 function render(){tick++;const P=S.p,Z=LV[lvl],hz=[lerp(.74,.46,R),lerp(.90,.50,R),lerp(.96,.54,R)],zn=[lerp(.10,.26,R),lerp(.36,.30,R),lerp(.78,.36,R)];
   // sun shadow around the rider
   const h=yaw,r=72,lv=look(sun,[0,0,0]),c0=[P.x+sin(h)*26,0,P.z+cos(h)*26],tx=2*r/SH,a=dot(c0,lv.x),b=dot(c0,lv.y),da=round(a/tx)*tx-a,db=round(b/tx)*tx-b,c=c0.map((v,i)=>v+lv.x[i]*da+lv.y[i]*db);
@@ -774,10 +863,13 @@ function render(){tick++;const P=S.p,Z=LV[lvl],hz=[lerp(.74,.46,R),lerp(.90,.50,
   const v=view,ty=Math.tan(v.fov/2),sky=()=>{cur=SKY;gl.depthFunc(gl.LEQUAL);gl.depthMask(false);gl.useProgram(cur.p);gl.uniform3fv(cur.u('X'),v.x);gl.uniform3fv(cur.u('Y'),v.y);gl.uniform3fv(cur.u('F'),v.z.map(n=>-n));gl.uniform3f(cur.u('t'),ty*v.W,ty,v.k);gl.uniform3fv(cur.u('sun'),sun);gl.uniform3fv(cur.u('hz'),hz);gl.uniform3fv(cur.u('zn'),zn);gl.uniform1f(cur.u('T'),T);gl.uniform1f(cur.u('R'),R);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthFunc(gl.LESS);gl.depthMask(true);cur=MAIN;gl.useProgram(cur.p)};
   // solid things
   cur=MAIN;gl.useProgram(cur.p);gl.uniformMatrix4fv(cur.u('VP'),false,mul(persp(v.fov,v.W,.4,760,v.k),v.m));gl.uniformMatrix4fv(cur.u('L'),false,L);gl.uniform3fv(cur.u('E'),eye);gl.uniform3fv(cur.u('sun'),sun);gl.uniform3fv(cur.u('hz'),hz);gl.uniform1f(cur.u('T'),T);gl.uniform1f(cur.u('R'),R);gl.uniform1f(cur.u('px'),1/SH);gl.uniform1f(cur.u('lo'),Z.lo);gl.uniform1f(cur.u('ns'),Z.sh?0:1);gl.uniform1f(cur.u('fd'),Z.fd);gl.uniform1i(cur.u('sh'),0);gl.uniform1i(cur.u('at'),1);
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shTex);actors();draw(GROUND);for(const n of[0,1])draw(SIG[n][2-[2,1,0].indexOf(lamp(n))]);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shTex);actors();gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);draw(FLAT);gl.polygonOffset(2,2);draw(GROUND);gl.disable(gl.POLYGON_OFFSET_FILL);for(const n of[0,1])draw(SIG[n][2-[2,1,0].indexOf(lamp(n))]);
   const j=S.job,play=live(),col=j?.food?VIO:YEL;
   if(play){const F=v.z.map(n=>-n),to=ahead(24),d=norm([to[0]-P.x+1e-4,0,to[1]-P.z]),f=norm([F[0],0,F[2]]),e=.8,u=[-f[0]*sin(e),cos(e),-f[2]*sin(e)],a=dot(d,f),b=dot(d,v.x),z=[0,1,2].map(i=>v.x[i]*b+a*(f[i]*cos(e)+(i===1?sin(e):0))),x=cross(u,z),g=v.W<1?.78:.92;
-    gl.disable(gl.CULL_FACE);draw(ARROW,[...x.map(n=>n*g),0,...u.map(n=>n*g),0,...z.map(n=>n*g),0,P.x,max(rise+.45-(v.W<1?clamp((760-innerHeight)/110,0,1)*1.05:0),2.92)+sin(T*4)*.1,P.z,1],col);gl.enable(gl.CULL_FACE)}
+    // the arrow floats over the rider, but never under the order card: lower on a short screen, and to the right of the card where there is no room
+    const H=innerHeight,tf=Math.tan(v.fov/2),q=[P.x-eye[0],-eye[1],P.z-eye[2]],y0=dot(q,v.y),z0=-dot(q,v.z),lift=y=>{const t=(1-2*(y+42)/H)*tf;return(t*z0-y0)/(v.y[1]+t*v.z[1])};
+    let up=max(rise+.45-(v.W<1?clamp((760-H)/110,0,1)*1.05:0),2.92),ax=0;if(v.W<1){const c=lift(CARD.b);if(c<up){if(c>2.9)up=c;else{ax=1.9;up=clamp(lift(CARD.s),1.5,up)}}}else ax=max(0,CARD.r+50-innerWidth/2)/(H/2)*tf*z0;
+    gl.disable(gl.CULL_FACE);draw(ARROW,[...x.map(n=>n*g),0,...u.map(n=>n*g),0,...z.map(n=>n*g),0,P.x+v.x[0]*ax,up+sin(T*4)*.1,P.z+v.x[2]*ax,1],col);gl.enable(gl.CULL_FACE)}
   sky();
   // see-through things
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.disable(gl.CULL_FACE);
@@ -790,33 +882,34 @@ function render(){tick++;const P=S.p,Z=LV[lvl],hz=[lerp(.74,.46,R),lerp(.90,.50,
 /* ---------- screen furniture ---------- */
 const put=(i,t)=>{const e=$(i);if(e.textContent!==t)e.textContent=t};let sayT;
 function say(t,ms=2400){put('say',t);$('say').classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>$('say').classList.remove('on'),ms)}
-const mx=$('map').getContext('2d'),base=document.createElement('canvas'),MW=[ux(-1620),uz(-1160),ux(1560),uz(900)];const MZ=1;base.width=(MW[2]-MW[0])*1.5;base.height=(MW[3]-MW[1])*1.5;
+const mx=$('map').getContext('2d'),base=document.createElement('canvas'),MW=[ux(-2290),uz(-1500),ux(2430),uz(2400)];const MZ=1;base.width=(MW[2]-MW[0])*1.2;base.height=(MW[3]-MW[1])*1.2;
 /* draws the whole map in game units on any canvas */
 function paint(x){const poly=(h,f)=>{x.fillStyle=f;x.beginPath();h.forEach(p=>x.lineTo(p[0],p[1]));x.fill()},line=(e,w,f)=>{x.strokeStyle=f;x.lineWidth=w;x.beginPath();const z=on(e,e.len);e.g.forEach(g=>x.lineTo(g.x,g.z));x.lineTo(z.x,z.z);x.stroke()};
-  x.fillStyle='#ded6cd';x.fillRect(MW[0],MW[1],MW[2]-MW[0],MW[3]-MW[1]);for(const h of PARK)poly(h,'#86b866');
-  x.fillStyle='#c4ada2';for(const q of DONE){x.save();x.translate(q.x,q.z);x.rotate(-atan2(q.s,q.c));x.fillRect(-q.w,-q.d,q.w*2,q.d*2);x.restore()}
-  x.lineCap=x.lineJoin='round';for(const e of E)if(!e.tun)line(e,e.hw*2+5,'#f6efe3');for(const e of E)if(!e.tun)line(e,e.hw*2,e.zone?/School/.test(e.zone)?'#d06a45':'#58b09c':BIGRD.test(e.name)?'#6f5fd0':'#4a4153');
-  x.setLineDash([9,13]);for(const e of E)if(e.tun)line(e,11,'#4a4153');x.setLineDash([]);
+  x.fillStyle='#ded6cd';x.fillRect(MW[0],MW[1],MW[2]-MW[0],MW[3]-MW[1]);for(const h of PARK)poly(h,'#86b866');poly(SEA,'#7cc4d6');
+  for(const q of DONE){x.fillStyle=q.far?'#d3c8be':'#c0a89c';x.save();x.translate(q.x,q.z);x.rotate(-atan2(q.s,q.c));x.fillRect(-q.w,-q.d,q.w*2,q.d*2);x.restore()}
+  x.lineCap=x.lineJoin='round';for(const e of E)line(e,e.hw*2+5,'#f6efe3');for(const e of E)line(e,e.hw*2,e.zone?/School/.test(e.zone)?'#d06a45':'#58b09c':BIGRD.test(e.name)?'#6f5fd0':'#4a4153');
   const bar=(p,w,f)=>{const o=on(p.e,p.s),r=p.e.hw+1.5;x.strokeStyle=f;x.lineWidth=w;x.lineCap='butt';x.beginPath();x.moveTo(o.x+o.dz*r,o.z-o.dx*r);x.lineTo(o.x-o.dz*r,o.z+o.dx*r);x.stroke()};
-  for(const p of ERPS)bar(p,4,'#ffa21c');for(const p of CAMS)bar(p,3,'#fff');for(const k of RLC)for(const[h,f]of[[6.5,'#241b2e'],[3.4,'#ff3b3b']]){x.fillStyle=f;x.beginPath();x.arc(N[k].x,N[k].z,h,0,TAU);x.fill()}x.fillStyle='#0096dc';for(const p of UTURN){const o=on(p.e,p.s);x.beginPath();x.arc(o.x,o.z,5,0,TAU);x.fill()}}
-{const x=base.getContext('2d');x.scale(1.5,1.5);x.translate(-MW[0],-MW[1]);paint(x)}
+  for(const p of ERPS)bar(p,4,'#ffa21c');for(const p of CAMS)bar(p,3,'#fff');for(const k of RLC)for(const[h,f]of[[6.5,'#241b2e'],[3.4,'#ff3b3b']]){const o=on(k.e,k.s);x.fillStyle=f;x.beginPath();x.arc(o.x,o.z,h,0,TAU);x.fill()}x.fillStyle='#0096dc';for(const p of UTURN){const o=on(p.e,p.s);x.beginPath();x.arc(o.x,o.z,5,0,TAU);x.fill()}}
+{const x=base.getContext('2d');x.scale(1.2,1.2);x.translate(-MW[0],-MW[1]);paint(x)}
 const trail=(c,w)=>{const p=S.way?.pts;if(!p)return;c.strokeStyle=S.job.food?'#a77bff':'#ffd21c';c.lineWidth=w;c.lineJoin=c.lineCap='round';c.beginPath();p.forEach(q=>c.lineTo(q[0],q[1]));c.lineTo(S.job.x,S.job.z);c.stroke()};
 /* full map: north up, drag to look around, opened by tapping the small one */
-const PLACES=[['Museum',470,45],['Cathedral',946,500],['Old Court',800,650],['Istana',-150,-560],['Fort Canning Park',230,330],['The Padang',1050,730],['Orchard MRT',-1130,-880],['Somerset MRT',-545,-270],['Dhoby Ghaut MRT',150,-430],['Bras Basah MRT',1010,0],['City Hall MRT',1010,330],['Esplanade MRT',1400,480],...[['Blk 101',-99,-99],['School',-34,-99],['Blk 128',34,-99],['The Atas',99,-99],['Hawker',-99,-33],['Park',-34,-33],['MRT',34,-33],['Shops',99,-33],['Blk 244',-99,33],['Blk 251',-34,33],['Blk 263',34,33],['Blk 270',99,33],['Yard',-99,99],['Blk 318',-34,99],['Blk 333',34,99],['Site',99,99]].map(([t,x,z])=>[t,IX(x),IZ(z)])];
-function bigMap(){const P=S.p,j=S.job,e=$('bigC'),u=min(devicePixelRatio||1,2),w=MW[2]-MW[0],h=MW[3]-MW[1];S.way=way(j);e.style.width=w*MZ+'px';e.style.height=h*MZ+'px';const k=u*MZ;e.width=w*k;e.height=h*k;const c=e.getContext('2d');c.setTransform(k,0,0,k,-MW[0]*k,-MW[1]*k);paint(c);
+const PLACES=[['Istana',60,-900],['Fort Canning Park',390,330],['The Padang',1090,700],['Museum',560,45],['Cathedral',1011,520],['Old Court',905,700],['Grand Old Hotel',1262,120],['Old Convent',975,160],['Dhoby Ghaut Green',320,-165],['Mount Emily Park',500,-840],['School',330,-775],['Memorial Park',1285,430],['Theatres',1350,790],['Big wheel',2240,850],['Old Post Office',1050,1181],['Merlion Park',1375,1115],['Esplanade Park',1135,838],['The Promontory',1232,1700],['Old Market',780,1850],['Triple towers',2060,1475],['Gardens by the Bay',2260,1790],['Marina Bay',1460,1330],['Orchard MRT',-1035,-905],['Somerset MRT',-560,-435],['Dhoby Ghaut MRT',150,-205],['Bencoolen MRT',840,-270],['Fort Canning MRT',50,520],['City Hall MRT',990,345],['Esplanade MRT',1500,455],['Promenade MRT',2090,440],['Raffles Place MRT',850,1520],['Downtown MRT',1040,2010],['Bayfront MRT',1850,1760]];
+function bigMap(){const P=S.p,j=S.job,e=$('bigC'),w=MW[2]-MW[0],h=MW[3]-MW[1],u=min(devicePixelRatio||1,2,sqrt(12e6/w/h));S.way=way(j);e.style.width=w*MZ+'px';e.style.height=h*MZ+'px';const k=u*MZ;e.width=w*k;e.height=h*k;const c=e.getContext('2d');c.setTransform(k,0,0,k,-MW[0]*k,-MW[1]*k);paint(c);
   c.fillStyle='#ffffffcc';for(const e of E)if(e.one)for(let s=e.ra+14;s<e.len-e.rb-6;s+=30){const p=on(e,s);c.save();c.translate(p.x,p.z);c.rotate(PI-atan2(p.dx,p.dz));c.beginPath();c.moveTo(0,-5);c.lineTo(4.5,4);c.lineTo(-4.5,4);c.fill();c.restore()}
   trail(c,5);
   const txt=(t,x,z,r=0,f='#241b2e',s=13)=>{c.save();c.translate(x,z);c.rotate(r);c.font=`700 ${s}px Overpass,"Trebuchet MS",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=4;c.lineJoin='round';c.strokeStyle='#ffffffe6';c.strokeText(t,0,0);c.fillStyle=f;c.fillText(t,0,0);c.restore()};
-  const seen={};GR.forEach((g,i)=>{txt(E.find(e=>e.a===EN(i,0)&&e.b===EN(i,1)).name,OX+g,OZ-150,0,'#245f41',11);txt('Lorong '+(i+1),OX+158,OZ+g+13,-PI/2,'#245f41',11)});
-  for(const e of[...E].sort((a,b)=>b.len-a.len))if(!e.est&&e.a!=='e24'&&!seen[e.name]){seen[e.name]=1;const p=on(e,e.len/2);let r=atan2(p.dz,p.dx);if(r>PI/2)r-=PI;if(r<-PI/2)r+=PI;const o=e.hw+9,k=(cos(r)*p.dx+sin(r)*p.dz>0?1:-1)*(/Orchard Turn|St Andrew/.test(e.name)?-1:1);txt(e.name,p.x+p.dz*o*k,p.z-p.dx*o*k,r,'#245f41')}
+  /* one name per street, beside its longest piece, moved or left out where it would sit on another name */
+  const seen={},put2=[],fits=(x,z,r,w)=>{const P=[];for(let q=-w/2;q<=w/2;q+=9)P.push([x+cos(r)*q,z+sin(r)*q]);if(P.some(p=>put2.some(o=>hypot(o[0]-p[0],o[1]-p[1])<11)))return false;put2.push(...P);return true};
+  c.font='700 13px Overpass,"Trebuchet MS",sans-serif';for(const[t,x,z]of PLACES)fits(ux(x),uz(z),0,c.measureText(t).width);
+  for(const e of[...E].sort((a,b)=>b.len-a.len))if(!seen[e.name])for(const[f,k]of[[.5,1],[.5,-1],[.3,1],[.3,-1],[.7,1],[.7,-1]]){const p=on(e,e.len*f);let r=atan2(p.dz,p.dx);if(r>PI/2)r-=PI;if(r<-PI/2)r+=PI;const o=(e.hw+9)*k*(cos(r)*p.dx+sin(r)*p.dz>0?1:-1),X=p.x+p.dz*o,Z=p.z-p.dx*o;if(fits(X,Z,r,c.measureText(e.name).width)){seen[e.name]=1;txt(e.name,X,Z,r,'#245f41');break}}
   for(const[t,x,z]of PLACES)txt(t,ux(x),uz(z),0,/MRT/.test(t)?'#b00c2d':'#241b2e');
   const dot=(x,z,r,f,w=0)=>{c.beginPath();c.arc(x,z,r,0,TAU);c.fillStyle=f;c.fill();if(w){c.lineWidth=w;c.strokeStyle='#241b2e';c.stroke()}};
-  for(const p of CAMS){const o=on(p.e,p.s);dot(o.x,o.z,5,'#fff',2.5)}for(const k of RLC){dot(N[k].x,N[k].z,10,'#fff');dot(N[k].x,N[k].z,8,'#241b2e');dot(N[k].x,N[k].z,4.4,'#ff3b3b')}for(const p of UTURN){const o=on(p.e,p.s);dot(o.x,o.z,9,'#0096dc',1.5);c.fillStyle='#fff';c.font='700 13px Overpass,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('U',o.x,o.z+1)}
+  for(const p of CAMS){const o=on(p.e,p.s);dot(o.x,o.z,5,'#fff',2.5)}for(const k of RLC){const o=on(k.e,k.s);dot(o.x,o.z,10,'#fff');dot(o.x,o.z,8,'#241b2e');dot(o.x,o.z,4.4,'#ff3b3b')}for(const p of UTURN){const o=on(p.e,p.s);dot(o.x,o.z,9,'#0096dc',1.5);c.fillStyle='#fff';c.font='700 13px Overpass,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('U',o.x,o.z+1)}
   for(const a of A){dot(a.x,a.z,SIGHT,'#d9143a40');dot(a.x,a.z,5,'#d9143a',1.5)}
   dot(j.x,j.z,11,j.food?'#7a3ff0':'#ffd21c',3);
   c.save();c.translate(P.x,P.z);c.rotate(PI-P.h);c.beginPath();c.moveTo(0,-15);c.lineTo(11,11);c.lineTo(0,5);c.lineTo(-11,11);c.closePath();c.lineWidth=4;c.strokeStyle='#241b2e';c.stroke();c.fillStyle='#fff';c.fill();c.restore();
   put('bigT',`${j.food?'Deliver to':'Pick up from'} ${j.t}, ${round(S.way.d/SQ/10)*10} m by road`);const b=$('bigS');b.scrollLeft=(P.x-MW[0])*MZ-b.clientWidth/2;b.scrollTop=(P.z-MW[1])*MZ-b.clientHeight/2}
-function hud(){const P=S.p,j=S.job,d=hypot(j.x-P.x,j.z-P.z),far=round((S.way?S.way.d:d)/SQ/10)*10;put('money',cash(S.cash));$('prog').style.width=clamp(S.cash/GOAL*100,0,100)+'%';
+const CARD={b:0,r:0,s:0};function hud(){if(tick%15===0){const r=$('job').getBoundingClientRect();CARD.b=r.bottom;CARD.r=r.right;CARD.s=$('lic').getBoundingClientRect().bottom}const P=S.p,j=S.job,d=hypot(j.x-P.x,j.z-P.z),far=round((S.way?S.way.d:d)/SQ/10)*10;put('money',cash(S.cash));$('prog').style.width=clamp(S.cash/GOAL*100,0,100)+'%';
   const t=max(0,Math.ceil(S.t));put('clock',SET.time||S.t<1e6?floor(t/60)+':'+String(t%60).padStart(2,'0'):'Free');put('clockL',S.t<1e6?'COE expires':'No limit');$('time').classList.toggle('low',t<=30);
   put('jobK',S.hold>.05?(j.food?'Handing over':'Collecting'):j.food?'Deliver to':'Pick up from');put('jobT',j.t);put('jobD',j.food?`${far} m, pays ${cash(j.pay*(S.wet?1.5:1))} + ${cash(j.tip)} tip`:`${far} m`);
   $('job').style.borderColor=j.food?'#7a3ff0':'';$('tip').style.width=(j.food?j.tip/j.tip0*100:S.hold/.8*100)+'%';$('hud').classList.toggle('seen',S.see);const v=round(abs(P.f)*KMH);put('kmh',String(v));put('lim',String(S.lim));put('zn',S.road||'km/h');$('spd').classList.toggle('fast',v>S.lim+2);put('lic',`${S.pts} of ${LIMIT} points`);$('lic').style.setProperty('--p',S.pts/LIMIT*100+'%');
@@ -841,10 +934,10 @@ function share(){const b=$('brag'),done=t=>{b.textContent=t;setTimeout(()=>b.tex
   try{navigator.clipboard.writeText(brag).then(()=>done('Copied. Paste it in any chat'),byHand)}catch{byHand()}}
 
 /* ---------- flow ---------- */
-function fresh(){const h0=spot(...START),p0=on(h0.e,h0.s),k0=h0.e.hw-1.3,x0=p0.x+p0.dz*k0,z0=p0.z-p0.dx*k0;S={t:SET.time||1e9,el:0,cash:0,n:0,pay:0,tips:0,fines:0,log:{},pts:0,sus:0,cd:{},zone:'',road:'',lim:50,wrong:0,pe:-1,ps:0,px:0,grp:0,way:null,wt:0,p:{x:x0,z:z0,h:atan2(p0.dx,p0.dz),vx:0,vz:0,f:0,st:0,deck:false},job:null,hold:0,last:'',cool:0,still:0,off:0,jam:0,ouch:0,shake:0,seg:-1,dir:0,jn:false,see:false,wet:false,rt:55+random()*30,won:0};A.length=0;for(let i=0;i<5;i++)addOfficer()}
+function fresh(){const h0=spot(...START[SET.from]),p0=on(h0.e,h0.s),k0=h0.e.hw-1.3,x0=p0.x+p0.dz*k0,z0=p0.z-p0.dx*k0;S={t:SET.time||1e9,el:0,cash:0,n:0,pay:0,tips:0,fines:0,log:{},pts:0,sus:0,cd:{},zone:'',road:'',lim:50,wrong:0,pe:-1,ps:0,px:0,grp:0,way:null,wt:0,p:{x:x0,z:z0,h:atan2(p0.dx,p0.dz),vx:0,vz:0,f:0,st:0,deck:false},job:null,hold:0,last:'',cool:0,still:0,off:0,jam:0,ouch:0,shake:0,seg:-1,dir:0,jn:false,see:false,wet:false,rt:55+random()*30,won:0};A.length=0;for(let i=0;i<5;i++)addOfficer()}
 const live=()=>mode==='play'||mode==='pause'||mode==='map';
 function show(m){mode=m;$('big').hidden=m!=='map';if(m==='map')bigMap();$('menu').hidden=m!=='menu';$('hud').hidden=m!=='play'&&m!=='pause';$('paused').hidden=m!=='pause';$('over').hidden=m!=='over';if(m!=='play'){$('tk').hidden=true;I.g=I.b=I.c=I.l=I.r=I.s=0}}
-function start(){audio();fresh();S.still=-12;for(const c of CARS)if(hypot(c.x-S.p.x,c.z-S.p.z)<22&&!c.j)drop(c,60,260);S.job={...FOOD[0],food:0};S.last=S.job.t;yaw=S.p.h;pull=1;show('play');say('Hold Go. Follow the arrow, stop in the light.',5200)}
+function start(){audio();fresh();S.still=-12;for(const c of CARS)if(hypot(c.x-S.p.x,c.z-S.p.z)<22&&!c.j)drop(c,60,260);newJob(40,130);yaw=S.p.h;pull=1;show('play');say('Hold Go. Follow the arrow, stop in the light.',5200)}
 function over(){const c=round(S.cash),won=c>=GOAL&&!S.sus,broke=Object.entries(S.log).sort((a,b)=>b[1][2]-a[1][2]),L=[[`${S.n} deliveries`,S.pay],['Tips',S.tips],...broke.map(([,e])=>[`${e[0]} x${e[1]}${e[3]?`, ${e[3]} points`:''}`,-e[2]])];
   const std=SET.time===300&&SET.pace>=1,early=S.t>0&&!S.sus,top=std&&c>best&&!S.sus;if(top){best=c;try{localStorage.setItem(BEST,c)}catch{}}
   put('oT',S.sus?'Licence suspended. The bike stays, you take bus.':won?(S.fines?'COE renewed. Ten more years of ERP.':'COE renewed, zero saman. Very suspicious.'):c<0?'COE expired, and you owe money. Impressive.':early?'You ended the ride.':'COE expired. Take bus.');
@@ -885,19 +978,20 @@ function graphics(g){gfx=g;was=0;settle=3;slow=.016;setLevel(g==='fast'?3:g==='s
 let cfg=false;
 function apply(){mute=!SET.sound;still=!SET.flash;document.body.classList.toggle('bigb',!!SET.size);document.body.classList.toggle('lefty',SET.hand==='l');if(gfx!==SET.gfx&&!(gfx==='done'&&SET.gfx==='auto'))graphics(SET.gfx);}
 const keep=()=>{try{localStorage.setItem('kenasaman.set',JSON.stringify(SET))}catch{}};
-function rows(){$('opts').innerHTML=OPT.map(([k,l,c,,h])=>`<fieldset><legend>${l}</legend><div class="seg">${c.map(([v,t],i)=>`<label><input type="radio" name="o-${k}" id="o-${k}-${i}" value="${i}"${SET[k]===v?' checked':''}><span>${t}</span></label>`).join('')}</div>${h?`<small>${h}</small>`:''}</fieldset>`).join('')}
-$('opts').onchange=e=>{const k=e.target.name.slice(2),o=OPT.find(q=>q[0]===k);SET[k]=o[2][+e.target.value][0];keep();apply();if(mode==='menu'&&k==='time'){fresh();S.job={...FOOD[0],food:0};title()}};
-const title=()=>put('lead',`One broke rider, from Orchard Road to the heartland. ${SET.time?`COE expires in ${SET.time/60} minutes.`:'No time limit.'}`);
-function settings(open){cfg=open;$('settings').hidden=!open;if(open){rows();$('settings').scrollTop=0}}
+const segs=L=>L.map(([k,l,c,,h])=>`<fieldset><legend>${l} <i>${h||''}</i></legend><div class="seg">${c.map(([v,t],i)=>`<label><input type="radio" name="o-${k}" id="o-${k}-${i}" value="${i}"${SET[k]===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`).join('');
+function rows(){const at=w=>OPT.filter(o=>(o[5]||'')===w),open=$('more')?.open;$('opts').innerHTML=segs(at(''))+`<div class="seg tick">${at('tick').map(([k,l])=>`<label><input type="checkbox" name="o-${k}" id="o-${k}"${SET[k]?' checked':''}><span>${l}</span></label>`).join('')}</div><details id="more"${open?' open':''}><summary>More settings</summary>${segs(at('more'))}<button class="alt" id="setR">Reset settings</button></details>`}
+$('opts').onchange=e=>{const t=e.target,k=t.name.slice(2),o=OPT.find(q=>q[0]===k);SET[k]=t.type==='checkbox'?+t.checked:o[2][+t.value][0];keep();apply();if(mode==='menu'&&/time|from/.test(k)){fresh();newJob(40,130);title()}};
+const title=()=>put('lead',`One broke rider, from Orchard Road to Marina Bay. ${SET.time?`COE expires in ${SET.time/60} minutes.`:'No time limit.'}`);
+function settings(open){cfg=open;$('settings').hidden=!open;if(open){$('opts').innerHTML='';rows();$('settings').scrollTop=0}}
 $('finish').onclick=()=>over();
 $('cog').onclick=$('cog2').onclick=()=>settings(true);$('setX').onclick=()=>settings(false);
-$('setR').onclick=()=>{for(const[k,,,v]of OPT)SET[k]=v;keep();apply();rows();if(mode==='menu')title()};
+$('opts').onclick=e=>{if(e.target.id!=='setR')return;for(const[k,,,v]of OPT)SET[k]=v;keep();apply();rows();if(mode==='menu'){fresh();newJob(40,130);title()}};
 if(KOFI){$('kofi').href=KOFI;$('kofi').hidden=false}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')show('pause')});
 
 self.KS={SET,RLC,setLevel,get lvl(){return lvl},I,A,CARS,LOCK,path,stops:[...FOOD,...HOME],lamp,N,E,on,surf,spot,way,ahead,WALK,ARMS,CAMS,ERPS,UTURN,PARK,LAW,CITY,LOW,get S(){return S},get mode(){return mode},step,show,over,arrive,set T(v){T=v},get R(){return R},set R(v){R=v}};
 for(const e of document.querySelectorAll('.goal'))e.textContent=cash(GOAL);title();
-fresh();S.job={...FOOD[0],food:0};shadowMap();graphics(SET.gfx);apply();if(best)put('best0',`Personal best: ${cash(best)}. `);
+fresh();newJob(40,130);shadowMap();graphics(SET.gfx);apply();if(best)put('best0',`Personal best: ${cash(best)}. `);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({run:live()?{...S,job:null,way:null}:0}));
 const boot=d=>{if(d?.run?.p){S={...S,...d.run,cd:{}};newJob();yaw=S.p.h;show('pause')}};hot?.ready?hot.ready(boot):boot(hot?.data);
 camera(1);$('go').disabled=false;put('go','Start riding');requestAnimationFrame(frame);
