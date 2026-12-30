@@ -47,10 +47,10 @@ dt{font-weight:700}dd{margin:0}
     <dl>
       <dt>Earn</dt><dd><span class="goal">$700</span>. Stop in the light to collect food, then at the next one to deliver.</dd>
       <dt>Obey</dt><dd id="obey">Real Basic Theory fines, dearer in the School Zone. 24 points: suspended.</dd>
-      <dt>Cheat</dt><dd>Chiong breaks the speed limit. Cameras always catch you, traffic police only if they see you.</dd>
+      <dt>Cheat</dt><dd>Chiong breaks the speed limit. Police and cameras can catch you.</dd>
     </dl>
-    <div class="two"><button class="cta" id="go" disabled>Building the city</button><button class="alt" id="cog">Settings</button></div>
-    <small><b id="best0"></b><span id="about">Real streets, one-way roads, buildings and red light cameras, at half size. Shop names, people, pay, U-turn spots and the $50 fines are made up. Map data © OpenStreetMap contributors.</span> <span class="keys">Keys: arrows, Shift to chiong.</span></small>
+    <button class="cta" id="go" disabled>Building the city</button><div class="two"><button class="alt" id="tour" disabled>Explore, no fines</button><button class="alt" id="cog">Settings</button></div>
+    <small><b id="best0"></b><span id="about">Real streets, one-way roads, buildings and red light cameras, at half size. Shop names, people, pay, U-turn spots and the $50 fines are made up. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</span> <span class="keys">Keys: arrows, Shift to chiong.</span></small>
   </div>
 </section>
 
@@ -101,7 +101,7 @@ dt{font-weight:700}dd{margin:0}
 </style>
 <div id="hud" hidden>
   <div id="top">
-    <div id="cash"><b class="big" id="money">$0</b><span>of <span class="goal">$700</span> for COE</span><span class="bar"><i id="prog"></i></span></div>
+    <div id="cash"><b class="big" id="money">$0</b><span class="pay">of <span class="goal">$700</span> for COE</span><span class="found">places found</span><span class="bar"><i id="prog"></i></span></div>
     <div id="time"><b class="big" id="clock">5:00</b><span id="clockL">COE expires</span></div>
     <button id="pause" aria-label="Pause"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1h5v18H2zM11 1h5v18h-5z" fill="#241b2e"/></svg></button>
   </div>
@@ -142,16 +142,16 @@ dt{font-weight:700}dd{margin:0}
 #bigX{display:block;width:100%;min-height:52px;margin-top:12px;background:var(--yel);color:var(--ink);font:400 19px/1 Bungee,"Arial Black",sans-serif}
 @media (min-aspect-ratio:1/1){#bigS{width:58%;height:calc(100vh - 34px)}}
 </style>
-<section id="big" hidden><div id="bigS" tabindex="0" aria-label="Map, drag to look around"><canvas id="bigC"></canvas></div><div id="bigI"><h2 id="bigT"></h2><p>The clock stops while you look. Drag the map to see more.</p>
+<section id="big" hidden><div id="bigS" tabindex="0" aria-label="Map, drag to look around"><canvas id="bigC"></canvas></div><div id="bigI"><h2 id="bigT"></h2><p id="bigP"></p>
   <ul><li><i style="background:#d9143a"></i>Traffic police</li><li><i style="background:#fff;border:4px solid #8d8a90"></i>Speed camera</li><li><i style="background:radial-gradient(#ff3b3b 34%,#241b2e 40%);box-shadow:0 0 0 2px #fff"></i>Red light camera</li><li><i style="background:#0096dc"></i>U-turn allowed</li><li><i style="background:#ffa21c"></i>ERP</li><li><i style="background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0"></i>One-way</li></ul>
   <button id="bigX">Back to riding</button></div></section>
 <style>
 #settings{z-index:3;background:#241b2ecc}#settings .slip{margin:auto}
-#kofi{display:grid;place-items:center;background:var(--yel);color:var(--ink);text-decoration:none;font-size:16px;text-align:center}
+.kofi{display:grid;place-items:center;background:var(--yel);color:var(--ink);text-decoration:none;font-size:16px;text-align:center}
 fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:700}legend i{font-style:normal;font-weight:400}summary{padding:12px 0;font-weight:700;cursor:pointer}.tick :checked+span::before{content:'\2713\a0'}.tick span{display:flex;align-items:center;justify-content:center}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{flex:1 1 auto;position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .seg span{display:grid;place-items:center;min-height:44px;padding:4px 10px;border:2px solid var(--ink);text-align:center}.seg :checked+span{background:var(--ink);color:var(--yel);font-weight:700}.seg :focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-.two{display:flex;gap:8px}.two .cta{flex:1}.two .alt{width:auto;padding:0 14px;margin-top:12px}
+.two{display:flex;gap:8px}.two .alt{width:auto;flex:1 1 auto;padding:0 12px}
 .lefty #pads,.lefty #row{flex-direction:row-reverse}.lefty .pedal{margin-left:0;margin-right:auto}.lefty #gas{margin-right:0}
 .bigb .slip{font-size:17px}.bigb .slip small{font-size:15px}.bigb #job b{font-size:22px}.bigb #job span,.bigb #cash span,.bigb #time span{font-size:16px}.bigb #say,.bigb #eye{font-size:20px}.bigb #spd span b{font-size:26px}.bigb #spd i,.bigb #lic{font-size:15px}
 .bigb #steer{height:112px;border-radius:56px}.bigb #knob{top:24px}.bigb .pedal{width:88px;height:88px;border-radius:44px}.bigb #gas{width:124px;height:124px;border-radius:62px;font-size:34px}.bigb #chi{width:124px;height:62px;border-radius:31px;font-size:19px}
@@ -160,17 +160,20 @@ fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:7
 /* small phones: smaller pedals, so the steering stays wide enough to use */
 @media (max-width:350px){.pedal{width:62px;height:62px}#gas{width:86px;height:86px}.bigb .pedal{width:60px;height:60px;font-size:13px}.bigb #gas{width:94px;height:94px;font-size:28px}.bigb #chi{width:94px;height:52px}}
 @media (min-width:351px) and (max-width:385px){.bigb .pedal{width:72px;height:72px}.bigb #gas{width:108px;height:108px;font-size:30px}.bigb #chi{width:108px;height:56px}}
-#money{white-space:nowrap}
+#about a{color:inherit}
+/* very small phones: leave out the third tip, so Start riding is on the first screen */
+@media (max-height:600px) and (max-aspect-ratio:1/1){#menu dt:nth-of-type(3),#menu dd:nth-of-type(3){display:none}}
+#money{white-space:nowrap}.found,.tour .pay,.tour #time,.tour #lic,.tour #job .bar,.tour #job.none{display:none}.tour .found{display:block}
 </style>
 <section id="settings" hidden><div class="slip"><p class="hd"><b>Ministry of Cannot</b><span>Settings</span></p><div id="opts" style="margin-top:12px"></div>
-  <a class="cta" id="kofi" target="_blank" rel="noopener" hidden>Buy me a coffee on Ko-fi</a>
+  <a class="cta kofi" id="kofi" target="_blank" rel="noopener" hidden>Buy me a coffee on Ko-fi</a>
   <button class="cta" id="setX">Done</button></div></section>
-<section id="over" hidden><div class="slip"><p class="hd"><b>Ministry of Cannot</b><span>Final statement</span></p><h2 id="oT"></h2><p id="oS" style="margin:0"></p><ul id="oL"></ul><p id="oR"></p><button class="cta" id="again">Ride again</button><button class="alt" id="brag">Copy result to share</button><textarea id="bragT" readonly hidden aria-label="Your result to copy"></textarea><small id="oB"></small></div></section>
+<section id="over" hidden><div class="slip"><p class="hd"><b>Ministry of Cannot</b><span>Final statement</span></p><h2 id="oT"></h2><p id="oS" style="margin:0"></p><ul id="oL"></ul><p id="oR"></p><button class="cta" id="again">Ride again</button><button class="alt" id="brag">Copy result to share</button><textarea id="bragT" readonly hidden aria-label="Your result to copy"></textarea><a class="cta kofi" target="_blank" rel="noopener" hidden>Buy me a coffee on Ko-fi</a><small id="oB"></small></div></section>
 
 <script type="module">
 await new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,300)});  // let the start screen appear first
 /* ---------- settings: key, label, choices, default, hint ---------- */
-const KOFI='https://ko-fi.com/limkopi_';  // Luke's Ko-fi page. Make this '' to hide the button in Settings, for example in a copy for clients
+const KOFI='https://ko-fi.com/limkopi_';  // Luke's Ko-fi page. Make this '' to hide the buttons in Settings and on the result screen, for example in a copy for clients
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,OPT=[
   // key, name, choices, default, short note, and where it goes: '' on top, 'tick' for on or off, 'more' under More settings
   ['from','Start at',[['orchard','Orchard'],['city','City Hall'],['bay','Marina Bay']],'orchard','(next ride)'],
@@ -704,6 +707,32 @@ const choose=(L,a,b)=>{const P=S.p,ok=[];for(const t of L)if(t.t!==S.last&&hypot
   const by=LONG.filter(e=>{const p=on(e,e.len/2);return e.len-e.ra-e.rb>34&&hypot(p.x-P.x,p.z-P.z)<b+e.len/2});
   for(let i=0;i<300&&by.length;i++){const e=pick(by),g=e.one||random()<.5?1:-1;const s=lerp(e.ra+14,e.len-e.rb-14,random()),p=on(e,s),o=g*e.hw*.4,t={t:pick(WHO[L===FOOD?0:1])+', '+e.name,e:e.i,s,x:p.x+p.dz*o,z:p.z-p.dx*o};if(hypot(t.x-P.x,t.z-P.z)>b)continue;const d=way(t).d;if(d>a&&d<b)return{t,d}}
   return ok.length?pick(ok):L.map(t=>({t,d:way(t).d})).filter(w=>w.d>40).sort((x,y)=>abs(x.d-a)-abs(y.d-a))[0]};
+/* exploring, with no orders, clock or fines: places to find, as name, metres east, metres south, and one true line about the real place */
+const TOUR=`Orchard Road|-1000|-690|Named after the fruit orchards and nutmeg farms here in the 1800s.
+The Istana|79|-335|The President's official home and office, built in 1869.
+Dhoby Ghaut|204|-230|Named after the Indian washermen who worked by the stream here.
+Fort Canning|115|260|A hill with an old fort. Malays called it Bukit Larangan, the Forbidden Hill.
+National Museum|595|39|Singapore's oldest museum. It moved into this building in 1887.
+Armenian Church|695|409|Singapore's oldest church, from 1835.
+Central Fire Station|660|525|Singapore's oldest fire station, from 1909. It is still in use.
+Parliament House|796|850|Parliament has met here since 1999.
+National Gallery|930|705|The old City Hall and Supreme Court. Now it is an art gallery.
+The Padang|1090|700|Singapore's first National Day Parade was here in 1966.
+St Andrew's Cathedral|1011|507|This white church opened in 1861.
+Old Convent|985|205|A convent school from 1854 to 1983. Now it has restaurants and a hall.
+National Library|1241|-95|The library moved here in 2005.
+Waterloo Street|1050|-345|Just past here, a Chinese temple and a Hindu temple stand side by side.
+Grand Old Hotel|1240|212|It has been a hotel since 1887.
+War Memorial Park|1285|430|It remembers the civilians who died in the Japanese Occupation.
+The Esplanade|1350|780|Theatres that opened in 2002. People call them the durian.
+Merlion Park|1236|1128|The real Merlion statue moved here in 2002.
+Old Post Office|1103|1181|The main post office from 1928. Now it is a hotel.
+Big Wheel|2230|834|The real one is 165 metres tall.
+Marina Bay|1965|1040|This was once open sea. Now it is a reservoir.
+Triple Towers|1952|1472|The real ones have a swimming pool 57 floors up.
+Gardens by the Bay|1769|1787|The gardens behind the towers opened in 2012.
+Old Market|812|1832|An iron market from 1894, known for satay at night.`.split('\n').map(l=>{const[t,x,z,f]=l.split('|');return{t,f,x:ux(+x),z:uz(+z)}});
+function lookAround(){const P=S.p;let n=null,b=46;for(const q of TOUR){const d=hypot(q.x-P.x,q.z-P.z);if(d<b){b=d;n=q}}if(!n||n===S.near)return;S.near=n;if(S.tour.has(n))return;S.tour.add(n);tone(660,.1);tone(990,.16,.05,990,.1);if(S.tour.size===TOUR.length)setTimeout(()=>say('You found every place. Steady lah!'),2500)}
 const newJob=(a=45,b=200)=>{const{t}=choose(FOOD,a,b);S.last=t.t;S.job={...t,food:0};S.hold=0;S.wt=0};
 function arrive(){const j=S.job;S.hold=0;S.wt=0;S.still=-5;
   if(!j.food){const far=random()<.16,{t,d}=far?choose(HOME,420,900):choose(HOME,110,340);S.job={...t,food:1,from:j.t,pay:5*round(11+d*.1),tip:70,tip0:70,dec:70/(d/11+9)};
@@ -718,7 +747,7 @@ const ALWAYS=/^(red|fast|box|walk|care|oneway)/;
 function log(k,n,v,p=0){const e=S.log[k]||(S.log[k]=[n,0,0,0]);e[1]++;e[2]+=v;e[3]+=p}
 const flash=()=>{if(!still)$('fl').animate([{opacity:.6},{opacity:0}],320)};
 let tkT;
-function fine(k,a){if(T<(S.cd[k]||0)||S.sus||S.cool>0&&!ALWAYS.test(k))return;S.cd[k]=T+6;S.cool=4.5;
+function fine(k,a){if(S.tour||T<(S.cd[k]||0)||S.sus||S.cool>0&&!ALWAYS.test(k))return;S.cd[k]=T+6;S.cool=4.5;
   let[n,v,p,z,tip]=LAW[k];const up=z&&S.zone;if(up){v=min(500,v+100);p+=2}
   S.cash-=v;S.pts+=p;S.fines++;log(k,n,v,p);if(a)a.write=1.8;S.shake=.5;buzz([120,60,120]);
   put('tkW',n);put('tkA',cash(v));put('tkP',p?`+${p} demerit points`:'No demerit points');put('tkT',up?`${S.zone}: $100 and 2 points extra. ${tip}`:tip);
@@ -727,12 +756,12 @@ function fine(k,a){if(T<(S.cd[k]||0)||S.sus||S.cool>0&&!ALWAYS.test(k))return;S.
 function law(dt){const P=S.p,q=surf(P.x,P.z),e=q.e,f=abs(P.f),d=sin(P.h)*q.dx+cos(P.h)*q.dz;S.cool-=dt;
   const by=A.find(a=>hypot(a.x-P.x,a.z-P.z)<SIGHT),see=by||(SET.strict?A[0]:null);S.see=!!by;S.zone=e.zone||'';P.deck=DECK.some(k=>inside(k,P.x,P.z));S.lim=e.lim;if(!q.jn)S.road=e.name;
   const passed=p=>p.e===e&&S.pe===e.i&&(S.ps-p.s)*(q.s-p.s)<0&&q.d<2;
-  for(const g of ERPS)if(passed(g)){S.cash-=ERP;log('erp','ERP',ERP);buzz(40);say(`ERP beep. ${cash(-ERP)}`);tone(1500,.12,.05);tone(1500,.12,.05,1500,.18)}
-  for(const c of CAMS)if(passed(c)){const o=f*KMH-S.lim;if(o>2){fine(o<=20?'fast1':o<=30?'fast2':'fast3');flash()}}
+  for(const g of ERPS)if(passed(g)){if(S.tour){say('ERP gantry. Free while you explore.');continue}S.cash-=ERP;log('erp','ERP',ERP);buzz(40);say(`ERP beep. ${cash(-ERP)}`);tone(1500,.12,.05);tone(1500,.12,.05,1500,.18)}
+  for(const c of CAMS)if(passed(c)){const o=f*KMH-S.lim;if(o>2&&!S.tour){fine(o<=20?'fast1':o<=30?'fast2':'fast3');flash()}}
   {const o=f*KMH-S.lim;S.fast=see&&o>2&&!q.jn?(S.fast||0)+dt:0;if(S.fast>.6){S.fast=-9;fine(o<=20?'fast1':o<=30?'fast2':'fast3',see)}}
   if(!q.jn)S.grp=q.end?e.gb:e.ga;
   S.since=q.jn?0:(S.since||0)+dt;  // seconds since the last junction. Where two sets of lights are very close, there is no fair chance to stop for the second
-  if(q.jn&&!S.jn&&f>3){if(q.n.sig){if(lamp(S.grp)===0&&redFor(S.grp)>.3&&!(S.last2<1.8&&e.len-e.ra-e.rb<30)){const cam=RLC.some(k=>k.n===q.n&&k.e===e);if(cam||see){fine('red',cam?null:see);if(cam)flash()}else say('Red light! No camera, no saman. Still dangerous.')}}else{const o=LOCK[q.n.id];if(see&&q.n.arms.length>2&&o?.j&&o.j.t<.7){const x=o.j.cx-o.j.x0,z=o.j.cz-o.j.z0;if(x*cos(P.h)-z*sin(P.h)>.5*hypot(x,z))fine('give',see)}}}
+  if(q.jn&&!S.jn&&f>3){if(q.n.sig){if(lamp(S.grp)===0&&redFor(S.grp)>.3&&!(S.last2<1.8&&e.len-e.ra-e.rb<30)){const cam=RLC.some(k=>k.n===q.n&&k.e===e);if(S.tour)say('Red light. In real life, stop here.');else if(cam||see){fine('red',cam?null:see);if(cam)flash()}else say('Red light! No camera, no saman. Still dangerous.')}}else{const o=LOCK[q.n.id];if(see&&q.n.arms.length>2&&o?.j&&o.j.t<.7){const x=o.j.cx-o.j.x0,z=o.j.cz-o.j.z0;if(x*cos(P.h)-z*sin(P.h)>.5*hypot(x,z))fine('give',see)}}}
   S.jn=q.jn;S.last2=S.since;
   if(q.jn||S.off>2)S.seg=-1;else if(q.road){
     if(!e.one&&e.hw>7.5&&S.pe===e.i&&q.x*S.px<0&&see)fine('line',see);
@@ -781,7 +810,7 @@ function ride(dt){const P=S.p,q=surf(P.x,P.z);if((ct-=dt)<0){ct=.4;close=LOW.fil
   if(hit>5)bang(.5,REPAIR);if(hit>9)fine('care');
   for(const a of A){const x=P.x-a.x,z=P.z-a.z,d=hypot(x,z);if(d<1.5){push(x/d,z/d,1.5-d);if(hit>1.5)fine('care',a)}}
   P.f=P.vx*sin(P.h)+P.vz*cos(P.h)}
-function bang(k,cost){if(S.ouch>0)return;S.ouch=1.4;S.shake=k;buzz(90);tone(110,.2,.12,40);if(S.job.food)S.job.tip*=.5;if(cost){S.cash-=cost;log('fix','Bike repairs',cost);say(`Langgar! Repairs ${cash(-cost)}${S.job.food?', soup spill':''}.`)}}
+function bang(k,cost){if(S.ouch>0)return;S.ouch=1.4;S.shake=k;buzz(90);tone(110,.2,.12,40);if(S.job.food)S.job.tip*=.5;if(cost&&S.tour)say('Careful!');else if(cost){S.cash-=cost;log('fix','Bike repairs',cost);say(`Langgar! Repairs ${cash(-cost)}${S.job.food?', soup spill':''}.`)}}
 
 /* ---------- traffic keeps left and obeys one-way streets ---------- */
 const span=e=>e.len-e.ra-e.rb-7.7;  // from the exit of one junction to the stop line of the next
@@ -800,7 +829,7 @@ function traffic(dt){const P=S.p,pq=surf(P.x,P.z),pj=mode==='play'&&pq.jn?pq.n.i
   const same=(o,e,d,l)=>o.e===e&&o.d===d&&abs(o.o-l)<2;
   for(const o of CARS)if(o!==c&&(same(o,e,c.d,c.o)||c.j&&same(o,c.j.e,c.j.d,c.j.o)))see(o.x,o.z,o.k.L);
   for(const w of WALK)if(w.on)see(w.x,w.z,.9,1.7);const clear=gap;c.q=max(0,(c.q||0)-dt);if(!c.q)see(P.x,P.z,1.2,abs(pq.x)>pq.e.hw-2&&abs(P.f)<3?-.4:0);
-  c.w=mode==='play'&&gap<clear&&gap<5&&c.v<.4?(c.w||0)+dt:0;if(c.w>2.5){c.w=-5;if(c.j)c.q=4;buzz(250);say(pick(['PONNN! Uncle horn you.','Driver: eh, move lah!']));tone(330,.5,.09);tone(415,.5,.09)}
+  c.w=mode==='play'&&gap<clear&&gap<5&&c.v<.4?(c.w||0)+dt:0;if(c.w>2.5&&S.tour){c.w=0;c.q=4}if(c.w>2.5){c.w=-5;if(c.j)c.q=4;buzz(250);say(pick(['PONNN! Uncle horn you.','Driver: eh, move lah!']));tone(330,.5,.09);tone(415,.5,.09)}
   let v=min(c.q?3.5:c.k.v*(e.lim>50?1.25:1),max(0,(gap-1.4)*1.7));if(!go)v=min(v,max(0,rem*1.6));c.v+=clamp(v-c.v,-24*dt,7*dt);
   if(c.j){const j=c.j;j.t+=c.v*dt/j.len;const t=min(1,j.t),a=(1-t)*(1-t),b=2*t*(1-t),g=t*t;c.x=a*j.x0+b*j.cx+g*j.x1;c.z=a*j.z0+b*j.cz+g*j.z1;c.h=atan2((1-t)*(j.cx-j.x0)+t*(j.x1-j.cx),(1-t)*(j.cz-j.z0)+t*(j.z1-j.cz));
     if(t>.65&&n.sig&&LOCK[id]===c)delete LOCK[id];  // on a green light the next car may follow before this one is right across
@@ -865,7 +894,7 @@ function render(){tick++;const P=S.p,Z=LV[lvl],hz=[lerp(.74,.46,R),lerp(.90,.50,
   cur=MAIN;gl.useProgram(cur.p);gl.uniformMatrix4fv(cur.u('VP'),false,mul(persp(v.fov,v.W,.4,760,v.k),v.m));gl.uniformMatrix4fv(cur.u('L'),false,L);gl.uniform3fv(cur.u('E'),eye);gl.uniform3fv(cur.u('sun'),sun);gl.uniform3fv(cur.u('hz'),hz);gl.uniform1f(cur.u('T'),T);gl.uniform1f(cur.u('R'),R);gl.uniform1f(cur.u('px'),1/SH);gl.uniform1f(cur.u('lo'),Z.lo);gl.uniform1f(cur.u('ns'),Z.sh?0:1);gl.uniform1f(cur.u('fd'),Z.fd);gl.uniform1i(cur.u('sh'),0);gl.uniform1i(cur.u('at'),1);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shTex);actors();gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);draw(FLAT);gl.polygonOffset(2,2);draw(GROUND);gl.disable(gl.POLYGON_OFFSET_FILL);for(const n of[0,1])draw(SIG[n][2-[2,1,0].indexOf(lamp(n))]);
   const j=S.job,play=live(),col=j?.food?VIO:YEL;
-  if(play){const F=v.z.map(n=>-n),to=ahead(24),d=norm([to[0]-P.x+1e-4,0,to[1]-P.z]),f=norm([F[0],0,F[2]]),e=.8,u=[-f[0]*sin(e),cos(e),-f[2]*sin(e)],a=dot(d,f),b=dot(d,v.x),z=[0,1,2].map(i=>v.x[i]*b+a*(f[i]*cos(e)+(i===1?sin(e):0))),x=cross(u,z),g=v.W<1?.78:.92;
+  if(play&&!S.tour){const F=v.z.map(n=>-n),to=ahead(24),d=norm([to[0]-P.x+1e-4,0,to[1]-P.z]),f=norm([F[0],0,F[2]]),e=.8,u=[-f[0]*sin(e),cos(e),-f[2]*sin(e)],a=dot(d,f),b=dot(d,v.x),z=[0,1,2].map(i=>v.x[i]*b+a*(f[i]*cos(e)+(i===1?sin(e):0))),x=cross(u,z),g=v.W<1?.78:.92;
     // the arrow floats over the rider, but never under the order card: lower on a short screen, and to the right of the card where there is no room
     const H=innerHeight,tf=Math.tan(v.fov/2),q=[P.x-eye[0],-eye[1],P.z-eye[2]],y0=dot(q,v.y),z0=-dot(q,v.z),lift=y=>{const t=(1-2*(y+42)/H)*tf;return(t*z0-y0)/(v.y[1]+t*v.z[1])};
     let up=max(rise+.45-(v.W<1?clamp((760-H)/110,0,1)*1.05:0),2.92),ax=0;if(v.W<1){const c=lift(CARD.b);if(c<up){if(c>2.9)up=c;else{ax=1.9;up=clamp(lift(CARD.s),1.5,up)}}}else ax=max(0,CARD.r+50-innerWidth/2)/(H/2)*tf*z0;
@@ -875,7 +904,7 @@ function render(){tick++;const P=S.p,Z=LV[lvl],hz=[lerp(.74,.46,R),lerp(.90,.50,
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.disable(gl.CULL_FACE);
   if(!Z.sh){draw(SHADE,mat(P.x,.1,P.z,P.h,0,1,1,1.7),[.05,.04,.1]);for(const c of CARS)if(abs(c.x-P.x)+abs(c.z-P.z)<150)draw(SHADE,mat(c.x,.1,c.z,c.h,0,c.k.W*1.5,1,c.k.L*1.25),[.05,.04,.1])}
   if(play){for(const a of A){const n=hypot(a.x-P.x,a.z-P.z)<SIGHT;draw(DISC,mat(a.x,.16,a.z,0,0,SIGHT,1),RED,n?.7:.5)}
-    const w=6.4-S.hold*3.5;draw(DISC,mat(j.x,.18,j.z,0,0,w,1),col,1);draw(BEAM,mat(j.x,.1,j.z,0,0,w,46),col,.8);gl.disable(gl.DEPTH_TEST);draw(BEAM,mat(j.x,.1,j.z,0,0,w,46),col,.22);gl.enable(gl.DEPTH_TEST)}
+    if(S.tour)for(const q of TOUR){if(!S.tour.has(q)&&hypot(q.x-P.x,q.z-P.z)<330)draw(BEAM,mat(q.x,.1,q.z,0,0,4,46),[.25,1,.6],.6)}else{const w=6.4-S.hold*3.5;draw(DISC,mat(j.x,.18,j.z,0,0,w,1),col,1);draw(BEAM,mat(j.x,.1,j.z,0,0,w,46),col,.8);gl.disable(gl.DEPTH_TEST);draw(BEAM,mat(j.x,.1,j.z,0,0,w,46),col,.22);gl.enable(gl.DEPTH_TEST)}}
   if(R>.02)draw(RAIN);
   gl.depthMask(true);gl.disable(gl.BLEND)}
 
@@ -894,28 +923,28 @@ function paint(x){const poly=(h,f)=>{x.fillStyle=f;x.beginPath();h.forEach(p=>x.
 const trail=(c,w)=>{const p=S.way?.pts;if(!p)return;c.strokeStyle=S.job.food?'#a77bff':'#ffd21c';c.lineWidth=w;c.lineJoin=c.lineCap='round';c.beginPath();p.forEach(q=>c.lineTo(q[0],q[1]));c.lineTo(S.job.x,S.job.z);c.stroke()};
 /* full map: north up, drag to look around, opened by tapping the small one */
 const PLACES=[['Istana',60,-900],['Fort Canning Park',390,330],['The Padang',1090,700],['Museum',560,45],['Cathedral',1011,520],['Old Court',905,700],['Grand Old Hotel',1262,120],['Old Convent',975,160],['Dhoby Ghaut Green',320,-165],['Mount Emily Park',500,-840],['School',330,-775],['Memorial Park',1285,430],['Theatres',1350,790],['Big wheel',2240,850],['Old Post Office',1050,1181],['Merlion Park',1375,1115],['Esplanade Park',1135,838],['The Promontory',1232,1700],['Old Market',780,1850],['Triple towers',2060,1475],['Gardens by the Bay',2260,1790],['Marina Bay',1460,1330],['Orchard MRT',-1035,-905],['Somerset MRT',-560,-435],['Dhoby Ghaut MRT',150,-205],['Bencoolen MRT',840,-270],['Fort Canning MRT',50,520],['City Hall MRT',990,345],['Esplanade MRT',1500,455],['Promenade MRT',2090,440],['Raffles Place MRT',850,1520],['Downtown MRT',1040,2010],['Bayfront MRT',1850,1760]];
-function bigMap(){const P=S.p,j=S.job,e=$('bigC'),w=MW[2]-MW[0],h=MW[3]-MW[1],u=min(devicePixelRatio||1,2,sqrt(12e6/w/h));S.way=way(j);e.style.width=w*MZ+'px';e.style.height=h*MZ+'px';const k=u*MZ;e.width=w*k;e.height=h*k;const c=e.getContext('2d');c.setTransform(k,0,0,k,-MW[0]*k,-MW[1]*k);paint(c);
+function bigMap(){const P=S.p,j=S.job,e=$('bigC'),w=MW[2]-MW[0],h=MW[3]-MW[1],u=min(devicePixelRatio||1,2,sqrt(12e6/w/h));S.way=S.tour?null:way(j);e.style.width=w*MZ+'px';e.style.height=h*MZ+'px';const k=u*MZ;e.width=w*k;e.height=h*k;const c=e.getContext('2d');c.setTransform(k,0,0,k,-MW[0]*k,-MW[1]*k);paint(c);
   c.fillStyle='#ffffffcc';for(const e of E)if(e.one)for(let s=e.ra+14;s<e.len-e.rb-6;s+=30){const p=on(e,s);c.save();c.translate(p.x,p.z);c.rotate(PI-atan2(p.dx,p.dz));c.beginPath();c.moveTo(0,-5);c.lineTo(4.5,4);c.lineTo(-4.5,4);c.fill();c.restore()}
   trail(c,5);
   const txt=(t,x,z,r=0,f='#241b2e',s=13)=>{c.save();c.translate(x,z);c.rotate(r);c.font=`700 ${s}px Overpass,"Trebuchet MS",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=4;c.lineJoin='round';c.strokeStyle='#ffffffe6';c.strokeText(t,0,0);c.fillStyle=f;c.fillText(t,0,0);c.restore()};
   /* one name per street, beside its longest piece, moved or left out where it would sit on another name */
   const seen={},put2=[],fits=(x,z,r,w)=>{const P=[];for(let q=-w/2;q<=w/2;q+=9)P.push([x+cos(r)*q,z+sin(r)*q]);if(P.some(p=>put2.some(o=>hypot(o[0]-p[0],o[1]-p[1])<11)))return false;put2.push(...P);return true};
-  c.font='700 13px Overpass,"Trebuchet MS",sans-serif';for(const[t,x,z]of PLACES)fits(ux(x),uz(z),0,c.measureText(t).width);
+  c.font='700 13px Overpass,"Trebuchet MS",sans-serif';const LB=S.tour?PLACES.filter(p=>/MRT/.test(p[0])):PLACES;if(S.tour)for(const q of TOUR)fits(q.x,q.z+16,0,c.measureText(q.t).width);for(const[t,x,z]of LB)fits(ux(x),uz(z),0,c.measureText(t).width);
   for(const e of[...E].sort((a,b)=>b.len-a.len))if(!seen[e.name])for(const[f,k]of[[.5,1],[.5,-1],[.3,1],[.3,-1],[.7,1],[.7,-1]]){const p=on(e,e.len*f);let r=atan2(p.dz,p.dx);if(r>PI/2)r-=PI;if(r<-PI/2)r+=PI;const o=(e.hw+9)*k*(cos(r)*p.dx+sin(r)*p.dz>0?1:-1),X=p.x+p.dz*o,Z=p.z-p.dx*o;if(fits(X,Z,r,c.measureText(e.name).width)){seen[e.name]=1;txt(e.name,X,Z,r,'#245f41');break}}
-  for(const[t,x,z]of PLACES)txt(t,ux(x),uz(z),0,/MRT/.test(t)?'#b00c2d':'#241b2e');
+  for(const[t,x,z]of LB)txt(t,ux(x),uz(z),0,/MRT/.test(t)?'#b00c2d':'#241b2e');
   const dot=(x,z,r,f,w=0)=>{c.beginPath();c.arc(x,z,r,0,TAU);c.fillStyle=f;c.fill();if(w){c.lineWidth=w;c.strokeStyle='#241b2e';c.stroke()}};
   for(const p of CAMS){const o=on(p.e,p.s);dot(o.x,o.z,5,'#fff',2.5)}for(const k of RLC){const o=on(k.e,k.s);dot(o.x,o.z,10,'#fff');dot(o.x,o.z,8,'#241b2e');dot(o.x,o.z,4.4,'#ff3b3b')}for(const p of UTURN){const o=on(p.e,p.s);dot(o.x,o.z,9,'#0096dc',1.5);c.fillStyle='#fff';c.font='700 13px Overpass,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('U',o.x,o.z+1)}
   for(const a of A){dot(a.x,a.z,SIGHT,'#d9143a40');dot(a.x,a.z,5,'#d9143a',1.5)}
-  dot(j.x,j.z,11,j.food?'#7a3ff0':'#ffd21c',3);
+  if(S.tour)for(const q of TOUR){dot(q.x,q.z,8,S.tour.has(q)?'#3c9f70':'#fff',2.5);txt(q.t,q.x,q.z+16,0,'#241b2e')}else dot(j.x,j.z,11,j.food?'#7a3ff0':'#ffd21c',3);
   c.save();c.translate(P.x,P.z);c.rotate(PI-P.h);c.beginPath();c.moveTo(0,-15);c.lineTo(11,11);c.lineTo(0,5);c.lineTo(-11,11);c.closePath();c.lineWidth=4;c.strokeStyle='#241b2e';c.stroke();c.fillStyle='#fff';c.fill();c.restore();
-  put('bigT',`${j.food?'Deliver to':'Pick up from'} ${j.t}, ${round(S.way.d/SQ/10)*10} m by road`);const b=$('bigS');b.scrollLeft=(P.x-MW[0])*MZ-b.clientWidth/2;b.scrollTop=(P.z-MW[1])*MZ-b.clientHeight/2}
-const CARD={b:0,r:0,s:0};function hud(){if(tick%15===0){const r=$('job').getBoundingClientRect();CARD.b=r.bottom;CARD.r=r.right;CARD.s=$('lic').getBoundingClientRect().bottom}const P=S.p,j=S.job,d=hypot(j.x-P.x,j.z-P.z),far=round((S.way?S.way.d:d)/SQ/10)*10;put('money',cash(S.cash));$('prog').style.width=clamp(S.cash/GOAL*100,0,100)+'%';
+  put('bigP',S.tour?'Drag to look around. White dots are places to find, and green dots are found.':'The clock stops while you look. Drag the map to see more.');put('bigT',S.tour?'Tap a street to go there':`${j.food?'Deliver to':'Pick up from'} ${j.t}, ${round(S.way.d/SQ/10)*10} m by road`);const b=$('bigS');b.scrollLeft=(P.x-MW[0])*MZ-b.clientWidth/2;b.scrollTop=(P.z-MW[1])*MZ-b.clientHeight/2}
+const CARD={b:0,r:0,s:0};function hud(){if(tick%15===0){const r=$('job').getBoundingClientRect();CARD.b=r.bottom;CARD.r=r.right;CARD.s=$('lic').getBoundingClientRect().bottom}const P=S.p,j=S.job,d=hypot(j.x-P.x,j.z-P.z),far=round((S.way?S.way.d:d)/SQ/10)*10;put('money',S.tour?`${S.tour.size} of ${TOUR.length}`:cash(S.cash));$('prog').style.width=(S.tour?S.tour.size/TOUR.length*100:clamp(S.cash/GOAL*100,0,100))+'%';$('job').classList.toggle('none',!!S.tour&&!S.near);
   const t=max(0,Math.ceil(S.t));put('clock',SET.time||S.t<1e6?floor(t/60)+':'+String(t%60).padStart(2,'0'):'Free');put('clockL',S.t<1e6?'COE expires':'No limit');$('time').classList.toggle('low',t<=30);
-  put('jobK',S.hold>.05?(j.food?'Handing over':'Collecting'):j.food?'Deliver to':'Pick up from');put('jobT',j.t);put('jobD',j.food?`${far} m, pays ${cash(j.pay*(S.wet?1.5:1))} + ${cash(j.tip)} tip`:`${far} m`);
+  if(S.tour){put('jobK','You are near');put('jobT',S.near?.t||'');put('jobD',S.near?.f||'')}else put('jobK',S.hold>.05?(j.food?'Handing over':'Collecting'):j.food?'Deliver to':'Pick up from'),put('jobT',j.t),put('jobD',j.food?`${far} m, pays ${cash(j.pay*(S.wet?1.5:1))} + ${cash(j.tip)} tip`:`${far} m`);
   $('job').style.borderColor=j.food?'#7a3ff0':'';$('tip').style.width=(j.food?j.tip/j.tip0*100:S.hold/.8*100)+'%';$('hud').classList.toggle('seen',S.see);const v=round(abs(P.f)*KMH);put('kmh',String(v));put('lim',String(S.lim));put('zn',S.road||'km/h');$('spd').classList.toggle('fast',v>S.lim+2);put('lic',`${S.pts} of ${LIMIT} points`);$('lic').style.setProperty('--p',S.pts/LIMIT*100+'%');
   if(tick%3)return;const c=mx;c.setTransform(1,0,0,1,0,0);c.fillStyle='#ded6cd';c.fillRect(0,0,208,208);c.translate(104,122);c.rotate(P.h-PI);c.scale(1.45,1.45);c.translate(-P.x,-P.z);c.drawImage(base,MW[0],MW[1],MW[2]-MW[0],MW[3]-MW[1]);trail(c,4);
   for(const a of A){c.fillStyle='#d9143a55';c.beginPath();c.arc(a.x,a.z,SIGHT,0,TAU);c.fill();c.fillStyle='#d9143a';c.beginPath();c.arc(a.x,a.z,4,0,TAU);c.fill()}
-  const k=min(1,56/max(d,1));c.fillStyle=j.food?'#7a3ff0':'#ffd21c';c.strokeStyle='#241b2e';c.lineWidth=2;c.beginPath();c.arc(P.x+(j.x-P.x)*k,P.z+(j.z-P.z)*k,6.5,0,TAU);c.fill();c.stroke();
+  if(S.tour)for(const q of TOUR){c.fillStyle=S.tour.has(q)?'#3c9f70':'#fff';c.strokeStyle='#241b2e';c.lineWidth=2;c.beginPath();c.arc(q.x,q.z,5.5,0,TAU);c.fill();c.stroke()}else{const k=min(1,56/max(d,1));c.fillStyle=j.food?'#7a3ff0':'#ffd21c';c.strokeStyle='#241b2e';c.lineWidth=2;c.beginPath();c.arc(P.x+(j.x-P.x)*k,P.z+(j.z-P.z)*k,6.5,0,TAU);c.fill();c.stroke();}
   c.setTransform(1,0,0,1,104,122);c.fillStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(0,-14);c.lineTo(10,11);c.lineTo(0,5);c.lineTo(-10,11);c.closePath();c.stroke();c.fill()}
 
 /* ---------- sound: small synthesised blips ---------- */
@@ -927,7 +956,7 @@ function tone(f,d=.12,v=.06,to=f,at=0){if(!ac||mute)return;const t=ac.currentTim
 function hum(){if(!ac)return;const on=mode==='play'&&!mute,t=ac.currentTime;eng.frequency.setTargetAtTime(48+abs(S.p.f)*4.2,t,.06);engG.gain.setTargetAtTime(on?.018+(I.g||I.c?.016:0):0,t,.08);rainG.gain.setTargetAtTime(on?R*.035:0,t,.2)}
 
 /* ---------- sharing a result ---------- */
-const LINK='https://claude.ai/artifact/PMSARcardSAJrgwNwi3Wqi';  // where the game lives
+const LINK='https://lukelhk.github.io/kena-saman/';  // Luke's public page for the game, added to the shared result
 let brag='';
 function share(){const b=$('brag'),done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy result to share',2600)},box=$('bragT');
   const byHand=()=>{box.hidden=false;box.value=brag;box.focus();box.select();done('Select the text and copy it')};
@@ -936,23 +965,27 @@ function share(){const b=$('brag'),done=t=>{b.textContent=t;setTimeout(()=>b.tex
 /* ---------- flow ---------- */
 function fresh(){const h0=spot(...START[SET.from]),p0=on(h0.e,h0.s),k0=h0.e.hw-1.3,x0=p0.x+p0.dz*k0,z0=p0.z-p0.dx*k0;S={t:SET.time||1e9,el:0,cash:0,n:0,pay:0,tips:0,fines:0,log:{},pts:0,sus:0,cd:{},zone:'',road:'',lim:50,wrong:0,pe:-1,ps:0,px:0,grp:0,way:null,wt:0,p:{x:x0,z:z0,h:atan2(p0.dx,p0.dz),vx:0,vz:0,f:0,st:0,deck:false},job:null,hold:0,last:'',cool:0,still:0,off:0,jam:0,ouch:0,shake:0,seg:-1,dir:0,jn:false,see:false,wet:false,rt:55+random()*30,won:0};A.length=0;for(let i=0;i<5;i++)addOfficer()}
 const live=()=>mode==='play'||mode==='pause'||mode==='map';
-function show(m){mode=m;$('big').hidden=m!=='map';if(m==='map')bigMap();$('menu').hidden=m!=='menu';$('hud').hidden=m!=='play'&&m!=='pause';$('paused').hidden=m!=='pause';$('over').hidden=m!=='over';if(m!=='play'){$('tk').hidden=true;I.g=I.b=I.c=I.l=I.r=I.s=0}}
-function start(){audio();fresh();S.still=-12;for(const c of CARS)if(hypot(c.x-S.p.x,c.z-S.p.z)<22&&!c.j)drop(c,60,260);newJob(40,130);yaw=S.p.h;pull=1;show('play');say('Hold Go. Follow the arrow, stop in the light.',5200)}
+function show(m){mode=m;$('big').hidden=m!=='map';if(m==='map')bigMap();$('menu').hidden=m!=='menu';$('hud').hidden=m!=='play'&&m!=='pause';$('paused').hidden=m!=='pause';if(m==='pause')put('finish',S.tour?'Stop exploring':'End this ride');$('over').hidden=m!=='over';if(m!=='play'){$('tk').hidden=true;I.g=I.b=I.c=I.l=I.r=I.s=0}}
+/* tapping the full map while exploring moves the rider to the nearest street */
+$('bigC').onclick=v=>{if(!S.tour)return;const r=v.target.getBoundingClientRect(),q=surf(MW[0]+(v.clientX-r.left)/MZ,MW[1]+(v.clientY-r.top)/MZ),e=q.e;if(q.d>60)return put('bigT','Tap closer to a street');
+  const g=e.one||q.x>=0?1:-1,p=on(e,clamp(q.s,e.ra+8,e.len-e.rb-8)),o=g*e.hw*.5;Object.assign(S.p,{x:p.x+p.dz*o,z:p.z-p.dx*o,h:atan2(p.dx*g,p.dz*g),vx:0,vz:0,f:0,st:0});Object.assign(S,{via:null,near:null,seg:-1,pe:-1,jn:false,wt:0});yaw=S.p.h;pull=1;for(const c of CARS)if(hypot(c.x-S.p.x,c.z-S.p.z)<22&&!c.j)drop(c,60,260);show('play');say(e.name)};
+function start(tour){audio();fresh();$('hud').classList.toggle('tour',tour===true);S.still=-12;for(const c of CARS)if(hypot(c.x-S.p.x,c.z-S.p.z)<22&&!c.j)drop(c,60,260);if(tour===true){S.tour=new Set();S.t=1e9;S.job={t:'',x:1e5,z:1e5,e:-1,s:0,food:0};A.length=0}else newJob(40,130);yaw=S.p.h;pull=1;show('play');say(S.tour?'Ride anywhere. Tap Map to jump to another street.':'Hold Go. Follow the arrow, stop in the light.',5200)}
+const home=()=>{fresh();newJob(40,130);title();show('menu')};
 function over(){const c=round(S.cash),won=c>=GOAL&&!S.sus,broke=Object.entries(S.log).sort((a,b)=>b[1][2]-a[1][2]),L=[[`${S.n} deliveries`,S.pay],['Tips',S.tips],...broke.map(([,e])=>[`${e[0]} x${e[1]}${e[3]?`, ${e[3]} points`:''}`,-e[2]])];
   const std=SET.time===300&&SET.pace>=1,early=S.t>0&&!S.sus,top=std&&c>best&&!S.sus;if(top){best=c;try{localStorage.setItem(BEST,c)}catch{}}
   put('oT',S.sus?'Licence suspended. The bike stays, you take bus.':won?(S.fines?'COE renewed. Ten more years of ERP.':'COE renewed, zero saman. Very suspicious.'):c<0?'COE expired, and you owe money. Impressive.':early?'You ended the ride.':'COE expired. Take bus.');
   put('oS',S.sus?`${S.pts} demerit points. At ${LIMIT} you are off the road.`:`${S.pts} of ${LIMIT} demerit points. `+(won?`${cash(c-GOAL)} left over for kopi.`:`${cash(GOAL-c)} short of ${cash(GOAL)}.`));
   const rev=broke.filter(([k])=>LAW[k]?.[5]).slice(0,3).map(([k])=>`p. ${LAW[k][5]}: ${LAW[k][4]}`);$('oR').hidden=!rev.length;put('oR',['Revise in the Basic Theory handbook:',...new Set(rev)].join('\n'));
   $('oL').replaceChildren(...[...L,['You keep',c]].map(([a,b])=>{const l=document.createElement('li'),s=document.createElement('span'),n=document.createElement('span');s.textContent=a;n.textContent=cash(b);if(b<0)n.className='no';l.append(s,n);return l}));
-  brag=`Kena Saman: ${S.sus?`licence suspended with ${S.pts} demerit points`:won?`COE renewed, ${cash(c)} earned`:`COE expired, only ${cash(c)}`}. ${S.n} deliveries, ${S.fines} saman, ${S.pts} of ${LIMIT} points. Can you do better?\n${LINK}`;$('bragT').hidden=true;
+  brag=`Kena Saman: ${S.sus?`licence suspended with ${S.pts} demerit points`:won?`COE renewed, ${cash(c)} earned`:early?`ended the ride early with ${cash(c)}`:`COE expired, only ${cash(c)}`}. ${S.n} deliveries, ${S.fines} saman, ${S.pts} of ${LIMIT} points. Can you do better?\n${LINK}`;$('bragT').hidden=true;
   put('oB',!std?'Relaxed settings, so this ride does not count for a personal best.':top?'New personal best.':`Personal best: ${cash(best)}.`);won?[523,659,784,1047].forEach((f,i)=>tone(f,.2,.06,f,i*.12)):tone(300,.7,.08,90);S.wet=false;show('over')}
 function step(dt){T+=dt;R+=((mode==='play'&&S.wet?1:0)-R)*min(1,dt*.9);
   if(mode==='play'){S.t-=dt;S.el+=dt;if(S.t<=0)return over();S.ouch-=dt;ride(dt);law(dt);
     const j=S.job,P=S.p;if(j.food)j.tip=max(0,j.tip-dt*j.dec);
-    if((S.wt-=dt)<0){S.wt=.35;S.way=way(j)}
+    if((S.wt-=dt)<0){S.wt=.35;if(S.tour)lookAround();else S.way=way(j)}
     const q=surf(P.x,P.z);if(q.e.i===j.e&&abs(q.s-j.s)<6.6&&q.d<1.5&&abs(P.f)<3.6){S.hold+=dt;if(S.hold>.8)arrive()}else S.hold=max(0,S.hold-dt*2);
-    S.rt-=dt;if(S.rt<=0){S.wet=!S.wet;S.rt=S.wet?34:45+random()*30;say(S.wet?'Rain! Slippery road, but pay is 1.5x.':'Rain stop already.')}
-    if(A.length<8&&S.el>(A.length-4)*45){addOfficer();say('One more officer on patrol.')}}
+    S.rt-=dt;if(S.rt<=0){S.wet=!S.wet;S.rt=S.wet?34:45+random()*30;say(S.wet?S.tour?'Rain! Slippery road.':'Rain! Slippery road, but pay is 1.5x.':'Rain stop already.')}
+    if(!S.tour&&A.length<8&&S.el>(A.length-4)*45){addOfficer();say('One more officer on patrol.')}}
   traffic(dt);people(dt);patrol(dt)}
 let last=0,slow=.016,was=0,settle=3,gfx='auto';
 function frame(t){requestAnimationFrame(frame);const raw=(t-last)/1000,dt=min(.05,raw)*SET.pace;last=t;if(document.hidden)return;
@@ -971,7 +1004,7 @@ function pad(el,fn){let id=null;const up=e=>{if(e.pointerId===id){id=null;el.cla
 pad($('steer'),e=>{let v=0;if(e){const r=$('steer').getBoundingClientRect();v=clamp((e.clientX-r.left-r.width/2)/(r.width*.36),-1,1)}I.s=-Math.sign(v)*abs(v)**1.3;$('knob').style.transform=`translateX(${v*44}px)`});
 pad($('gas'),e=>I.g=e?1:0);pad($('brake'),e=>I.b=e?1:0);pad($('chi'),e=>I.c=e?1:0);
 addEventListener('contextmenu',e=>e.preventDefault());
-$('go').onclick=$('again').onclick=$('quit').onclick=start;$('pause').onclick=()=>show('pause');$('mapb').onclick=()=>show('map');$('bigX').onclick=()=>show('play');addEventListener('resize',()=>{if(mode==='map')bigMap()});$('resume').onclick=()=>{audio();show('play')};
+$('go').onclick=$('again').onclick=()=>start();$('tour').onclick=()=>start(true);$('quit').onclick=()=>start(!!S.tour);$('pause').onclick=()=>show('pause');$('mapb').onclick=()=>show('map');$('bigX').onclick=()=>show('play');addEventListener('resize',()=>{if(mode==='map')bigMap()});$('resume').onclick=()=>{audio();show('play')};
 $('brag').onclick=share;
 function graphics(g){gfx=g;was=0;settle=3;slow=.016;setLevel(g==='fast'?3:g==='sharp'?0:weak?1:0)}
 /* settings page */
@@ -983,18 +1016,18 @@ function rows(){const at=w=>OPT.filter(o=>(o[5]||'')===w),open=$('more')?.open;$
 $('opts').onchange=e=>{const t=e.target,k=t.name.slice(2),o=OPT.find(q=>q[0]===k);SET[k]=t.type==='checkbox'?+t.checked:o[2][+t.value][0];keep();apply();if(mode==='menu'&&/time|from/.test(k)){fresh();newJob(40,130);title()}};
 const title=()=>put('lead',`One broke rider, from Orchard Road to Marina Bay. ${SET.time?`COE expires in ${SET.time/60} minutes.`:'No time limit.'}`);
 function settings(open){cfg=open;$('settings').hidden=!open;if(open){$('opts').innerHTML='';rows();$('settings').scrollTop=0}}
-$('finish').onclick=()=>over();
+$('finish').onclick=()=>S.tour?home():over();
 $('cog').onclick=$('cog2').onclick=()=>settings(true);$('setX').onclick=()=>settings(false);
 $('opts').onclick=e=>{if(e.target.id!=='setR')return;for(const[k,,,v]of OPT)SET[k]=v;keep();apply();rows();if(mode==='menu'){fresh();newJob(40,130);title()}};
-if(KOFI){$('kofi').href=KOFI;$('kofi').hidden=false}
+if(KOFI)for(const a of document.querySelectorAll('.kofi')){a.href=KOFI;a.hidden=false}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')show('pause')});
 
-self.KS={SET,RLC,setLevel,get lvl(){return lvl},I,A,CARS,LOCK,path,stops:[...FOOD,...HOME],lamp,N,E,on,surf,spot,way,ahead,WALK,ARMS,CAMS,ERPS,UTURN,PARK,LAW,CITY,LOW,get S(){return S},get mode(){return mode},step,show,over,arrive,set T(v){T=v},get R(){return R},set R(v){R=v}};
+self.KS={SET,RLC,setLevel,get lvl(){return lvl},I,A,CARS,LOCK,path,stops:[...FOOD,...HOME],lamp,N,E,on,surf,spot,way,ahead,WALK,ARMS,CAMS,ERPS,UTURN,PARK,LAW,CITY,LOW,TOUR,get S(){return S},get mode(){return mode},step,show,over,arrive,set T(v){T=v},get R(){return R},set R(v){R=v}};
 for(const e of document.querySelectorAll('.goal'))e.textContent=cash(GOAL);title();
 fresh();newJob(40,130);shadowMap();graphics(SET.gfx);apply();if(best)put('best0',`Personal best: ${cash(best)}. `);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({run:live()?{...S,job:null,way:null}:0}));
 const boot=d=>{if(d?.run?.p){S={...S,...d.run,cd:{}};newJob();yaw=S.p.h;show('pause')}};hot?.ready?hot.ready(boot):boot(hot?.data);
-camera(1);$('go').disabled=false;put('go','Start riding');requestAnimationFrame(frame);
+camera(1);$('go').disabled=$('tour').disabled=false;put('go','Start riding');requestAnimationFrame(frame);
 </script>
 </body>
 </html>
