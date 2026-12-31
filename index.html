@@ -232,14 +232,14 @@ dt{font-weight:700}dd{margin:0}
 <style>
 #big{background:#241b2ef2;color:#fff;justify-content:safe center;align-items:center;gap:14px}
 #big button:focus-visible,#bigS:focus-visible{outline-color:#fff}
-#bigS{flex:none;width:100%;max-width:900px;height:calc(100vh - 340px);min-height:220px;overflow:auto;touch-action:pan-x pan-y;border:3px solid #fff;background:#ded6cd}#bigC{display:block;cursor:grab;touch-action:none}#bigC:active{cursor:grabbing}#bigZoom{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}#bigZoom button{background:var(--yel);color:var(--ink);border-radius:8px;min-height:40px;padding:5px 12px;font-weight:800}#bigZoom button:disabled{opacity:.4}#bigZoom output{min-width:48px;text-align:center;font-weight:700}
+#bigW{position:relative;flex:none;width:100%;max-width:900px;height:calc(100vh - 340px);min-height:220px}#mapX{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:48px;height:48px;padding:0;background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:10px}#big #mapX:focus-visible{outline-color:var(--red)}#bigS{width:100%;height:100%;overflow:auto;touch-action:pan-x pan-y;border:3px solid #fff;background:#ded6cd}#bigC{display:block;cursor:grab;touch-action:none}#bigC:active{cursor:grabbing}#bigZoom{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}#bigZoom button{background:var(--yel);color:var(--ink);border-radius:8px;min-height:40px;padding:5px 12px;font-weight:800}#bigZoom button:disabled{opacity:.4}#bigZoom output{min-width:48px;text-align:center;font-weight:700}
 #bigI{width:100%;max-width:440px}#bigI h2{margin:0;font-size:20px;line-height:1.2}#bigI p{margin:3px 0 10px;font-size:15px}
 #bigI ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;font-size:15px}
 #bigI li{display:flex;align-items:center;gap:7px}#bigI i{width:14px;height:14px;border-radius:50%}
 #bigX{display:block;width:100%;min-height:52px;margin-top:12px;background:var(--yel);color:var(--ink);font:400 19px/1 Bungee,"Arial Black",sans-serif}
-@media (min-aspect-ratio:1/1){#bigS{width:58%;height:calc(100vh - 34px)}}
+@media (min-aspect-ratio:1/1){#bigW{width:58%;height:calc(100vh - 34px)}}
 </style>
-<section id="big" hidden><div id="bigS" tabindex="0" aria-label="Street map. Arrow keys to pan, plus or minus to zoom, zero to fit."><canvas id="bigC"></canvas></div><div id="bigI"><div id="bigZoom" role="group" aria-label="Map controls"><button id="mapMinus" aria-label="Zoom out">−</button><output id="mapScale" aria-live="polite">100%</output><button id="mapPlus" aria-label="Zoom in">+</button><button id="mapFit">Fit map</button><button id="mapHome">Locate me</button><button id="mapOrder">Show order</button></div><h2 id="bigT"></h2><p id="bigP"></p>
+<section id="big" hidden><div id="bigW"><div id="bigS" tabindex="0" aria-label="Street map. Arrow keys to pan, plus or minus to zoom, zero to fit."><canvas id="bigC"></canvas></div><button id="mapX" aria-label="Exit map"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14" stroke="currentColor" stroke-width="4"/></svg></button></div><div id="bigI"><div id="bigZoom" role="group" aria-label="Map controls"><button id="mapMinus" aria-label="Zoom out">−</button><output id="mapScale" aria-live="polite">100%</output><button id="mapPlus" aria-label="Zoom in">+</button><button id="mapFit">Fit map</button><button id="mapHome">Locate me</button><button id="mapOrder">Show order</button></div><h2 id="bigT"></h2><p id="bigP"></p>
   <ul><li id="mapRoute"><i></i><span>Pickup route</span></li><li><i style="background:#d9143a"></i>Traffic police</li><li><i style="background:#fff;border:4px solid #8d8a90"></i>Speed camera</li><li><i style="background:radial-gradient(#ff3b3b 34%,#241b2e 40%);box-shadow:0 0 0 2px #fff"></i>Red light camera</li><li><i style="background:#0096dc"></i>U-turn allowed</li><li><i style="background:#ffa21c"></i>ERP</li><li><i style="background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0"></i>One-way</li></ul>
   <small id="about">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></small>
   <button id="bigX">Back to riding</button></div></section>
@@ -812,6 +812,10 @@ const SEA=pairs([2452,1311,1820,1116,1744,1153,1744,1336,1687,1384,1615,1536,152
 const inSea=(x,z)=>{let c=false;SEA.forEach((a,i)=>{const b=SEA[(i+1)%SEA.length];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c});return c};
 const ears=P=>{const I=P.map(p=>p),T=[];for(let go=1;I.length>3&&go;){go=0;for(let k=0;k<I.length;k++){const n=I.length,a=I[(k+n-1)%n],b=I[k],c=I[(k+1)%n];if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<=0||I.some(p=>p!==a&&p!==b&&p!==c&&within([a,b,c],p[0],p[1])))continue;T.push([a,b,c]);I.splice(k,1);go=1;break}}T.push(I);return T};
 
+/* the land is one big sheet with a hole for the sea: a cut runs from the eastern shore to the edge, so ears can fill it */
+const SEAY=-1.6,LAND=(()=>{const k=SEA.reduce((m,p,i)=>p[0]>SEA[m][0]?i:m,0),a=SEA[k],e=[1700,a[1]];
+  return ears([e,[1700,1700],[-1600,1700],[-1600,-1600],[1700,-1600],e,a,...Array.from({length:SEA.length-1},(_,i)=>SEA[(k-1-i+SEA.length)%SEA.length]),a])})();
+
 /* ---------- things to build ---------- */
 let sd=23;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,any=a=>a[floor(rnd()*a.length)];
 const LEAF=[0x4f9440,0x5da344,0x43863f,0x6dac49],SKIN=[0xe8b48c,0xc98a5e,0x9a6243,0xf0c6a0],TEE=[0xe4604a,0x2f7f9e,0xf2b632,0x6c5ab8,0xffffff,0x3f9b6c],HUE=[0xe8614a,0x2b84a6,0xe6a21f,0xc0477a,0x3c9f70,0x7a5fc7];
@@ -897,7 +901,7 @@ const lmDisc=(x,z,r,R,y,n,c,m=0,i0=0,n0=n)=>{const k=hex(c),P=(i,q)=>[x+sin(i/n*
 const lmBand=(L,w,y,c,e)=>{const N=L.map((p,i)=>{const a=L[max(0,i-1)],b=L[min(L.length-1,i+1)],u=b[0]-a[0],v=b[1]-a[1],l=hypot(u,v),A=L[max(0,i-1)],B=L[max(1,i)],X=B[0]-A[0],Z=B[1]-A[1],q=hypot(X,Z),k=(u*X+v*Z)/l/q;return[p[0]+v/l*w/k,p[1]-u/l*w/k]});
   for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],A=N[i-1],B=N[i],n=round(hypot(b[0]-a[0],b[1]-a[1])/.8),P=(s,t,h)=>[lerp(lerp(a[0],A[0],s),lerp(b[0],B[0],s),t),h,lerp(lerp(a[1],A[1],s),lerp(b[1],B[1],s),t)],q=(s,S,t,T,h,k)=>quad(P(S,t,h),P(S,T,h),P(s,T,h),P(s,t,h),hex(k),0);q(0,1,0,1,y,c);for(let j=1;j<n;j++)q(0,1,j/n,j/n+.07/n*2,y+.015,e)}};
 const lmPool=(x,z,r,R,h,w,n,c,wc)=>{const k=hex(c),P=(i,q,y)=>[x+sin(i/n*TAU)*q,y,z+cos(i/n*TAU)*q];for(let i=0;i<n;i++){quad(P(i,R,0),P(i+1,R,0),P(i+1,R,h),P(i,R,h),k,0);quad(P(i,r,h),P(i,R,h),P(i+1,R,h),P(i+1,r,h),k,0);quad(P(i+1,r,w),P(i,r,w),P(i,r,h),P(i+1,r,h),k,0)}lmDisc(x,z,0,r,w,n,wc,12)};
-const lmDrop=(x,y,z,u,w,t,f,r=.1)=>{const p=[0,1,2].map(i=>[x+sin(i/3*TAU)*r,y,z+cos(i/3*TAU)*r]),q=(a,b,c)=>{for(const o of[a,b,c])V.push(...o,u,4.9*t,w,f%1,1/t,0,19)};for(let i=0;i<3;i++){const a=p[i],b=p[(i+1)%3];q([x,y+r*1.9,z],a,b);q([x,y-r*1.9,z],b,a)}};
+const lmDrop=(x,y,z,u,w,t,f,r=.1,v=4.9*t,e=1.9)=>{const p=[0,1,2].map(i=>[x+sin(i/3*TAU)*r,y,z+cos(i/3*TAU)*r]),q=(a,b,c)=>{for(const o of[a,b,c])V.push(...o,u,v,w,f%1,1/t,0,19)};for(let i=0;i<3;i++){const a=p[i],b=p[(i+1)%3];q([x,y+r*e,z],a,b);q([x,y-r*e,z],b,a)}};
 /* the steady part of the same jet: a thin arc of water */
 const lmJet=(x,y,z,u,w,t,c)=>{const l=hypot(u,w),k=hex(c),P=(i,j)=>{const s=i/7*t,a=j/3*TAU,r=.085-.03*i/7;return[x+u*s+w/l*sin(a)*r,y+4.9*s*(t-s)+cos(a)*r,z+w*s-u/l*sin(a)*r]};for(let i=0;i<7;i++)for(let j=0;j<3;j++)quad(P(i,j),P(i,j+1),P(i+1,j+1),P(i+1,j),k,12)};
 /* somebody visiting. pose 0: taking a photo, 1: one arm up, 2: arms down */
@@ -918,7 +922,7 @@ const lmOtter=()=>{const B=0x8f5f36,d=0x74492a,b=0xc79a63,k=0x1d1820,R=[0x8f8a93
   for(const[x,y,z,r]of[[-1.2,5.5,.2,.4],[-1.5,6,.32,.36],[-1.75,6.5,.42,.33],[-1.92,7,.5,.36]])blob(x,y,z,r,r*1.25,r,B,6,3,6);  // waves with one paw, and brings the food with the other
   for(const[x,y,z,r]of[[1.15,5.2,.35,.4],[1.3,4.8,.8,.35],[1.2,4.5,1.25,.33]])blob(x,y,z,r,r*1.1,r*1.2,B,6,3,6);box(1.15,3.05,1.5,1,1.25,.75,0xfff6e6);box(1.15,3.5,1.89,.62,.42,.03,0x7a3ff0);box(1.15,4.3,1.5,.5,.3,.08,0xfff6e6);
   lmPup(2.15,1.15,.95,.55,1.05);lmPup(-1.95,1.3,1,-.5,.9)};
-/* Merlion landmark model. Front faces +z; white stone, lion head, scaled fish body and arched water stream. */
+/* Merlion landmark model. Front faces +z; white stone, lion head, scaled fish body. lmSpout is the water from its mouth. */
 const lmMerlion=()=>{
   const W=0xf4f2e9,L=0xd9d8d0,D=0x8f9b9d,E=0x26343a;
   lmBox(0,0,0,4.7,.35,4.7,0x477d9b,'fbrlt');
@@ -930,8 +934,16 @@ const lmMerlion=()=>{
   blob(0,5.18,0,1.18,1.26,1.04,W,0,7,16);blob(0,6.12,.2,1.04,1.12,.93,W,0,7,16);
   for(const side of[-1,1]){for(let i=0;i<5;i++){const y=4.55+i*.48;blob(side*(.8+.14*sin(i)),y,-.25,.3,.5,.56,i%2?W:L,0,4,8)}blob(side*.69,6.85,-.12,.24,.32,.23,W,0,4,8);blob(side*.51,6.35,.91,.13,.095,.08,E,0,4,8)}
   blob(0,5.98,1.05,.69,.36,.49,W,0,5,12);blob(0,6.11,1.43,.31,.14,.15,D,0,4,8);blob(0,5.68,1.04,.55,.16,.36,E,0,4,10);blob(0,5.49,1.0,.62,.17,.43,W,0,4,10);
-  lmJet(0,5.7,1.35,0,2.5,1.25,0xe7f8ff);
 }
+/* a strong spout towards +z: from the mouth at height y, d in front of the middle, it flies t seconds at speed w and lands on the sea.
+   A thin steady core, a dense run of drops along it, loose spray round it, and a splash with foam where it lands */
+const lmSpout=(y,d,w,t)=>{const G=SEAY+.1,v=4.9*t-(y-G)/t,j=i=>{const q=sin(i*127.1)*43758.5;return q-floor(q)},n=16,L=d+w*t;
+  const P=(i,k)=>{const s=i/n*t*.96,a=k/5*TAU,r=.17*(1-.6*i/n);return[sin(a)*r,y+v*s-4.9*s*s+cos(a)*r,d+w*s]};
+  for(let i=0;i<n;i++)for(let k=0;k<5;k++)for(const o of[P(i,k),P(i,k+1),P(i+1,k+1),P(i,k),P(i+1,k+1),P(i+1,k)])V.push(...o,0,0,0,0,1e3,0,19);
+  for(let i=0;i<80;i++)lmDrop((j(i)-.5)*.12,y,d,(j(i+.3)-.5)*.35,w*(1+(j(i+.6)-.5)*.05),t,i/80+j(i)*.01,.13+.1*j(i+.8),v,1.1);
+  for(let i=0;i<50;i++)lmDrop(0,y,d,(j(i+.1)-.5)*1.7,w*(.8+.22*j(i+.4)),t*(.93+.07*j(i)),j(i+.7),.05+.05*j(i+.2),v*(.93+.12*j(i+.9)));
+  for(let i=0;i<44;i++){const a=j(i+.15)*TAU,q=.5+1.7*j(i+.35);lmDrop(sin(a)*.4,G,L+cos(a)*.4,sin(a)*q,cos(a)*q+.8,.55+.5*j(i+.55),j(i+.75),.07+.08*j(i+.95))}
+  lmDisc(0,L,0,1.2,G+.02,14,0xffffff,12);lmDisc(0,L,1.6,2,G,18,0xe4f6fa,12);lmDisc(0,L,2.7,2.95,G-.02,22,0xb4dde6,12)};
 const SITES={
   museum:{at:[[611,25]],how:'front',w:44,d:22},
   armenian:{at:[[709,411]],how:'front',w:14,d:14},
@@ -1281,8 +1293,8 @@ const MARK={
       }
     }
   },
-  /* Merlion Park: an original low-poly game interpretation of Singapore's Merlion landmark. */
-  fountain(){const[X0,Z0,H]=front(1236,1128),C=653,D=638,on_=(a,r)=>[C+sin(a)*r,D+cos(a)*r],F=-1.4;place(Z0*sin(H)-X0*cos(H),-X0*sin(H)-Z0*cos(H),-H,()=>{
+  /* Merlion Park: an original low-poly game interpretation of Singapore's Merlion landmark. F is where it looks: out over Marina Bay */
+  fountain(){const[X0,Z0,H]=front(1236,1128),C=653,D=638,on_=(a,r)=>[C+sin(a)*r,D+cos(a)*r],F=1.15;place(Z0*sin(H)-X0*cos(H),-X0*sin(H)-Z0*cos(H),-H,()=>{
     // plaza with a sunburst, and a boardwalk along the bay
     lmDisc(C,D,0,11.5,.055,30,0xe6d5c0,11);lmDisc(C,D,9.3,9.9,.07,30,0xc98a74,11);for(let i=0;i<30;i+=2)lmDisc(C,D,6,9.3,.07,30,0xdcae97,11,i,1);lmPath(640,634.6,643,641.6);
     lmBand([[643.6,619.3],[659.1,625],[668.1,643.6],[659.2,664.5]],-2.7,.1,0xa9764c,0x8a5c39);
@@ -1290,13 +1302,14 @@ const MARK={
     cyl(C,0,D,6.2,6.2,.2,24,0xd9ccbc);lmPool(C,D,4.9,5.5,.82,.52,24,0xf4ece0,0x3aa7bd);solidP(lmRing(C,D,6.2,16),3);for(let i=0;i<12;i++){const[x,z]=on_(i/12*TAU,4.6);box(x,.5,z,.3,.1,.3,0x8fe6ff,18)}
     for(let i=0;i<12;i++){const a=(i+.5)/12*TAU,[x,z]=on_(a,4.75),u=-sin(a)*1.5,w=-cos(a)*1.5;lmJet(x,.6,z,u,w,1.45,0xf2fbff);for(let k=0;k<5;k++)lmDrop(x,.62,z,u,w,1.45,k/5+i*.37)}
     {const n=V.length;place(C,D,F,lmMerlion);for(let i=n;i<V.length;i+=10){V[i]=C+(V[i]-C)*.86;V[i+1]*=.86;V[i+2]=D+(V[i+2]-D)*.86}}  // a little smaller, so the head shows under the order card
+    place(C,D,F,()=>lmSpout(4.82,1.05,12.4,1.7));  // over the boardwalk and into the bay
     // palms, flowers, benches, lamps
-    for(const[a,r,h]of[[.1,10.4,6.6],[.8,10.3,7.4],[2.95,10.3,7],[-2.45,10.4,6.2]])palm(...on_(a,r),h);
+    for(const[a,r,h]of[[.1,10.4,6.6],[.55,10.3,7.4],[2.95,10.3,7],[-2.45,10.4,6.2]])palm(...on_(a,r),h);
     for(let i=0;i<9;i++){const[x,z]=on_(-.32+i*.21,10.6);blob(x,.25,z,.9,.5,.9,0x4f9a4a,8,3,7);for(let k=0;k<4;k++)blob(x+sin(k*1.6+i)*.45,.66,z+cos(k*1.6+i)*.45,.2,.17,.2,[0xf06a9a,0xffd21c,0xff8a4c][i%3],0,2,5)}
     for(const[x,z,h]of[[655.6,626.6,2.8],[664.4,640,2.05],[663.2,650.5,1.18]])place(x,z,h,()=>{box(0,.42,0,2.2,.1,.6,0x7a4e30);box(0,.5,-.3,2.2,.5,.08,0x7a4e30);for(const e of[-.8,.8])box(e,0,0,.12,.42,.5,0x3d3a44);solid(0,0,2.3,.7)});
     // people with their phones
     const T=[0xe4604a,0x3f9b6c,0x2f7f9e,0xf2b632,0xc0477a,0xffffff,0x6c5ab8],L=[0x35507a,0x3a3440,0x6b5a4a],K=[0x2a2024,0x4a2f22,0x8d8a90],go=(a,r,out,i,p)=>lmGuest(...on_(a,r),a+(out?0:PI),T[i],L[i%3],K[i%3],SKIN[i%SKIN.length],p);
-    go(F+.1,9.9,0,0,0);go(F+.05,7.3,1,1,1);go(F-.12,7.2,1,3,2);go(F-.75,8.6,0,2,0);go(F+.8,8.1,0,4,0);go(F+.95,8.5,0,5,2);go(.55,7.8,0,6,0)})},
+    go(F+.1,9.3,0,0,0);go(F+.05,7.3,1,1,1);go(F-.12,7.2,1,3,2);go(F-.75,8.6,0,2,0);go(F+.8,8.1,0,4,0);go(F+.95,8.5,0,5,2);go(-1.4,7.8,0,6,0)})},
   police(){const W=0xf0e9da,T=0xd9d0bf,C=[0xd9423c,0xef7f2e,0xf4c934,0x58ab4a,0x2e8db6,0x7757b4].map(hex),hue=(t,k)=>{const f=min(t*5,4.999),i=floor(f);return C[i].map((v,j)=>lerp(v,C[i+1][j],f-i)*k)};
     lmBox(0,0,0,40,19,17,W,'fbrl');lmBox(0,19,0,41.4,.9,18.4,T,'fbrltu');
     // the window shutters run through the rainbow from end to end; the same on four floors, deeper on the two above, which have long balconies
@@ -1760,7 +1773,7 @@ function city(){
   // the famous places and the malls
   for(const[k,q]of Object.entries(SITES))if(MARK[k])for(const a of q.at)put_(...(q.how==='front'?front(a[0],a[1]):q.how==='beside'?beside(a[0],a[1],q.off):[ux(a[0]),uz(a[1]),q.h]),q.w,q.d,()=>MARK[k](a[2])),FACE.push(Object.assign(DONE.at(-1),{open:q.open||0}));
   {const[x,z,h]=beside(1466,772,9);put_(x,z,h,36,12,()=>{box(0,0,0,36,.09,12,0xe6d8c9,11);for(const k of[-12,-4,4,12]){box(k,0,-4,6,2.8,2.6,any(PASTEL));box(k,2.8,-3.2,6.6,.2,4,any(HUE));solid(k,-4,6,2.6,3);table(k,2,3)}board('Satay by the water',0,4,-2.6,16,1.5,0,0x241b2e,0xffd21c);cat(17,3)})}
-  boat(1130,1085,1.9,0xe6a21f);
+  {const n=V.length;boat(1130,1085,1.9,0xe6a21f);for(let i=n+1;i<V.length;i+=10)V[i]+=SEAY-.25}
   put_(ux(70),uz(-270),-.345,35,12,istanaGarden);
   for(const station of orchardStations){
     put_(station.x,station.z,station.h,11,7,()=>stationEntrance(station));
@@ -1809,9 +1822,18 @@ const each_signal=fn=>{for(const n of Object.values(N))if(n.sig)for(const p of n
 /* the city is cut into squares so only the nearby ones are drawn */
 const CITY=(()=>{V=[];city();const all=V,m=new Map(),Z=80;for(let i=0;i<all.length;i+=30){const k=floor((all[i]+all[i+10]+all[i+20])/3/Z)+','+floor((all[i+2]+all[i+12]+all[i+22])/3/Z)+(i>=marks[0]&&i<marks[1]?',1':'');m.has(k)?m.get(k).push(i):m.set(k,[i])}
   return[...m].map(([k,ix])=>{const a=new Float32Array(ix.length*30);ix.forEach((o,n)=>{for(let q=0;q<30;q++)a[n*30+q]=all[o+q]});const[x,z,small]=k.split(',').map(Number);return{...upload(a),x:(x+.5)*Z,z:(z+.5)*Z,small,d:0}})})();
-const GROUND=mesh(()=>quad([-1600,0,1700],[1700,0,1700],[1700,0,-1600],[-1600,0,-1600],[0,0,0],10)),
-  // parks and water are big pieces, so they are always drawn, just above the ground
-  FLAT=mesh(()=>{for(const h of PARK)fan(h,.02,[1,1,1],17);for(const[a,b,c]of ears(SEA))tri([a[0],.03,a[1]],[c[0],.03,c[1]],[b[0],.03,b[1]],[.16,.52,.62],12)});
+/* the part of a convex shape p that lies inside the convex shape q */
+const clipTo=(p,q)=>{q.forEach((a,i)=>{const b=q[(i+1)%q.length],d=v=>(b[0]-a[0])*(v[1]-a[1])-(b[1]-a[1])*(v[0]-a[0]),o=[];p.forEach((v,j)=>{const w=p[(j+1)%p.length],s=d(v),t=d(w);if(s>=0)o.push(v);if(s>=0!==t>=0)o.push([lerp(v[0],w[0],s/(s-t)),lerp(v[1],w[1],s/(s-t))])});p=o});return p};
+/* the shore: a stone wall with a pale edge and a dark, wet foot. Bridges: a deck under the road and pavements, on piers */
+function shore(){const lip=hex(0xe9dfcf),wall=hex(0xb9aa98),wet=hex(0x5f6f68),M=SEAY+.4,B=SEAY-1,face=(a,b,c,d,k,m)=>quad(d,c,b,a,k,m);
+  SEA.forEach((a,i)=>{const b=SEA[(i+1)%SEA.length];for(const[y,Y,c]of[[-.3,0,lip],[M,-.3,wall],[B,M,wet]])face([b[0],y,b[1]],[a[0],y,a[1]],[a[0],Y,a[1]],[b[0],Y,b[1]],c,0)});
+  for(const e of E){const W=e.hw+3.7,n=ceil(e.len/3),P=Array.from({length:n+1},(_,i)=>{const s=e.len*i/n,p=on(e,max(s-.01,0)),q=on(e,min(s+.01,e.len)),x=p.dx+q.dx,z=p.dz+q.dz,l=hypot(x,z),at=k=>[q.x+z/l*k,q.z-x/l*k];return{l:at(W),r:at(-W),c:at(0),h:atan2(x,z),w:[W,0,-W].some(k=>inSea(...at(k)))}});
+    let k=0;for(let i=1;i<=n;i++){const a=P[i-1],b=P[i];if(!a.w&&!b.w)continue;const D=-.75,v=(p,y)=>[p[0],y,p[1]];
+      face(v(a.l,0),v(b.l,0),v(b.r,0),v(a.r,0),lip,0);face(v(a.r,D),v(b.r,D),v(b.l,D),v(a.l,D),wall,0);face(v(a.l,D),v(b.l,D),v(b.l,0),v(a.l,0),lip,0);face(v(b.r,D),v(a.r,D),v(a.r,0),v(b.r,0),lip,0);
+      if(a.w&&b.w&&k++%6===3)place(...b.c,b.h,()=>box(0,B,0,W*1.7,D-B,1.5,0xb9aa98))}}}
+const GROUND=mesh(()=>{for(const t of LAND)fan(t,0,[0,0,0],10)}),
+  // parks and water are big pieces, so they are always drawn, just above the ground. A park stops at the shore
+  FLAT=mesh(()=>{for(const h of PARK)if(SEA.some(p=>within(h,...p))||h.some(p=>inSea(...p)))for(const t of LAND){const q=clipTo(h,t);if(q.length>2)fan(q,.02,[1,1,1],17)}else fan(h,.02,[1,1,1],17);for(const[a,b,c]of ears(SEA))tri([a[0],SEAY,a[1]],[c[0],SEAY,c[1]],[b[0],SEAY,b[1]],[.16,.52,.62],12);shore()});
 const LOW=COL.filter(q=>q.a<1.5),DECK=COL.filter(q=>q.a>3),TALL=COL.filter(q=>q.b>2.6&&min(q.w,q.d)>1.4);
 
 // The city is half scale. Keep stops roughly 500 real metres apart, including across junctions.
@@ -2477,7 +2499,7 @@ function actors(){
   for(const a of A){const b=a.write>0?T*9:a.s*3;thing(OFFICER,mat(a.x,abs(sin(b))*(a.write>0?.03:.1),a.z,a.h,sin(b)*.05,1.08))}
   for(const w of STROLL)if(abs(w.x-P.x)+abs(w.z-P.z)<g.near*1.1)thing(w.m,mat(w.x,abs(sin(T*5+w.i))*.07,w.z,w.h,sin(T*5+w.i)*.035,1.02+w.i%4*.05));
   if(cur!==DEPTH){const F=FLOCK,t=F.up;if(hypot(F.x-P.x,F.z-P.z)<130)for(const b of F.b)if(b.h!==undefined){const x=F.x+b.a,z=F.z+b.c;if(!t)draw(BIRD[0],mat(x,.05+max(0,sin(T*3+b.p))*.03,z,b.h+sin(T*.7+b.p)*.8,0,1.5));else{const v=t*(6+b.u),h=F.h+b.w*1.5;draw(BIRD[sin(T*38+b.p)>0?1:2],mat(x+sin(h)*v,min(t*b.u*1.6,22),z+cos(h)*v,h,0,1.5))}}
-    if(hypot(ux(1470)-P.x,uz(1390)-P.z)<g.far+120)boats((x,z,h,i)=>draw(BOAT,mat(x,sin(T*1.3+i)*.08,z,h,sin(T*.9+i)*.03),[[.92,.36,.28],[.2,.52,.66],[.92,.64,.16],[.26,.62,.44]][i]))}
+    if(hypot(ux(1470)-P.x,uz(1390)-P.z)<g.far+120)boats((x,z,h,i)=>draw(BOAT,mat(x,SEAY-.25+sin(T*1.3+i)*.08,z,h,sin(T*.9+i)*.03),[[.92,.36,.28],[.2,.52,.66],[.92,.64,.16],[.26,.62,.44]][i]))}
   for(const w of WALK)if(abs(w.x-P.x)+abs(w.z-P.z)<260)thing(w.m,mat(w.x,w.wait>0?0:abs(sin(T*7+w.u))*.09,w.z,w.h,0,1.15));
   if(FRONT.length){cur=CUT;gl.useProgram(cur.p);for(const f of FRONT)draw(...f);cur=MAIN;gl.useProgram(cur.p)}}
 
@@ -2507,7 +2529,7 @@ function render(){tick++;{const d=late();DU=abs(d-DU)>.3?d:DU+(d-DU)*.04;const q
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.disable(gl.CULL_FACE);
   if(!Z.sh){draw(SHADE,mat(P.x,.1,P.z,P.h,0,1,1,1.7),[.05,.04,.1]);for(const c of CARS)if(abs(c.x-P.x)+abs(c.z-P.z)<150)draw(SHADE,mat(c.x,.1,c.z,c.h,0,c.k.W*1.5,1,c.k.L*1.25),[.05,.04,.1])}
   if(play){for(const a of A){const n=hypot(a.x-P.x,a.z-P.z)<SIGHT;draw(DISC,mat(a.x,.16,a.z,0,0,SIGHT,1),RED,n?.7:.5)}
-    if(S.tour)for(const q of TOUR){if(!S.tour.has(q)&&hypot(q.x-P.x,q.z-P.z)<330)draw(BEAM,mat(q.x,.1,q.z,0,0,4,46),[.25,1,.6],.6)}else{const g=clamp((hypot(j.px-P.x,j.pz-P.z)-10)/25,0,1);draw(BEAM,mat(j.px,2.9,j.pz,0,0,1.7,44),col,.9*g);gl.disable(gl.DEPTH_TEST);draw(BEAM,mat(j.px,2.9,j.pz,0,0,1.7,44),col,.35*g);gl.enable(gl.DEPTH_TEST)}}
+    if(S.tour)for(const q of TOUR){if(!S.tour.has(q)&&hypot(q.x-P.x,q.z-P.z)<330)draw(BEAM,mat(q.x,(q.sea??=inSea(q.x,q.z))?SEAY+.1:.1,q.z,0,0,4,46),[.25,1,.6],.6)}else{const g=clamp((hypot(j.px-P.x,j.pz-P.z)-10)/25,0,1);draw(BEAM,mat(j.px,2.9,j.pz,0,0,1.7,44),col,.9*g);gl.disable(gl.DEPTH_TEST);draw(BEAM,mat(j.px,2.9,j.pz,0,0,1.7,44),col,.35*g);gl.enable(gl.DEPTH_TEST)}}
   if(ARR){gl.depthMask(true);gl.colorMask(false,false,false,false);draw(ARROW,ARR,col,.72);gl.colorMask(true,true,true,true);gl.depthFunc(gl.LEQUAL);draw(ARROW,ARR,col,.74);gl.depthFunc(gl.LESS);gl.depthMask(false)}  // first its shape, then its nearest side only
   if(R>.02)draw(RAIN);
   gl.depthMask(true);gl.disable(gl.BLEND)}
@@ -2575,7 +2597,7 @@ function bigMap(){const P=S.p,j=S.job,e=$('bigC'),w=MW[2]-MW[0],h=MW[3]-MW[1],u=
 /* Map navigation: CSS zoom keeps the canvas allocation bounded and street taps accurate. */
 const mapViewport=$('bigS'),mapCanvas=$('bigC');
 const mapMin=()=>Math.min(1,mapViewport.clientWidth/(MW[2]-MW[0]),mapViewport.clientHeight/(MW[3]-MW[1]));
-function mapZoomUI(){put('mapScale',Math.round(MZ*100)+'%');$('mapMinus').disabled=MZ<=mapMin()+.001;$('mapPlus').disabled=MZ>=3-.001}
+function mapZoomUI(){$('mapX').style.right=mapViewport.offsetWidth-mapViewport.clientWidth+1+'px';put('mapScale',Math.round(MZ*100)+'%');$('mapMinus').disabled=MZ<=mapMin()+.001;$('mapPlus').disabled=MZ>=3-.001}
 function mapZoom(z,x=mapViewport.clientWidth/2,y=mapViewport.clientHeight/2){const b=mapViewport,old=MZ;MZ=clamp(z,mapMin(),3);const X=(b.scrollLeft+x)/old,Y=(b.scrollTop+y)/old;mapCanvas.style.width=(MW[2]-MW[0])*MZ+'px';mapCanvas.style.height=(MW[3]-MW[1])*MZ+'px';b.scrollLeft=X*MZ-x;b.scrollTop=Y*MZ-y;mapZoomUI()}
 function mapCenter(p){mapViewport.scrollLeft=(p.x-MW[0])*MZ-mapViewport.clientWidth/2;mapViewport.scrollTop=(p.z-MW[1])*MZ-mapViewport.clientHeight/2}
 $('mapPlus').onclick=()=>mapZoom(MZ*1.25);$('mapMinus').onclick=()=>mapZoom(MZ/1.25);$('mapFit').onclick=()=>mapZoom(mapMin());
@@ -2958,7 +2980,7 @@ function stick(x,y){const m=hypot(x,y),a=atan2(-x,y),b=abs(a),on=m>.22,ft=foot()
 pad($('joy'),e=>{let x=0,y=0;if(e){const r=$('joy').getBoundingClientRect(),R=r.width*.32;x=(e.clientX-r.left-r.width/2)/R;y=(r.top+r.height/2-e.clientY)/R;const m=hypot(x,y);if(m>1){x/=m;y/=m}$('knob').style.transform=`translate(${(x*R).toFixed(1)}px,${(-y*R).toFixed(1)}px)`}else $('knob').style.transform='';stick(x,y)});
 pad($('chi'),e=>{if(!foot())I.c=e?1:0;else if(e?.type==='pointerdown'){S.run=!S.run;onWheels()}});
 addEventListener('contextmenu',e=>e.target.tagName==='IMG'||e.preventDefault());  // press and hold saves a photo
-$('go').onclick=()=>start(SET.mode);$('again').onclick=()=>start(S.mode);$('quit').onclick=()=>start(S.mode);$('pause').onclick=()=>show('pause');$('mapb').onclick=()=>show('map');$('bigX').onclick=()=>show('play');addEventListener('resize',()=>{if(mode==='map')mapZoom(MZ)});$('resume').onclick=()=>{audio();show('play')};
+$('go').onclick=()=>start(SET.mode);$('again').onclick=()=>start(S.mode);$('quit').onclick=()=>start(S.mode);$('pause').onclick=()=>show('pause');$('mapb').onclick=()=>show('map');$('bigX').onclick=$('mapX').onclick=()=>show('play');addEventListener('resize',()=>{if(mode==='map')mapZoom(MZ)});$('resume').onclick=()=>{audio();show('play')};
 $('brag').onclick=share;
 function graphics(g){gfx=g;was=0;settle=3;slow=.016;setLevel(g==='fast'?3:g==='sharp'?0:weak?1:0)}
 /* settings page */
