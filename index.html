@@ -348,17 +348,17 @@ fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:7
 #shop{z-index:3;background:#241b2ecc}#shop .slip{margin:auto}#shopL{list-style:none;margin:0;padding:0}#shopL li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed #241b2e88}#shopL b{display:block}#shopL button{flex:none;min-width:84px;min-height:44px;background:var(--yel);border:2px solid var(--ink);font-weight:700}#shopL button:disabled{background:#0000;border-color:#241b2e55;color:#241b2ebb}#tomS :disabled+span{border-color:#241b2e55;color:#241b2e99}#tomS label{flex:1 1 40%}
 </style>
 <style>
-#house{align-items:center;justify-content:flex-end}#house .slip{max-height:53vh;overflow:auto;touch-action:pan-y}#houseL{list-style:none;margin:8px 0 0;padding:0}#houseL li{padding:7px 0 7px 34px;position:relative;border-bottom:1px dashed #241b2e88}#houseL b{display:block}
+#house{align-items:center;justify-content:flex-end}#house .slip{display:flex;flex-direction:column;min-height:0;max-height:53vh;max-height:53dvh}#house .slip>*{flex:none}#house #houseB{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}#houseF{display:flex;gap:8px}#houseF .cta{flex:1;width:auto}#houseM{margin-top:12px;min-height:54px;padding:0 18px;background:var(--yel);border:3px solid var(--ink);font-weight:700;font-size:16px}#houseM[hidden]{display:none}#houseL{list-style:none;margin:8px 0 0;padding:0}#houseL li{padding:7px 0 7px 34px;position:relative;border-bottom:1px dashed #241b2e88}#houseL b{display:block}
 #houseL li::before{content:'';position:absolute;left:2px;top:9px;width:20px;height:20px;border:2px solid var(--ink);border-radius:50%}#houseL .got::before{content:'\2713';background:var(--yel);font:700 15px/16px Overpass,sans-serif;text-align:center}#houseL .plat{border:0}
-#wall{display:flex;gap:12px;margin:10px -4px 0;padding:6px;overflow-x:auto;touch-action:pan-x}#wall img{flex:none;width:112px;background:#fff;box-shadow:0 2px 6px #241b2e66}#wall img:nth-child(odd){transform:rotate(-2deg)}#wall img:nth-child(even){transform:rotate(1.5deg)}#house .cta{position:sticky;bottom:0;z-index:2;box-shadow:0 14px 0 #ffdce2}
+#wall{display:flex;gap:12px;margin:10px -4px 0;padding:6px;overflow-x:auto;touch-action:pan-x}#wall img{flex:none;width:112px;background:#fff;box-shadow:0 2px 6px #241b2e66}#wall img:nth-child(odd){transform:rotate(-2deg)}#wall img:nth-child(even){transform:rotate(1.5deg)}
 #wear b{display:block;margin:10px 0 5px}#wear div{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;max-width:380px;padding:0 5px}#wear button{position:relative;padding:0;aspect-ratio:1;border:3px solid var(--ink);border-radius:50%}#wear .on{box-shadow:0 0 0 4px var(--yel),0 0 0 7px var(--ink)}#wear .shut::after{content:'?';position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:#241b2ebf;color:#fff;font:700 18px/1 Overpass,sans-serif}#wearT{margin:10px 0 0;min-height:2.6em}#wear .on{z-index:1}
 #setB>*{margin:0;min-height:56px;width:auto;flex:1 1 0}#setB{margin-top:12px}#setH small{display:block;font-weight:400}
 #snap{display:none;pointer-events:auto;height:46px;background:var(--yel);border:3px solid var(--ink);font-weight:700;font-size:15px}.tour #snap{display:block}
 #cam{flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none;touch-action:none}#cam>*{pointer-events:auto}#lens{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:440px}#lens button{min-width:62px;height:56px;background:#fff;border:3px solid var(--ink);font-weight:700;font-size:17px}#lens #shut{width:84px;height:84px;border-radius:50%;border-width:7px;background:var(--yel)}#lens span{display:flex;gap:6px}#lens span button{min-width:50px;font-size:24px}
 #camT{padding:8px 14px;background:var(--ink);color:#fff;font-weight:700}#film{margin:auto;text-align:center}#film[hidden]{display:none}#film img{width:100%;max-height:calc(100vh - 300px);object-fit:contain;-webkit-touch-callout:default}#film a{display:grid;place-items:center;text-decoration:none;color:inherit}
-@media (min-aspect-ratio:1/1){#house{align-items:flex-end;flex-direction:column}#house .slip{max-height:94vh;margin:auto 0}#film{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-content:center;width:auto;max-width:600px}#film>*{margin:0}#film img{grid-row:1/5;width:auto;max-height:calc(100vh - 70px)}}
+@media (min-aspect-ratio:1/1){#house{align-items:flex-end;flex-direction:column}#house .slip{max-height:94vh;max-height:94dvh;margin:auto 0}#film{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-content:center;width:auto;max-width:600px}#film>*{margin:0}#film img{grid-row:1/5;width:auto;max-height:calc(100vh - 70px)}}
 </style>
-<section id="house" hidden><div class="slip"><p class="hd"><b>Safe house</b><span id="houseN"></span></p><div class="tabs" id="houseT"><label><input type="radio" name="ht" value="0" checked><span>Trophies</span></label><label><input type="radio" name="ht" value="1"><span>Attire</span></label></div><div id="wear" hidden></div><div id="wall"></div><small id="wallT">Photos you take in Explore hang here.</small><ul id="houseL"></ul><button class="cta" id="houseX">Back</button></div></section>
+<section id="house" hidden><div class="slip"><p class="hd"><b>Safe house</b><span id="houseN"></span></p><div class="tabs" id="houseT"><label><input type="radio" name="ht" value="0" checked><span>Trophies</span></label><label><input type="radio" name="ht" value="1"><span>Attire</span></label></div><div id="houseB"><div id="wear" hidden></div><div id="wall"></div><small id="wallT">Photos you take in Explore hang here.</small><ul id="houseL"></ul></div><div id="houseF"><button id="houseM" hidden>More ↓</button><button class="cta" id="houseX">Back</button></div></div></section>
 <section id="cam" hidden><b id="camT"></b><div id="lens"><button id="camX">Back</button><button id="shut" aria-label="Take the photo"></button><span><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></span></div>
   <div id="film" class="slip" hidden><img id="filmI" alt="Your photo"><button class="cta" id="filmG">Share</button><div class="two"><a class="alt" id="filmS" download="Kena Saman photo.jpg">Save to phone</a><button class="alt" id="filmA">Another photo</button></div><button class="alt" id="filmX">Back to exploring</button><small id="filmN"></small></div></section>
 <section id="transit" hidden aria-label="Bus service"><div class="slip">
@@ -412,6 +412,10 @@ fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:7
   <div id="prefBody">
   <div id="updates" hidden>
     <h2>Latest changes</h2>
+    <p><b>Safe house scrolling.</b> Swipe anywhere, or tap More, to see all your trophies and colours.</p>
+    <p><b>Merlion makeover.</b> The Merlion now faces Marina Bay and shoots a real jet of water into the sea.</p>
+    <p><b>Lower sea.</b> The water sits below the land, with sea walls, bridges on piers and boats at the right level.</p>
+    <p><b>Close the map.</b> Tap the X in the corner of the full map to go back to your ride.</p>
     <p><b>Choose your ride.</b> Career first, Quick ride second. Explore is open from the start.</p>
     <p><b>Next turn.</b> Watch for the street name and distance. The strip turns yellow at the junction. The minimap arrow follows the route, even around bends.</p>
     <p><b>Spot your stop.</b> Look for teal shelters or a bright BUS sign. The green B now points to the correct spot on the minimap.</p>
@@ -465,6 +469,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,OPT=[
   ['gfx','Graphics',[['auto','Auto'],['fast','Fastest'],['sharp','Sharpest']],'auto','(Fastest if it feels jerky)','more']],SET={};
 {let d={};try{d=JSON.parse(localStorage.getItem('kenasaman.set')||'null')||{gfx:localStorage.getItem('kenasaman.gfx')}}catch{}
   for(const[k,,c,v]of OPT)SET[k]=c.some(q=>q[0]===d[k])?d[k]:v;
+  SET.mode={career:'rpg',quick:'quick',explore:'tour'}[location.hash.slice(1)]||SET.mode;  // the home page (master.html) links straight to a mode
 }
 
 /* ---------- tuning: change the feel of the game here ---------- */
@@ -2451,7 +2456,7 @@ let ROOM_;const ROOM=()=>ROOM_??=mesh(()=>{box(5,-.1,0,26,.1,9,0xb9875a);for(let
   for(const y of[.46,1.6,2.74])box(0,y,-1.25,4.86,.08,.86,0x8a5a36);for(const x of[-2.4,2.4])box(x,0,-1.25,.08,2.8,.86,0x7a4e2e);box(0,0,-1.66,4.8,2.8,.04,0xdcb98c);
   for(const x of[-1.75,1.75]){cyl(x,2.82,-1.25,.17,.22,.3,8,0xd9643a);for(let i=0;i<6;i++){const a=i/6*TAU;blob(x+sin(a)*.16,3.34,-1.25+cos(a)*.16,.13,.34,.13,0x4f9a4a,8,3,6)}}
   box(-4.4,1.5,-1.68,2.3,2.4,.05,0xffffff);box(-4.4,1.6,-1.66,2.1,2.2,.05,0xa9dcef);for(const[x,h]of[[-5,.9],[-4.5,1.4],[-3.9,.7]])box(x,1.62,-1.64,.42,h,.05,0xd98a6a)});
-let HX=0;function room(){HX=lerp(HX,HT?9:0,.12);const W=innerWidth/innerHeight,tall=W<1,H=tall?max(9.7,5.2/W):5.3,X=HX+(tall?0:2.6),e=[X+sin(T*.4)*.25,2.5,H/.966-1.2],v=look(e,[X,2.05,-1.2]),u=(n,...a)=>gl['uniform'+a.length+'f'](cur.u(n),...a);
+let HX=0;function room(){{const b=$('houseB');$('houseM').hidden=b.scrollHeight-b.clientHeight-b.scrollTop<24}HX=lerp(HX,HT?9:0,.12);const W=innerWidth/innerHeight,tall=W<1,H=tall?max(9.7,5.2/W):5.3,X=HX+(tall?0:2.6),e=[X+sin(T*.4)*.25,2.5,H/.966-1.2],v=look(e,[X,2.05,-1.2]),u=(n,...a)=>gl['uniform'+a.length+'f'](cur.u(n),...a);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.97,.91,.8,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);cur=MAIN;gl.useProgram(cur.p);
   gl.uniformMatrix4fv(cur.u('VP'),false,mul(persp(.9,W,.1,60,tall?.5:0),v.m));gl.uniformMatrix4fv(cur.u('L'),false,ID);u('E',...e);u('sun',...norm([.4,.7,.75]));u('hz',1,.93,.84);u('T',T);u('R',0);u('D',0);u('hd',0,0,0,0);u('px',0);u('lo',1);u('ns',1);u('fd',1e-4);u('gh',0);draw(ROOM());if(HX>.5){draw(POSE,mat(7.9,0,-.3,sin(T*.9)*.9,0,1.55));const i=floor(T/2.6)%3,h=-.9+sin(T*.9)*.4;i>1?draw(KIND.car.m,mat(10.1,0,-.2,h,0,.62),carC()):draw(i?BIKE:CYCLE,mat(10.2,0,-.3,h,0,1.05))}
   shelf().forEach((q,i)=>{const got=HM.won.includes(WIN[i][0]),k=i<10,s=q.s||1;u('gh',got?0:.9);draw(q.m,mat(k?(i%5-2)*.93:0,(k?i<5?1.68:.54:2.82)+(q.y||0),-1.15,got?T*.7+i:.55,0,s*(k?1:1.25)),got?i===8?carC():ONE:[.12,.11,.14])});u('gh',0)}
@@ -2701,12 +2706,17 @@ $('shut').onclick=()=>{const l=lvl;setLevel(min(l,1));camera(0);render();const t
   const s=document.createElement('canvas');s.width=228;s.height=312;s.getContext('2d').drawImage(c,0,0,228,312);PICS.unshift({t,d:s.toDataURL('image/jpeg',.72)});PICS.length=min(PICS.length,10);keepP();
   const d=c.toDataURL('image/jpeg',.88);$('filmI').src=$('filmS').href=d;put('filmN','Not saved? Press and hold the photo, or take a screenshot. It also hangs in your safe house.');FILM=null;FILMT=`I was at ${t} in Kena Saman: Delivery Edition. ${LINK}`;c.toBlob(b=>FILM=b&&new File([b],'Kena Saman photo.jpg',{type:'image/jpeg'}),'image/jpeg',.9);flash();tone(1400,.05,.05);tone(900,.06,.05,700,.07);buzz(40);$('film').hidden=false;$('lens').hidden=$('camT').hidden=true};
 $('safe').onclick=()=>{const n=HM.won.filter(k=>k!=='plat').length;put('houseN',`${n} of 10 trophies`);$('wall').replaceChildren(...PICS.map(p=>Object.assign(new Image,{src:p.d,alt:'Photo at '+p.t})));$('houseT').querySelector('input').checked=true;houseTab(0);
-  $('houseL').replaceChildren(...[...WIN].sort((a,b)=>HM.won.includes(b[0])-HM.won.includes(a[0])).map(([k,t,h])=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=t;l.append(b,h);l.className=(HM.won.includes(k)?'got ':'')+(k==='plat'?'plat':'');return l}));show('house');$('house').firstElementChild.scrollTop=0};
+  $('houseL').replaceChildren(...[...WIN].sort((a,b)=>HM.won.includes(b[0])-HM.won.includes(a[0])).map(([k,t,h])=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=t;l.append(b,h);l.className=(HM.won.includes(k)?'got ':'')+(k==='plat'?'plat':'');return l}));show('house')};
 /* the wardrobe */
 let HT=0;const wardrobe=t=>{const L=Object.entries(WEAR).map(([k,[n,...c]])=>{const f=document.createDocumentFragment(),b=document.createElement('b'),d=document.createElement('div');b.textContent=n;c.forEach(([v,w],i)=>{const o=document.createElement('button'),ok=!w||HM.won.includes(w),tr=w&&WIN.find(x=>x[0]===w)[1];o.style.background=v===null?'linear-gradient(135deg,#7a3ff0 50%,#2b84a6 50%)':'#'+v.toString(16).padStart(6,'0');o.className=(ok?'':'shut ')+((+HW[k]||0)===i?'on':'');o.setAttribute('aria-label',`${n} ${i+1}${ok?'':', locked'}`);
     o.onclick=()=>{if(!ok)return wardrobe(`Win the trophy ${tr} to get this one.`);HW[k]=i;ON[k]=v;try{localStorage.setItem('kenasaman.wear',JSON.stringify(HW))}catch{}dress();SHELF=null;tone(660,.08);wardrobe('')};d.append(o)});f.append(b,d);return f}),p=document.createElement('p');p.id='wearT';p.textContent=t||'Every trophy opens a new colour.';$('wear').replaceChildren(p,...L)};
-const houseTab=t=>{HT=t;$('wear').hidden=!t;$('houseL').hidden=!!t;$('wall').hidden=t||!PICS.length;$('wallT').hidden=t||!!PICS.length;if(t)wardrobe('')};$('houseT').onchange=e=>houseTab(+e.target.value);
+const houseTab=t=>{HT=t;requestAnimationFrame(()=>$('houseB').scrollTop=0);$('wear').hidden=!t;$('houseL').hidden=!!t;$('wall').hidden=t||!PICS.length;$('wallT').hidden=t||!!PICS.length;if(t)wardrobe('')};$('houseT').onchange=e=>houseTab(+e.target.value);
 $('houseX').onclick=()=>show('menu');
+$('houseM').onclick=()=>$('houseB').scrollBy({top:$('houseB').clientHeight*.8,behavior:'smooth'});
+{let y=null;const b=$('houseB'),h=$('house');  // a swipe on the shelf, the tabs or a button scrolls the list too
+h.addEventListener('touchstart',e=>{y=e.touches.length===1&&!b.contains(e.target)?e.touches[0].clientY:null},{passive:true});
+h.addEventListener('touchmove',e=>{if(y===null)return;const n=e.touches[0].clientY;b.scrollTop+=y-n;y=n},{passive:true});
+h.addEventListener('wheel',e=>{if(!b.contains(e.target))b.scrollTop+=e.deltaY},{passive:true})}
 owned(1);if(C.n)win('first',1);
 
 /* ---------- flow ---------- */
@@ -3108,5 +3118,7 @@ const boot=d=>{if(d?.run?.p){S={...S,...d.run,cd:{}};newJob();yaw=S.p.h;show('pa
 camera(1);$('go').disabled=false;title();
 try{if(sessionStorage.getItem('kenasaman.lost')){sessionStorage.removeItem('kenasaman.lost');if(SET.gfx==='auto'){SET.gfx='fast';keep();apply()}put('lead',`Your phone ran low on memory and closed the picture. ${SET.mode==='rpg'?'Your progress is saved.':'Please start again.'}`)}}catch{}requestAnimationFrame(frame);
 </script>
+<!-- counts visitors: https://lukelhk.goatcounter.com -->
+<script data-goatcounter="https://lukelhk.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
