@@ -412,6 +412,7 @@ fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:7
   <div id="prefBody">
   <div id="updates" hidden>
     <h2>Latest changes</h2>
+    <p><b>Choose your ride.</b> Career first, Quick ride second. Explore is open from the start.</p>
     <p><b>Next turn.</b> Watch for the street name and distance. The strip turns yellow at the junction. The minimap arrow follows the route, even around bends.</p>
     <p><b>Spot your stop.</b> Look for teal shelters or a bright BUS sign. The green B now points to the correct spot on the minimap.</p>
     <p><b>Singapore Flyer.</b> Check out the new cables, supports and 28 glass capsules in Explore.</p>
@@ -449,7 +450,7 @@ await new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,300)
 const KOFI='https://ko-fi.com/limkopi_';  // Luke's Ko-fi page. Make this '' to hide the buttons in Settings and on the result screen, for example in a copy for clients
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,OPT=[
   // Menu options stay on the start screen. Tick options render as switches.
-  ['mode','',[['quick','Quick ride'],['rpg','Career'],['tour','Explore']],'quick','','menu'],
+  ['mode','',[['rpg','Career'],['quick','Quick ride'],['tour','Explore']],'rpg','','menu'],
   ['by','',[[0,'Walk'],[2,'Ride'],[3,'Drive']],2,'','menu'],  // how to move in Explore
   ['time','Time limit',[[300,'5 min'],[600,'10 min'],[0,'No limit']],300,'(Quick ride)'],
   ['pace','Speed',[[.7,'Slow'],[1,'Normal'],[1.2,'Fast']],1],
