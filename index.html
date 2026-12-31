@@ -51,8 +51,46 @@ section{position:fixed;inset:0;display:flex;flex-direction:column;justify-conten
 @media (hover:none){.keys{display:none!important}}
 .tabs{display:flex;margin-top:12px;border:2px solid var(--ink)}.tabs label{flex:1 1 auto;position:relative;cursor:pointer}.tabs label+label{border-left:2px solid var(--ink)}.tabs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .tabs span{display:grid;place-items:center;min-height:46px;padding:4px 6px;font-weight:700;text-align:center}.tabs :checked+span{background:var(--yel);color:var(--ink)}.tabs :focus-visible+span{outline:3px solid var(--red);outline-offset:-5px}
-#lead{margin:12px 0;min-height:2.5em;font:700 18px/1.25 Overpass,"Trebuchet MS",sans-serif}.links{display:flex;justify-content:space-between;margin-top:4px}.links button{min-height:44px;padding:0 2px;background:#0000;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-#lpl{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-family:Overpass,"Trebuchet MS",sans-serif;line-height:1.2}#lpl[hidden]{display:none}#lpl input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--ink)}#lpl span{flex:none;padding:3px 8px;background:#fff;border:2px solid var(--red);color:var(--red);font-weight:700}#lpl i{font-style:normal}#lpl+.cta{margin-top:8px}#menu .slip{padding-top:18px}@media (max-width:350px){.hd{font-size:11.5px}.tabs span{font-size:13px}}
+#menu .slip{
+  --pad:clamp(10px,3vw,16px);
+  flex:none;padding:0 var(--pad) var(--pad);border:4px solid var(--ink);
+  mask:none;-webkit-mask:none;box-shadow:5px 6px 0 #100c16;
+}
+#menu #modes{margin:0 calc(-1 * var(--pad));border:0;background:var(--ink);gap:4px;padding-bottom:4px}
+#modes label{border:0;flex:1}
+#modes label:first-child{flex:1.25}
+#modes span{color:white;font:700 clamp(14px,4vw,17px)/1 Overpass,"Trebuchet MS",sans-serif}
+#modes :checked+span{color:var(--ink);box-shadow:inset 0 -4px #e69e09}
+#modes :focus-visible+span{outline-color:#ed456d}
+#lead{margin:15px 0 12px;font:700 17px/1.3 Overpass,"Trebuchet MS",sans-serif}
+#discover{margin:0 0 16px;font-size:13px;font-weight:700}
+#discover div{display:flex;justify-content:space-between;gap:6px}
+#discover progress{display:block;width:100%;height:10px;margin-top:5px;border:2px solid var(--ink);background:#fff;appearance:none}
+#discover progress::-webkit-progress-bar{background:#fff}
+#discover progress::-webkit-progress-value{background:#7a3ff0}
+#discover progress::-moz-progress-bar{background:#7a3ff0}
+#menu .cta{box-shadow:0 4px #100c16}
+#menu #goby{gap:8px}
+#menu #goby button{display:grid;justify-items:center;gap:8px;margin:0;padding:12px 0 10px;font-size:clamp(15px,4vw,18px)}
+#goby canvas{width:54px;height:36px;image-rendering:pixelated;pointer-events:none}
+#menu .links{display:grid;grid-template-columns:1.15fr 1.1fr 1fr;gap:6px;margin-top:18px;padding-top:12px;border-top:2px dashed #241b2e66}
+.links button{min-height:44px;padding:3px;background:#fff8;border:2px solid var(--ink);font:700 clamp(13px,3.6vw,15px)/1.1 Overpass,"Trebuchet MS",sans-serif}
+#menu button:active{transform:translateY(2px);box-shadow:none}
+@media(hover:hover){
+  #modes label:hover :where(input:not(:checked))+span,#menu .cta:hover{background:#48335e}
+  .links button:hover{background:var(--yel)}
+}
+@media(max-height:460px){
+  #menu .slip{--pad:9px}
+  #menu #goby button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:5px;gap:5px}
+  #goby canvas{width:36px;height:24px}
+  #lead,#discover{margin:8px 0}
+  #menu .links{margin-top:12px;padding-top:6px}
+}
+#lpl{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-family:Overpass,"Trebuchet MS",sans-serif;line-height:1.2}#lpl[hidden]{display:none}#lpl input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--ink)}#lpl span{flex:none;padding:3px 8px;background:#fff;border:2px solid var(--red);color:var(--red);font-weight:700}#lpl i{font-style:normal}#lpl+.cta{margin-top:8px}
+@media (min-aspect-ratio:1/1){#menu .slip{flex:0 1 440px}}
+@media (min-aspect-ratio:1/1) and (max-width:540px){#menu{flex-direction:column;align-items:center}#menu .slip{flex:none}#menu h1{width:190px;font-size:12px}}
+@media (max-width:350px){.hd{font-size:11.5px}.tabs span{font-size:13px}}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0}
 dt{font-weight:700}dd{margin:0}
 </style>
@@ -63,12 +101,19 @@ dt{font-weight:700}dd{margin:0}
     <small>Delivery Edition</small>
   </h1>
   <div class="slip">
-    <p class="hd"><b>Ministry of Cannot</b><span>Notice 88-4404</span></p>
-    <div class="tabs" id="modes" role="radiogroup" aria-label="How to play"></div>
+    <div class="tabs" id="modes" role="radiogroup" aria-label="Game mode"></div>
     <p id="lead"></p>
+    <div id="discover" hidden>
+      <div><label for="placeProgress">Places found</label><span id="placeCount"></span></div>
+      <progress id="placeProgress" value="0"></progress>
+    </div>
     <label id="lpl"><input type="checkbox" name="o-learn" id="lp" data-v="2"><span>L-plate</span><i>helps you steer and stops at red lights</i></label>
     <button class="cta" id="go" disabled>Building the city</button>
-    <div id="goby" hidden><button class="cta" data-w="0">Walk</button><button class="cta" data-w="2">Ride</button><button class="cta" data-w="3">Drive</button></div>
+    <div id="goby" hidden>
+      <button class="cta" data-w="0"><canvas width="18" height="12" aria-hidden="true"></canvas>Walk</button>
+      <button class="cta" data-w="2"><canvas width="18" height="12" aria-hidden="true"></canvas>Ride</button>
+      <button class="cta" data-w="3"><canvas width="18" height="12" aria-hidden="true"></canvas>Drive</button>
+    </div>
     <button class="alt" id="anew" hidden>New game</button>
     <div class="links"><button id="how">How to play</button><button id="safe">Safe house</button><button id="cog">Settings</button></div>
   </div>
@@ -2265,9 +2310,58 @@ const chips=k=>OPT.find(o=>o[0]===k)[2].map(([v,t],i)=>`<label><input type="radi
 const segs=L=>L.map(([k,l,c,,h])=>`<fieldset><legend>${l} <i>${h||''}</i></legend><div class="seg">${c.map(([v,t],i)=>`<label><input type="radio" name="o-${k}" id="o-${k}-${i}" value="${i}"${SET[k]===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`).join('');
 function rows(){const at=w=>OPT.filter(o=>(o[5]||'')===w),open=$('more')?.open;$('opts').innerHTML=segs(at(''))+`<div class="seg tick">${at('tick').map(([k,l])=>`<label><input type="checkbox" name="o-${k}" id="o-${k}"${SET[k]?' checked':''}><span>${l}</span></label>`).join('')}</div><details id="more"${open?' open':''}><summary>More settings</summary>${segs(at('more'))}<button class="alt" id="setR">Reset settings</button></details>`}
 $('menu').onchange=$('opts').onchange=e=>{const t=e.target,k=t.name.slice(2),o=OPT.find(q=>q[0]===k);SET[k]=t.type==='checkbox'?t.checked?+(t.dataset.v||1):0:o[2][+t.value][0];keep();apply();if(mode==='menu'){if(k!=='mode'){fresh();newJob(40,130)}title()}};
-$('goby').onclick=e=>{const w=e.target.dataset?.w;if(w===undefined)return;SET.by=+w;keep();start('tour')};
-const title=()=>{$('goby').hidden=!($('go').hidden=SET.mode==='tour'&&!$('go').disabled);$('modes').innerHTML=chips('mode');const m=SET.mode,sv=m==='rpg'&&(C.n>0||C.day>1||!!C.now);$('lpl').hidden=m==='tour'||m==='rpg'&&!C.use;$('lp').checked=!!SET.learn;$('anew').hidden=!sv;put('anew','New game');
-  put('lead',m==='tour'?`No orders, no clock, no fines. Find ${TOUR.length} real places.`:m==='rpg'?sv?`Saved game: day ${C.day}${C.now?', '+hour(C.now.t):''}. You have ${cash(C.cash)}. ${C.now?`You are ${C.use?'on a '+WHEELS[C.use].n.toLowerCase():'on foot'}.`:C.use>1?`Today\u2019s ${WHEELS[C.use].n.toLowerCase()} costs ${cash(WHEELS[C.use].c)}.`:''}`:'Start on foot with nothing. Buy a bicycle, then rent a motorbike or a car.':`Earn ${cash(GOAL)} for your COE. ${SET.time?`You have ${SET.time/60} minutes.`:'No time limit.'}${(SET.learn?bestL:best)?` Your best: ${cash(SET.learn?bestL:best)}.`:''}`);
+// Small pixel sprites for the three ways to explore.
+const travelSprites={
+  0:[
+    '....yyy','...yyyyy','...psss','....ss',
+    '..pppp','.wpwwpw','.spww.ss','..bbbb',
+    '..bb.bb','.bb...b','ww....www','w'
+  ],
+  2:[
+    '...........ww','............w','..pppp......yy','..pwwp.....yww',
+    '..ppppwwww.yy','..yyyyyy..yy','..yyyppp..yyy','.wwwy.pppp.www',
+    'w...wyyyyyw...w','w.w.w.....w.w.w','w...w.....w...w','.www.......www'
+  ],
+  3:[
+    '','.....yyyyyyy','....ywwwywwby','...ywwwbywbbby',
+    '..yyyyyyyyyyyyyy','.pyyyyyyyyyyyyyww','.pyyyywyyyyyyyyww','.yyy..yyyyyy..yyy',
+    '.bb.ww.bbbb.ww.bb','...w..w....w..w','...w..w....w..w','....ww......ww'
+  ]
+};
+const spriteColors={y:'#ffd21c',p:'#ff7199',s:'#ffbd8c',w:'#fff8ed',b:'#84cbff'};
+for(const button of $('goby').children){
+  const ctx=button.querySelector('canvas').getContext('2d');
+  const sprite=travelSprites[button.dataset.w];
+  const offset=Math.floor((18-Math.max(...sprite.map(row=>row.length)))/2);
+  sprite.forEach((row,y)=>[...row].forEach((pixel,x)=>{
+    if(pixel==='.'){return}
+    ctx.fillStyle=spriteColors[pixel];
+    ctx.fillRect(x+offset,y,1,1);
+  }));
+}
+$('goby').onclick=e=>{
+  const button=e.target.closest('button[data-w]');
+  if(!button)return;
+  SET.by=+button.dataset.w;
+  keep();
+  start('tour');
+};
+const title=()=>{
+  const m=SET.mode,sv=m==='rpg'&&(C.n>0||C.day>1||!!C.now);
+  $('go').hidden=m==='tour'&&!$('go').disabled;
+  $('goby').hidden=!$('go').hidden;
+  if(!$('modes').children.length)$('modes').innerHTML=chips('mode');
+  const modeIndex=OPT.find(o=>o[0]==='mode')[2].findIndex(([value])=>value===m);
+  $('o-mode-'+modeIndex).checked=true;
+  $('discover').hidden=m!=='tour';
+  if(m==='tour'){
+    const count=TOUR.filter(place=>HM.seen.includes(place.t)).length;
+    $('placeProgress').max=TOUR.length;
+    $('placeProgress').value=count;
+    put('placeCount',`${count} / ${TOUR.length}`);
+  }
+  $('lpl').hidden=m==='tour'||m==='rpg'&&!C.use;$('lp').checked=!!SET.learn;$('anew').hidden=!sv;put('anew','New game');
+  put('lead',m==='tour'?'Roam Singapore without orders, timers or fines.':m==='rpg'?sv?`Saved game: day ${C.day}${C.now?', '+hour(C.now.t):''}. You have ${cash(C.cash)}. ${C.now?`You are ${C.use?'on a '+WHEELS[C.use].n.toLowerCase():'on foot'}.`:C.use>1?`Today\u2019s ${WHEELS[C.use].n.toLowerCase()} costs ${cash(WHEELS[C.use].c)}.`:''}`:'Start on foot with nothing. Buy a bicycle, then rent a motorbike or a car.':`Earn ${cash(GOAL)} for your COE. ${SET.time?`You have ${SET.time/60} minutes.`:'No time limit.'}${(SET.learn?bestL:best)?` Your best: ${cash(SET.learn?bestL:best)}.`:''}`);
   if(!$('go').disabled)put('go',m==='rpg'?C.now?'Keep going':sv?`Start day ${C.day}`:'Start walking':'Start riding')};
 function settings(open){if(open){$('setH').hidden=mode!=='pause';put('setS',S.rpg?'your game is saved':S.tour?'':'ends this ride');$('opts').innerHTML='';rows()}panel('settings',open)}
 $('anew').onclick=()=>{if($('anew').textContent==='New game')return put('anew','Tap again to erase the saved game');C={...C0,own:[0],gear:[]};try{localStorage.removeItem('kenasaman.rpg')}catch{}title()};
