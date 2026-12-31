@@ -337,7 +337,8 @@ fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:7
   <dl style="margin-top:12px"><dt>Joystick</dt><dd>Push it up to go and to the sides to turn. Pull it down to brake, or to go back. It works the same for walking, riding and driving.</dd>
   <dt>Ride</dt><dd>Follow the arrow. Stop beside the person waving, to collect food and then to deliver it. Stopped too far? They walk to you.</dd>
   <dt>Walk</dt><dd>Push the joystick the way you want to go. Tap Run to go faster. Use crossings. Singapore Police may fine you $5 for stepping into traffic.</dd>
-  <dt>Obey</dt><dd>Fines and points come from the Basic Theory handbook. At 24 points you are suspended.</dd>
+  <dt>Obey</dt><dd>Driving penalties follow the Basic Theory handbook, pages 6–7. Marked school and silver zones add 2 points and up to $100 for listed offences. The game uses a simplified 24-point suspension. Pavement fines are game rules.</dd>
+  <dt>Car</dt><dd>Chiong reaches 20 km/h on pavements. Driving there risks a $50 fine in Career.</dd>
   <dt>Bicycle</dt><dd>Hold Chiong for 20 km/h on pavements. Ride at normal speed to avoid a $10 pavement fine.</dd>
   <dt>Cheat</dt><dd>Chiong means go faster than the limit. Police and cameras can catch you.</dd>
   <dt>Special</dt><dd>Some orders ask for care: no bumps for a cake, no running with hot soup, and be quick with ice cream. They pay more.</dd>
@@ -361,6 +362,9 @@ fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:7
   <div id="prefBody">
   <div id="updates" hidden>
     <h2>Latest changes</h2>
+    <p><b>Choose your lane.</b> Before a turn, line up on the left for left turns or the right for right turns. A wrong-lane turn in a car can cost $150 and 4 points.</p>
+    <p><b>Speeding.</b> More than 40 km/h over the limit means court and 18 points. More than 50 over means 24 points. No fixed fine applies.</p>
+    <p><b>Cars can Chiong too.</b> Hold Chiong on the pavement to reach 20 km/h. In Career, the game charges $50 if police catch you driving there.</p>
     <p><b>Chiong on two wheels.</b> Bicycles can hit 20 km/h on pavements. A nearby officer has a 15% chance to fine you $10. Watch for pedestrians! Hard crashes halve your tip and can spoil special orders.</p>
     <p><b>Traffic stays in lane.</b> Cars follow the painted lanes on wide roads and keep their lane through junctions where possible.</p>
     <p><b>Find your bus.</b> Tap Bus stop while walking in Career. The yellow ring marks the nearest stop, even when it’s off the minimap.</p>
@@ -420,6 +424,7 @@ const LAW={
   box:['Stopping in a yellow box',100,0,0,'Go in only if you can clear the box.',54],
   park:['Parking in a no-parking zone',150,3,0,'Yellow zig-zag: pick up and go, no waiting.',38],
   zebra:['Stopping on a zebra crossing',150,3,0,'Wait before the crossing, never on it.',35],
+  turnLane:['Turning from the wrong lane',150,4,1,'Use the leftmost lane for left turns and the rightmost lane in your direction for right turns.',53],
   give:['Not giving way at a junction',150,4,1,'No lights? Give way to traffic from your right.',52],
   line:['Crossing double white lines',150,4,1,'Never cross them, not even to turn.',37],
   block:['Obstructing traffic',150,4,0,'Stop only where you are not in the way.',56],
@@ -429,6 +434,8 @@ const LAW={
   fast1:['Speeding, up to 20 km/h over',200,6,1,'50 km/h unless a sign says otherwise.',52],
   fast2:['Speeding, 21 to 30 km/h over',300,8,1,'50 km/h unless a sign says otherwise.',52],
   fast3:['Speeding, 31 to 40 km/h over',400,12,1,'50 km/h unless a sign says otherwise.',52],
+  fast4:['Speeding, over 40 to 50 km/h',null,18,1,'Court prosecution. Watch for changes in the speed limit.',7],
+  fast5:['Speeding, over 50 km/h',null,24,1,'Court prosecution. Slow down before entering a lower speed zone.',7],
   red:['Beating a red light',400,12,1,'Amber means stop too, if you can stop safely.',44],
   oneway:['Riding against a one-way street',200,6,1,'Follow the one-way arrows and the green name signs.',7],
   kerb:['Riding on the pavement',50,0,0,'The pavement is for people walking.',0],
@@ -1930,12 +1937,16 @@ const ALWAYS=/^(red|fast|box|walk|care|oneway)/;
 function log(k,n,v,p=0){const e=S.log[k]||(S.log[k]=[n,0,0,0]);e[1]++;e[2]+=v;e[3]+=p}
 const flash=()=>{if(!still)$('fl').animate([{opacity:.6},{opacity:0}],320)};
 let tkT;
-function fine(k,a){if(S.rpg&&C.use<2&&k!=='jay'&&k!=='cycleFast'){if(C.use&&T>(S.cd[k]||0)&&/^(red|walk|box|care|oneway|flow)$/.test(k)){S.cd[k]=T+8;say(`Careful: ${LAW[k][0].toLowerCase()}. ${LAW[k][4]}`)}return}
+function fine(k,a,zone=S.zone){if(S.rpg&&C.use<2&&k!=='jay'&&k!=='cycleFast'){if(C.use&&T>(S.cd[k]||0)&&/^(red|walk|box|care|oneway|flow)$/.test(k)){S.cd[k]=T+8;say(`Careful: ${LAW[k][0].toLowerCase()}. ${LAW[k][4]}`)}return}
   if(S.tour||T<(S.cd[k]||0)||S.sus||S.cool>0&&!ALWAYS.test(k))return;S.cd[k]=T+6;S.cool=4.5;
   if((lp()||k==='care')&&!(S.warn=S.warn||{})[k]){S.warn[k]=1;say(`Warning only: ${LAW[k][0].toLowerCase()}. ${LAW[k][4]}`);tone(440,.2,.06,330);return}
-  let[n,v,p,z,tip]=LAW[k];const up=z&&S.zone;if(up){v=min(500,v+100);p+=2}
+  let[n,v,p,z,tip]=LAW[k];
+  const court=v===null,up=z&&zone;
+  if(wheel()===3)n=n.replace('Riding','Driving').replace('riding','driving');
+  if(court){n+=' (court)';v=0}
+  if(up){if(!court)v=min(500,v+100);p+=2}
   S.cash-=v;S.pts+=p;S.fines++;HM.n=0;S.tkZ=T+3.3;log(k,n,v,p);broke();if(a)a.write=1.8;S.shake=.5;buzz([120,60,120]);
-  put('tkW',n);put('tkA',cash(v));put('tkP',(p?`+${p} demerit points`:'No demerit points')+(S.clean?', bonus gone':''));S.clean=0;put('tkT',up?`${S.zone}: $100 and 2 points extra. ${tip}`:tip);
+  put('tkW',n);put('tkA',court?'Court':cash(v));put('tkP',(p?`+${p} demerit points`:'No demerit points')+(S.clean?', bonus gone':''));S.clean=0;put('tkT',up?`${zone}: ${court?'':'$100 and '}2 points extra. ${tip}`:tip);
   const t=$('tk');t.hidden=true;void t.offsetWidth;t.hidden=false;clearTimeout(tkT);tkT=setTimeout(()=>t.hidden=true,3400);tone(150,.22,.12,60);tone(90,.3,.1,50,.1);
   if(S.rpg){if(S.pts>=LIMIT){S.pts=0;C.ban=5;C.back=C.use;C.use=C.own.includes(1)?1:0;onWheels();say('24 points. No motorbike or car for 5 deliveries.')}saveC()}else if(S.pts>=12&&S.pts-p<12&&S.pts<LIMIT)say(`Careful: ${S.pts} of ${LIMIT} points. One more red light and your licence is gone.`);else if(S.pts>=LIMIT){S.sus=1;S.t=min(S.t,2.2);say('24 points. Licence suspended.')}}
 // Roll once per crossing, only when a nearby officer sees a pedestrian in a moving car’s path.
@@ -1955,14 +1966,15 @@ function checkJaywalking(q,officer){
   S.jayChecked=true;
   if(random()<.15)fine('jay',officer);
 }
-const cyclePavement=q=>wheel()===1&&!q.road&&q.pave&&!S.p.deck;
-function checkCycleBoost(q,officer){
+const boostPavement=q=>(wheel()===1||wheel()===3)&&!q.road&&q.pave&&!S.p.deck;
+function checkPavementBoost(q,officer){
   const P=S.p;
-  if(!S.rpg||!cyclePavement(q))return;
-  S.lim=round(WHEELS[1].off*KMH);
-  if(!I.c||P.f<=WHEELS[1].off+.25)return;
+  if(!boostPavement(q))return;
+  const vehicle=wheel(),normal=WHEELS[vehicle].off;
+  if(vehicle===1)S.lim=round(normal*KMH);
+  if(!I.c||P.f<=normal+.25)return;
   // One roll per encounter. Brief gaps in sight or throttle don't reroll it.
-  if(officer){
+  if(vehicle===1&&officer){
     const first=T>=(S.cycleCheckAfter||0);
     S.cycleCheckAfter=T+6;
     if(first&&random()<.15)fine('cycleFast',officer);
@@ -1972,18 +1984,46 @@ function checkCycleBoost(q,officer){
     say('“Oi! Slow down lah!”',0,2);
   }
 }
+const speedOffence=over=>over<=20?'fast1':over<=30?'fast2':over<=40?'fast3':over<=50?'fast4':'fast5';
+// Record the approach before surf() switches to the intersecting road.
+// Positive lateral offsets are on the driver's left.
+function checkTurnLane(q,see){
+  if(wheel()!==3||S.tour||S.p.f<=0){S.turnEntry=null;return}
+  if(q.jn&&!S.jn){
+    const e=E[S.pe],n=q.n;
+    S.turnEntry=null;
+    if(!e||n.arms.length<3||e.lanes.length<2||!see||!S.wasOnRoad)return;
+    const dir=e.b===n.id?1:e.a===n.id&&!e.one?-1:0;
+    const side=dir*S.px;
+    if(!dir||(!e.one&&side<=0))return;
+    const g=dir>0?e.g.at(-1):e.g[0];
+    S.turnEntry={e,n,side,dx:g.dx*dir,dz:g.dz*dir,see};
+  }
+  if(!q.jn&&S.jn&&S.turnEntry){
+    const {e,n,side,dx,dz,see:officer}=S.turnEntry;
+    S.turnEntry=null;
+    if(!q.road||q.e===e||q.n!==n||q.e.name===e.name)return;
+    const out=q.end?-1:1,left=(dz*q.dx-dx*q.dz)*out;
+    if(abs(left)<.7)return; // Ignore gentle bends and straight crossings.
+    const target=left>0?e.lanes[0]:e.lanes.at(-1);
+    if(abs(side-target)>e.hw*(e.one?1:0.5)/e.lanes.length+.4)
+      fine('turnLane',officer,e.zone||'');
+  }
+}
 function law(dt){const P=S.p,q=surf(P.x,P.z),e=q.e,f=abs(P.f),d=sin(P.h)*q.dx+cos(P.h)*q.dz;S.cool-=dt;
   const by=A.find(a=>hypot(a.x-P.x,a.z-P.z)<SIGHT),see=by||(SET.strict?A[0]:null);S.see=!!by;S.zone=e.zone||'';P.deck=DECK.some(k=>inside(k,P.x,P.z));S.lim=e.lim;if(!q.jn)S.road=e.name;
   if(foot()){checkJaywalking(q,by);S.see=!!by;S.jay=!q.jn&&q.d<-1.2&&abs(P.f)>1&&!(q.n.sig&&q.dj<9)&&!ARMS.some(a=>hypot(a.x-P.x,a.z-P.z)<a.hw+2)?(S.jay||0)+dt:min(0,(S.jay||0)+dt);if(S.jay>1.6){S.jay=-25;say('Walk on the pavement. Cross at the lights or a zebra.')}S.jn=q.jn;S.pe=e.i;S.ps=q.s;S.px=q.x;return}
-  checkCycleBoost(q,by);
+  checkPavementBoost(q,by);
+  checkTurnLane(q,see);
+  S.wasOnRoad=q.road;
   const passed=p=>p.e===e&&S.pe===e.i&&(S.ps-p.s)*(q.s-p.s)<0&&q.d<2;
   for(const g of ERPS)if(passed(g)){if(S.rpg&&C.use<2)continue;if(S.tour||S.rpg&&today().erp===0){say(S.tour?'ERP gantry. Free while you explore.':'ERP is free on Sundays.');continue}S.cash-=ERP;log('erp','ERP',ERP);broke();buzz(40);say(`ERP beep. ${cash(-ERP)}`);tone(1500,.12,.05);tone(1500,.12,.05,1500,.18)}
-  for(const c of CAMS)if(passed(c)){const o=f*KMH-S.lim;if(o>2&&!S.tour){fine(o<=20?'fast1':o<=30?'fast2':'fast3');flash()}}
-  {const o=f*KMH-S.lim;S.fast=see&&o>2&&!q.jn?(S.fast||0)+dt:0;if(S.fast>.6){S.fast=-9;fine(o<=20?'fast1':o<=30?'fast2':'fast3',see)}}
+  for(const c of CAMS)if(passed(c)){const o=f*KMH-S.lim;if(o>2&&!S.tour){fine(speedOffence(o));flash()}}
+  {const o=f*KMH-S.lim;S.fast=see&&o>2&&!q.jn?(S.fast||0)+dt:0;if(S.fast>.6){S.fast=-9;fine(speedOffence(o),see)}}
   if(!q.jn)S.grp=q.end?e.gb:e.ga;
   S.since=q.jn?0:(S.since||0)+dt;  // seconds since the last junction. Where two sets of lights are very close, there is no fair chance to stop for the second
   if(q.jn&&!S.jn&&f>3&&q.n.sig){const l=lamp(S.grp);if(l>1){if(++HM.g===10)win('green');else if(HM.g===5&&!HM.won.includes('green'))say('Green wave: 5 of 10 lights.',0,3)}else if(!l)HM.g=0}
-  if(q.jn&&!S.jn&&f>3){if(q.n.sig){if(lamp(S.grp)===0&&redFor(S.grp)>.3&&!(S.last2<1.8&&e.len-e.ra-e.rb<30)){const cam=RLC.some(k=>k.n===q.n&&k.e===e);if(S.tour)say('Red light. In real life, stop here.');else if(cam||see){fine('red',cam?null:see);if(cam)flash()}else say('Red light! No camera, no saman. Still dangerous.')}}else{const o=LOCK[q.n.id];if(see&&q.n.arms.length>2&&o?.j&&o.j.t<.7){const x=o.j.cx-o.j.x0,z=o.j.cz-o.j.z0;if(x*cos(P.h)-z*sin(P.h)>.5*hypot(x,z))fine('give',see)}}}
+  if(q.jn&&!S.jn&&f>3){if(q.n.sig){if(lamp(S.grp)===0&&redFor(S.grp)>.3&&!(S.last2<1.8&&e.len-e.ra-e.rb<30)){const approach=E[S.pe]||e,cam=RLC.some(k=>k.n===q.n&&k.e===approach);if(S.tour)say('Red light. In real life, stop here.');else if(cam||see){fine('red',cam?null:see,approach.zone||'');if(cam)flash()}else say('Red light! No camera, no saman. Still dangerous.')}}else{const o=LOCK[q.n.id];if(see&&q.n.arms.length>2&&o?.j&&o.j.t<.7){const x=o.j.cx-o.j.x0,z=o.j.cz-o.j.z0;if(x*cos(P.h)-z*sin(P.h)>.5*hypot(x,z))fine('give',see)}}}
   S.lite=!q.jn&&q.n.sig&&q.dj<60&&(q.end?d:-d)>.3?lamp(q.end?e.gb:e.ga):-1;  // the colour of the lights ahead
   S.jn=q.jn;S.last2=S.since;
   if(q.jn||S.off>2)S.seg=-1;else if(q.road){
@@ -2092,8 +2132,8 @@ function ride(dt){const P=S.p,q=surf(P.x,P.z),U=WHEELS[wheel()],ft=foot(),slow=w
   /* L-plate: the kerb gently turns the bike back towards the road */
   if(lp()&&!ft&&!S.tour&&!q.jn&&q.d>-1.3&&q.d<7&&f>1){const g=sin(P.h)*q.dx+cos(P.h)*q.dz>0?1:-1,o=q.x>0?1:-1,k=q.d>0?.5:.06;if((sin(P.h)*q.dz-cos(P.h)*q.dx)*o>-k*.8){if(q.d>-.6&&P.st*(sin(P.h)*q.dx+cos(P.h)*q.dz)*o>.4&&(S.lp=(S.lp||0)+dt)>.35){S.lp=-60;say('L-plate on: it keeps you off the pavement. Settings can turn it off.',3600)}P.h=wrap(P.h+clamp(wrap(atan2(q.dx*g-q.dz*o*k,q.dz*g+q.dx*o*k)-P.h)*7,-4,4)*dt)}}
   const s=sin(P.h),c=cos(P.h);f=P.vx*s+P.vz*c;let l=P.vx*c-P.vz*s;
-  const offSpeed=I.c&&cyclePavement(q)?20/KMH:U.off;
-  const lim=q.e.lim,go=ft?S.pm:I.g||I.c,top=(I.c?1:I.t)*(slow?(ft&&S.job.px!==undefined&&hypot(S.job.px-P.x,S.job.pz-P.z)<3?1.5:(q.road||ft?I.c||S.run?U.max:U.go:offSpeed)*(ft&&has('shoes')?1.3:1)):(q.road?(I.c?min(lim+38,94):lim*.985)/KMH:U.off||(q.pave?18:15))*(1-.26*abs(P.st)));  // slows itself in hard corners
+  const offSpeed=I.c&&boostPavement(q)?20/KMH:U.off;
+  const lim=q.e.lim,go=ft?S.pm:I.g||I.c,top=(I.c?1:I.t)*(slow?(ft&&S.job.px!==undefined&&hypot(S.job.px-P.x,S.job.pz-P.z)<3?1.5:(q.road||ft?I.c||S.run?U.max:U.go:offSpeed)*(ft&&has('shoes')?1.3:1)):(q.road?(I.c?min(lim+38,94):lim*.985)/KMH:offSpeed||(q.pave?18:15))*(1-.26*abs(P.st)));  // slows itself in hard corners
   const cap=turn>1?1.2:lp()&&!ft?coach(q,f):99;S.nose=!ft&&abs(f)<1&&CARS.some(o=>{const x=o.x-P.x,z=o.z-P.z,d=x*s+z*c-o.k.L;return d>-1.5&&d<4&&abs(x*c-z*s)<2.6&&o.v<.3&&cos(o.h-P.h)<.5});  // nose to nose with a car, each waiting for the other
   /* pushing for 5 seconds without getting anywhere, and not because of lights or traffic: put the rider back on the street */
   if(q.d<.5&&!S.nose&&(lp()&&!ft?S.wait:CARS.some(o=>hypot(o.x-P.x,o.z-P.z)<9))||hypot(P.x-(S.pinX??1e9),P.z-(S.pinZ??0))>4){S.pinX=P.x;S.pinZ=P.z;S.pin=0}else if(go||I.b||S.nose)S.pin+=go||I.b?dt:dt*.6;if(S.pin>5&&!S.hold){S.pin=0;putOn(q);say(ft?'Back on the pavement.':'Back on the road.');return}
@@ -2465,7 +2505,7 @@ function panel(id,open){
     panelFocus=panelScreen=null;
   }
 }
-const onWheels=()=>{const h=$('hud').classList;h.toggle('rpg',!!S.rpg);h.toggle('low',!!S.rpg&&C.use<2);h.toggle('foot',foot());if(!foot())S.run=false;h.toggle('run',!!S.run);put('chi',foot()?S.run?'Running':'Run':'Chiong');put('resume',foot()?'Keep walking':wheel()>2?'Keep driving':'Keep riding');put('bigX',foot()?'Back to walking':wheel()>2?'Back to driving':'Back to riding');for(const b of $('by').children){const o=+b.dataset.w===wheel();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)}};
+const onWheels=()=>{S.turnEntry=null;S.wasOnRoad=false;const h=$('hud').classList;h.toggle('rpg',!!S.rpg);h.toggle('low',!!S.rpg&&C.use<2);h.toggle('foot',foot());if(!foot())S.run=false;h.toggle('run',!!S.run);put('chi',foot()?S.run?'Running':'Run':'Chiong');put('resume',foot()?'Keep walking':wheel()>2?'Keep driving':'Keep riding');put('bigX',foot()?'Back to walking':wheel()>2?'Back to driving':'Back to riding');for(const b of $('by').children){const o=+b.dataset.w===wheel();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)}};
 /* Explore: change between walking, riding and driving on the spot */
 function via(w){if(!S.tour||w===S.w)return;const P=S.p,q=surf(P.x,P.z),g=sin(P.h)*q.dx+cos(P.h)*q.dz<0?-1:1,n=S.near;S.w=SET.by=w;keep();if(q.d<(w?14:1.2))putOn(q,g);else Object.assign(S,{pw:null,pq:null,pm:0});S.near=n;P.vx=P.vz=P.f=0;letGo();onWheels();say(`You are ${w?w>2?'driving':'riding':'walking'} now. ${UP} to ${w?'go':'walk'}.`,0,1)}
 $('by').onclick=e=>{const w=e.target.dataset?.w;if(w!==undefined)via(+w)};
