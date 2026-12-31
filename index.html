@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Landmark Remaster | Kena Saman</title>
+<title>Kena Saman — Delivery Edition</title>
 <meta name="claude:search" content="Kena Saman is an original low-poly 3D delivery riding game on real Singapore streets at half size: Orchard Road, City Hall and Marina Bay. You race food orders, follow one-way streets, and avoid fines from traffic police and cameras to earn a COE renewal before time runs out. Fines and demerit points follow Singapore's Basic Theory of Driving handbook. Bright tropical colours with pink ticket slips. A settings page changes the speed, time limit, fines, button size, sound and graphics. Touch or keyboard, arcade driving game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Overpass:wght@500;700&family=Overpass+Mono:wght@500;700&display=swap">
@@ -239,6 +239,42 @@ dt{font-weight:700}dd{margin:0}
   <small id="about">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></small>
   <button id="bigX">Back to riding</button></div></section>
 <style>
+#settings{align-items:center;justify-content:center;flex-direction:column}
+#settings .prefs{width:100%;max-width:490px;max-height:100%;display:flex;flex-direction:column;background:#fff9ed;border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 6px var(--ink)}
+.prefs header{background:var(--yel);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid}
+.prefs header h2{font:400 clamp(20px,6vw,28px)/1.2 Bungee,"Arial Black",sans-serif;margin:0}
+.prefs header small{font:bold 11px monospace;letter-spacing:1.4px}
+#updatesBtn{border-radius:10px;padding:0 12px;min-height:44px;background:var(--ink);color:white;font-weight:bold;font-size:14px}
+#updatesBtn::before{content:'✦ ';color:var(--yel)}
+#prefNav{display:flex;border-bottom:1px solid #ded5c7}
+#prefNav button{flex:1;background:none;font-weight:bold;min-height:46px;padding:4px;font-size:15px;color:#645969}
+#prefNav [aria-pressed=true]{color:var(--ink);background:#ffe6ec;box-shadow:inset 0 -4px #cc315b}
+#prefNav button:focus-visible{outline-offset:-4px}
+#prefBody{overflow:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y;padding:4px 18px 12px}
+#prefBody fieldset{margin:12px 0}
+#prefBody legend{padding-bottom:6px}
+#prefBody legend i,.switch small{font-size:13px;color:#635969;display:block;line-height:1.35;font-weight:500}
+#prefBody .seg label{flex:1 1 0}
+#prefBody .seg span{border:1px solid #b7aeb0;background:white;border-radius:9px;font-size:14px;padding:4px}
+#prefBody .seg :checked+span{color:white;background:var(--ink);border-color:var(--ink)}
+.switch{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:54px;cursor:pointer;border-bottom:1px dashed #cdc3bb;padding:10px 0;font-weight:bold}
+.switch input{appearance:none;flex:none;cursor:pointer;margin:0;width:46px;height:27px;border:2px solid var(--ink);border-radius:20px;background:white}
+.switch input::after{display:block;content:'';width:17px;height:17px;border-radius:50%;background:var(--ink);margin:3px}
+.switch input:checked{background:var(--yel)}
+.switch input:checked::after{transform:translateX(19px)}
+.switch input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#prefTools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;margin-top:12px}
+#prefTools>*{background:none;padding:4px 0;min-height:44px;font-size:14px;text-decoration:underline;font-weight:bold}
+#prefTools #setR{color:#92304a}
+#settings #setB{margin:0;padding:10px 16px;background:#ffefdb;border-top:1px solid #d9ccbd}
+#settings #setB>*{border-radius:10px;min-height:46px}
+#updates h2{font-size:20px;margin:14px 0 0}
+#updates p{line-height:1.4;margin:0;padding:12px 0;border-bottom:1px dashed #cfc1b4}
+#updates b{display:block}
+#updatesBack,#resetBox button{border-radius:10px}
+#resetBox{padding-top:12px}
+.bigb #prefBody .seg span,.bigb #prefNav button{font-size:16px;min-height:50px}
+@media(max-width:360px),(max-height:480px){#prefBody{padding:0 12px 8px}.prefs header{padding:7px 10px}.prefs header small{display:none}#updatesBtn{padding:0 7px}#settings #setB{padding:6px 12px}}
 #brief,#settings,#help{z-index:3;background:#241b2ecc}#brief .slip,#settings .slip,#help .slip{margin:auto}
 .kofi{display:grid;place-items:center;background:var(--yel);color:var(--ink);text-decoration:none;font-size:16px;text-align:center}
 fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:700}legend i{font-style:normal;font-weight:400}summary{padding:12px 0;font-weight:700;cursor:pointer}.seg.tick label{flex:1 1 40%}.tick :checked+span::before{content:'\2713\a0'}.seg.tick span{display:flex;align-items:center;justify-content:center}
@@ -314,8 +350,34 @@ fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:7
   <dt>Real</dt><dd>Streets, one-way roads, buildings and red light cameras, at half size.</dd>
   <dt>Made up</dt><dd>Shop names, people, Quick ride pay, U-turn spots and the $50 fines.</dd></dl><button class="cta" id="helpX" style="position:sticky;bottom:12px;box-shadow:0 14px 0 #ffdce2">Done</button></div></section>
 <section id="shop" hidden><div class="slip"><p class="hd"><b>Lobang Corner</b><span>Shop</span></p><h2 id="shopT"></h2><ul id="shopL"></ul><button class="cta" id="shopX" style="position:sticky;bottom:12px;box-shadow:0 14px 0 #ffdce2">Back to work</button></div></section>
-<section id="settings" hidden><div class="slip"><p class="hd"><b>Ministry of Cannot</b><span>Settings</span></p><div id="opts" style="margin-top:12px"></div>
-  <a class="cta kofi" id="kofi" target="_blank" rel="noopener" hidden>Buy me a coffee on Ko-fi</a>
+<section id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="prefTitle"><div class="prefs">
+  <header><div><small>KENA SAMAN</small><h2 id="prefTitle">Settings</h2></div>
+    <button id="updatesBtn" aria-expanded="false" aria-controls="updates">What’s new?</button>
+  </header>
+  <div id="prefNav" role="group" aria-label="Settings categories">
+    <button data-group="game">Game</button><button data-group="controls">Controls</button><button data-group="display">Display</button>
+  </div>
+  <div id="prefBody">
+  <div id="updates" hidden>
+    <h2>Latest changes</h2>
+    <p><b>Find your bus.</b> Tap Bus stop while walking in Career. The yellow ring marks the nearest stop, even when it’s off the minimap.</p>
+    <p><b>L-plate starts off.</b> New players steer and brake on their own. Turn on L-plate for help. Saved preferences stay the same.</p>
+    <p><b>Raffles Quay fix.</b> The purple pin now follows the assigned road when the route refreshes.</p>
+    <h2>Earlier updates</h2>
+    <p><b>Free bus rides.</b> Walk to a green B at any of 22 stops. Tap Board bus and pick a stop. The clock pauses during the ride.</p>
+    <p><b>Watch for traffic.</b> In Career, a nearby officer has a 15% chance to fine you $5 for dangerous jaywalking. No demerit points.</p>
+    <p><b>Career tips.</b> Short guides explain your first delivery and how to keep your licence.</p>
+    <p><b>Special orders.</b> Bonuses no longer move the destination pin. Older saved orders get corrected when you resume.</p>
+    <button class="alt" id="updatesBack">Back to Settings</button>
+  </div>
+    <div id="prefOptions">
+      <div id="opts"></div>
+      <div id="prefTools"><button id="setR">Reset settings</button><a class="kofi" id="kofi" target="_blank" rel="noopener" hidden>Buy me a coffee</a></div>
+      <div id="resetBox" hidden>Reset all settings to defaults? Your Career progress and scores will stay safe.
+        <div class="two"><button class="alt" id="resetNo">Cancel</button><button class="alt" id="resetYes">Reset</button></div>
+      </div>
+    </div>
+  </div>
   <div class="two" id="setB"><button class="alt" id="setH">Main page<small id="setS"></small></button><button class="cta" id="setX">Done</button></div></div></section>
 <section id="over" hidden><div class="slip"><p class="hd"><b id="oW"></b><span id="oH"></span></p><h2 id="oT"></h2><p id="oS" style="margin:0"></p><ul id="oL"></ul><p id="oR"></p><div id="goalB" hidden><p id="rankT" style="margin:12px 0 0;white-space:pre-line"></p><span class="bar"><i id="goalI"></i></span></div><div id="tom" hidden><p style="margin:12px 0 6px;font-weight:700">Ride for tomorrow</p><div class="seg" id="tomS" role="radiogroup" aria-label="Ride for tomorrow"></div><small>Deposit: $50 for the motorbike, $200 for the car. You get it back.</small></div><button class="cta" id="again">Ride again</button><button class="alt" id="easy">Too hard? Ride with an L-plate</button><button class="alt" id="shop2" hidden>Shop</button><div class="two"><button class="alt" id="brag">Copy result</button><button class="alt" id="homeb">Main page</button></div><textarea id="bragT" readonly hidden aria-label="Your result to copy"></textarea><a class="cta kofi" target="_blank" rel="noopener" hidden>Buy me a coffee on Ko-fi</a><small id="oB"></small></div></section>
 
@@ -324,7 +386,7 @@ await new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,300)
 /* ---------- settings: key, label, choices, default, hint ---------- */
 const KOFI='https://ko-fi.com/limkopi_';  // Luke's Ko-fi page. Make this '' to hide the buttons in Settings and on the result screen, for example in a copy for clients
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,OPT=[
-  // key, name, choices, default, short note, and where it goes: '' on top, 'tick' for on or off, 'more' under More settings, 'menu' on the start screen
+  // Menu options stay on the start screen. Tick options render as switches.
   ['mode','',[['quick','Quick ride'],['rpg','Career'],['tour','Explore']],'quick','','menu'],
   ['by','',[[0,'Walk'],[2,'Ride'],[3,'Drive']],2,'','menu'],  // how to move in Explore
   ['time','Time limit',[[300,'5 min'],[600,'10 min'],[0,'No limit']],300,'(Quick ride)'],
@@ -340,7 +402,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,OPT=[
   ['gfx','Graphics',[['auto','Auto'],['fast','Fastest'],['sharp','Sharpest']],'auto','(Fastest if it feels jerky)','more']],SET={};
 {let d={};try{d=JSON.parse(localStorage.getItem('kenasaman.set')||'null')||{gfx:localStorage.getItem('kenasaman.gfx')}}catch{}
   for(const[k,,c,v]of OPT)SET[k]=c.some(q=>q[0]===d[k])?d[k]:v;
-  try{if(!['set','best','rpg'].some(k=>localStorage.getItem('kenasaman.'+k)))SET.learn=2}catch{SET.learn=2}}  // the first time ever: start with the L-plate
+}
 
 /* ---------- tuning: change the feel of the game here ---------- */
 const RUN=300,GOAL=1000,SIGHT=17,ERP=2,REPAIR=50,KMH=2.2,LIMIT=24;
@@ -1740,7 +1802,9 @@ function path(e,s,d,t,walk){const te=E[t.e],p=on(e,s),outs_=walk?allOuts:outs;if
   if(!end)return{d:hypot(t.x-p.x,t.z-p.z)*1.5,pts:[[p.x,p.z],[t.x,t.z]],lost:1};
   const hops=[];let u=end.up;for(;u.up;u=u.up)hops.unshift(u);d=u.d;
   return{d:end.c,pts:[...cut(e,s,d>0?e.len:0),...hops.flatMap(o=>cut(o.e,o.d>0?0:o.e.len,o.d>0?o.e.len:0)),...cut(te,end.d>0?0:te.len,t.s)]}}
-const way=t=>{const P=S.p,q=surf(P.x,P.z),v=S.via;
+const way=t=>{
+  if(t===S.job)restoreJob(t);
+  const P=S.p,q=surf(P.x,P.z),v=S.via;
   if(foot()){const d=hypot(t.px-P.x,t.pz-P.z);if(d<24&&open(P.x,P.z,t.px,t.pz))return{d,pts:[[P.x,P.z],[t.px,t.pz]]};const r=path(q.e,clamp(q.s,0,q.e.len),1,t,true);r.pts.push([t.px,t.pz]);return r}
   if(!q.jn||!v||v.to!==q.n.id){const e=q.e,d=e.one||sin(P.h)*q.dx+cos(P.h)*q.dz>=0?1:-1;if(!q.jn)S.via={e,d,to:d>0?e.b:e.a};return path(e,clamp(q.s,0,e.len),d,t)}
   const r=path(v.e,v.d>0?v.e.len:0,v.d,t),p=r.pts;let b=1e9,k=1,c=p[0];  // then drop the part already behind the rider
@@ -1836,15 +1900,14 @@ const bonus=()=>S.rpg&&C.use<2?0:min(S.clean||0,S.rpg?10:5)*(S.rpg?.02:.1);
 const SP={cake:['Birthday cake!','Birthday cake. Don\u2019t bump it, and I pay','Cake: no bumps','Cake squashed'],kopi:['Kopi!','Kopi, full to the top. No hard braking, and I pay','Kopi: no hard braking','Kopi spilled'],ice:['Ice cream!','Ice cream! Come before the bar is empty, and I pay','Ice cream: beat the bar','Ice cream melted'],soup:['Hot soup!','Hot soup. Don\u2019t run, and I pay','Hot soup: no running','Soup spilled']},
   spoil=(k,q)=>{const j=S.job;if(j.sp===k&&!j.bad){j.bad=1;if(!q)say(`${SP[k][3]}. No extra pay.`)}};
 function restoreJob(j){
-  // Older special orders stored the bonus in x. Recover the lane position from the stop.
-  if(j.sp && j.extra==null){
-    const e=E[j.e];
-    j.extra=j.x;
-    j.x=on(e,j.s).x+j.nx*e.hw*.4;
-  }
+  // Migrate old bonuses before rebuilding the pin from the same road position as the route.
+  if(j.sp && j.extra==null)j.extra=j.x;
+  const e=E[j.e],p=on(e,j.s),offset=e.hw*.4;
+  j.x=p.x+j.nx*offset;
+  j.z=p.z+j.nz*offset;
   return j;
 }
-function arrive(){const j=S.job;S.hold=0;S.wt=0;S.still=-5;S.bye={...j,at:T};
+function arrive(){const j=S.job;S.way=null;S.hold=0;S.wt=0;S.still=-5;S.bye={...j,at:T};
   if(!j.food){const u=S.rpg&&WHEELS[C.use],m=u?u.drop:DROP,{t,d}=choose(HOME,...reach(m)),far=d>m[1]*.7;S.job={...t,food:1,from:j.t,pay:u?round((u.pay[0]+d*u.pay[1])*(1+rank()[2]/100)*(today().pay||1)*(S.el>DAY*.7&&today().eve||1)*2)/2:5*round(11+d*.125),tip:u?u.tip*(today().tip||1):70,tip0:u?u.tip*(today().tip||1):70,dec:u?u.tip*(today().tip||1)/(d/u.sp+9)*(has('bag')?.55:1):70/(d/11+9)};
     const q=S.job,sp=q.sp=S.n&&random()<.36?pick(foot()?['soup','ice']:['cake','ice','kopi']):'';if(sp)q.extra=u?max(.5,round(q.pay*.8)/2):5*round(q.pay*.08);pop(sp?SP[sp][0]:'Got the food!');buzz(60);say(sp?`Got the food! \u201c${SP[sp][1]} ${cash(q.extra)} more.\u201d`:`Got the food! \u201c${far?'Far a bit, but I pay well.':pick(['Boss, where are you ah?','Extra chilli got or not?','Soup don\u2019t spill hor.','I damn hungry, chiong please.','Lobby lift only, other one spoil.'])}\u201d`);tone(520,.09);tone(780,.14,.05,780,.09)}
   else{const m=(S.wet?1.5:1)*(1+bonus()),h=S.rpg?2:1,x=j.sp&&!j.bad&&!(j.sp==='ice'&&j.tip<=0)?j.extra:0,p=round(j.pay*m*h)/h+x,t=round(j.tip*h)/h,g=j.tip/j.tip0;S.n++;S.pay+=p;S.tips+=t;S.cash+=p+t;S.clean=(S.clean||0)+1;if(wheel()>1&&++HM.n>=5)win('clean');win('first');if(x&&/cake|kopi/.test(j.sp))win(j.sp);keepH();pop('+'+cash(p+t),1);buzz([50,70,50]);say(`+${cash(p+t)} \u201c${x?pick(['Perfect! Like that then correct.','Wah, still perfect!','Steady! Extra for you.']):g>.64?pick(['Soup still hot!','Wah, so fast.','Five stars!']):g>.2?pick(['Steady lah.','Can, can.','Thank you boss.']):pick(['Noodles become kueh.','Why so long?'])}\u201d${S.clean===1&&!(S.rpg&&C.use<2)&&!S.told1?` No saman, so your next pay is ${round(bonus()*100)}% more.`:''}`);S.told1=1;
@@ -2228,7 +2291,7 @@ function bigMap(){const P=S.p,j=S.job,e=$('bigC'),w=MW[2]-MW[0],h=MW[3]-MW[1],u=
     dot(x,z,5,'#d9143a',1.5);
     if(offset!==undefined)txt(name,x,z+offset,0,'#b00c2d');
   }
-  busPins(c,10,0);
+  busPins(c,false);
   if(S.tour)for(const q of TOUR){dot(q.x,q.z,8,S.tour.has(q)?'#3c9f70':'#fff',2.5);txt(q.t,q.x,q.z+16,0,'#241b2e')}else dot(j.x,j.z,11,j.food?'#7a3ff0':'#ffd21c',3);
   c.save();c.translate(P.x,P.z);c.rotate(PI-P.h);c.beginPath();c.moveTo(0,-15);c.lineTo(11,11);c.lineTo(0,5);c.lineTo(-11,11);c.closePath();c.lineWidth=4;c.strokeStyle='#241b2e';c.stroke();c.fillStyle='#fff';c.fill();c.restore();
   put('bigP',S.tour?'White dots mark places to find. Green dots mark places you’ve found.':S.rpg&&foot()?'Green B marks a free bus stop. Walk up and tap Board bus.':'Your ride is paused while the map is open.');put('bigT',S.tour?'Tap a street to go there':`${j.food?'Deliver to':'Pick up from'} ${j.t}, ${round(S.way.d/SQ/10)*10} m by road`);
@@ -2263,9 +2326,10 @@ const CARD={b:0,r:0,s:0};function hud(){busHud();if(tick%15===0){const r=$('job'
   const t=max(0,Math.ceil(S.t));put('clock',SET.time||S.t<1e6?floor(t/60)+':'+String(t%60).padStart(2,'0'):'Free');put('clockL',S.t<1e6?'COE expires':'No limit');$('time').classList.toggle('low',t<=30);
   if(S.tour){const n=S.near,q=n||S.next;put('jobK',n?'You are near':'Next place');put('jobT',q?.t||'');put('jobD',n?n.f:q?`${max(10,round(hypot(q.x-P.x,q.z-P.z)/SQ/10)*10)} m that way`:'');$('cmp').hidden=!!n||!q;if(!n&&q)$('cmp').style.transform=`rotate(${(-wrap(atan2(q.x-P.x,q.z-P.z)-yaw-LOOK.x)).toFixed(2)}rad)`}else put('jobK',S.hold>.05?(j.food?'Handing over':'Collecting'):`${j.food?'Deliver':'Pick up'} ${S.rpg?WHEELS[C.use].k:''}${j.food?'to':'from'}`),put('jobT',j.t),put('jobD',S.walk?'Walking to you. Stay there.':S.past?`${max(10,round(S.past/SQ/10)*10)} m behind you. Stop.`:j.food?`${far} m, pays ${cash(round(j.pay*(S.wet?1.5:1)*(1+bonus())*(S.rpg?2:1))/(S.rpg?2:1))} + ${cash(S.rpg?round(j.tip*2)/2:j.tip)} tip`:`${far} m`);
   $('jobX').hidden=!j.sp;if(j.sp){put('jobX',j.bad?SP[j.sp][3]:`${SP[j.sp][2]}, +${cash(j.extra)}`);$('jobX').className=j.bad?'bad':''}$('job').style.borderColor=j.food?'#7a3ff0':'';$('tip').style.width=(j.food?j.tip/j.tip0*100:S.hold/.8*100)+'%';$('hud').classList.toggle('seen',S.see);$('lite').className=S.lite>=0&&!foot()?'a'+S.lite:'';const v=round(abs(P.f)*KMH);put('kmh',String(v));put('lim',String(S.lim));put('zn',S.road||'km/h');$('spd').classList.toggle('fast',v>S.lim+2);put('lic',`${S.pts} of ${LIMIT} points`);$('lic').style.setProperty('--p',S.pts/LIMIT*100+'%');
-  if(tick%3)return;const c=mx;c.setTransform(1,0,0,1,0,0);c.fillStyle='#ded6cd';c.fillRect(0,0,208,208);c.translate(104,122);c.rotate(P.h-PI);c.scale(1.45,1.45);c.translate(-P.x,-P.z);c.drawImage(base,MW[0],MW[1],MW[2]-MW[0],MW[3]-MW[1]);trail(c,4);busPins(c,6,P.h-PI);
+  if(tick%3)return;const c=mx;c.setTransform(1,0,0,1,0,0);c.fillStyle='#ded6cd';c.fillRect(0,0,208,208);c.translate(104,122);c.rotate(P.h-PI);c.scale(1.45,1.45);c.translate(-P.x,-P.z);c.drawImage(base,MW[0],MW[1],MW[2]-MW[0],MW[3]-MW[1]);trail(c,4);
   for(const a of A){c.fillStyle='#d9143a55';c.beginPath();c.arc(a.x,a.z,SIGHT,0,TAU);c.fill();c.fillStyle='#d9143a';c.beginPath();c.arc(a.x,a.z,4,0,TAU);c.fill()}
   if(S.tour)for(const q of TOUR){c.fillStyle=S.tour.has(q)?'#3c9f70':'#fff';c.strokeStyle='#241b2e';c.lineWidth=2;c.beginPath();c.arc(q.x,q.z,5.5,0,TAU);c.fill();c.stroke()}else{const k=min(1,56/max(d,1));c.fillStyle=j.food?'#7a3ff0':'#ffd21c';c.strokeStyle='#241b2e';c.lineWidth=2;c.beginPath();c.arc(P.x+(j.x-P.x)*k,P.z+(j.z-P.z)*k,6.5,0,TAU);c.fill();c.stroke();}
+  busPins(c,true);
   c.setTransform(1,0,0,1,104,122);c.fillStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(0,-14);c.lineTo(10,11);c.lineTo(0,5);c.lineTo(-10,11);c.closePath();c.stroke();c.fill()}
 
 /* ---------- sound: small synthesised blips ---------- */
@@ -2359,11 +2423,22 @@ const onWheels=()=>{const h=$('hud').classList;h.toggle('rpg',!!S.rpg);h.toggle(
 /* Explore: change between walking, riding and driving on the spot */
 function via(w){if(!S.tour||w===S.w)return;const P=S.p,q=surf(P.x,P.z),g=sin(P.h)*q.dx+cos(P.h)*q.dz<0?-1:1,n=S.near;S.w=SET.by=w;keep();if(q.d<(w?14:1.2))putOn(q,g);else Object.assign(S,{pw:null,pq:null,pm:0});S.near=n;P.vx=P.vz=P.f=0;letGo();onWheels();say(`You are ${w?w>2?'driving':'riding':'walking'} now. ${UP} to ${w?'go':'walk'}.`,0,1)}
 $('by').onclick=e=>{const w=e.target.dataset?.w;if(w!==undefined)via(+w)};
-function busPins(c,r,rotation){
-  if(!S.rpg||!foot())return;
-  for(const b of busStops){
-    if(r===6&&busDist(b,S.p)>110)continue;
-    c.save();c.translate(b.x,b.z);c.rotate(-rotation);
+function busPins(c,mini){
+  if(!S.rpg||!foot()||!busStops.length)return;
+  const near=nearestBus();
+  for(const b of mini?[near]:busStops){
+    const r=mini?16:b===near?19:12;
+    c.save();
+    if(mini){
+      if(busDist(b,S.p)<=9){c.restore();continue}
+      // Pin the nearest stop to the circular rim even when it is off-screen.
+      const point=c.getTransform().transformPoint(b);
+      const x=point.x-104,z=point.y-104,k=min(1,80/max(1,hypot(x,z)));
+      c.setTransform(1,0,0,1,104+x*k,104+z*k);
+    }else c.translate(b.x,b.z);
+    if(b===near){
+      c.fillStyle='#ffd21c';c.beginPath();c.arc(0,0,r+4,0,TAU);c.fill();
+    }
     c.fillStyle='#00675f';c.strokeStyle='white';c.lineWidth=1.5;
     c.beginPath();c.arc(0,0,r,0,TAU);c.fill();c.stroke();
     c.fillStyle='white';c.font='bold '+r*1.5+'px sans-serif';
@@ -2378,13 +2453,20 @@ function busHud(){
   if(btn.hidden)return;
   const b=nearestBus(),P=S.p,d=busDist(b,P);
   const arrow='↑↗→↘↓↙←↖'[round((P.h-atan2(b.x-P.x,b.z-P.z))*4/PI)&7];
-  put('busBtn',d<=9?'Board bus':arrow+' Bus '+Math.ceil(d/SQ)+' m');
+  put('busBtn',d<=9?'Board bus':arrow+' Bus stop '+Math.ceil(d/SQ)+' m');
 }
 let busTrip=null;
 $('busBtn').onclick=()=>{
   if(cfg||mode!=='play'||!S.rpg||!foot())return;
   const from=nearestBus();
-  if(busDist(from,S.p)>9){show('map');return}
+  if(busDist(from,S.p)>9){
+    show('map');
+    const p=S.p,v=mapViewport;
+    put('bigP','Nearest bus stop · B'+from.id+' '+from.name+'. Walk to the green B with the yellow ring.');
+    mapZoom(min(1.5,(v.clientWidth-68)/max(1,abs(p.x-from.x)),(v.clientHeight-68)/max(1,abs(p.z-from.z))));
+    mapCenter({x:(p.x+from.x)/2,z:(p.z+from.z)/2});
+    return;
+  }
   const list=$('busList');
   list.replaceChildren();list.hidden=false;$('busMap').hidden=true;
   put('busTitle','B'+from.id+' · '+from.name);
@@ -2518,6 +2600,8 @@ addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
   const code=e.code,esc=code==='Escape';
   if(cfg){
+    if(esc&&!e.repeat&&cfg==='settings'&&!$('resetBox').hidden){$('resetNo').click();return}
+    if(esc&&!e.repeat&&cfg==='settings'&&!$('updates').hidden){toggleUpdates(false);return}
     if(esc&&!e.repeat)$({transit:'busX',brief:'briefX',help:'helpX',settings:'setX',shop:'shopX'}[cfg]).click();
     return;
   }
@@ -2558,8 +2642,32 @@ function graphics(g){gfx=g;was=0;settle=3;slow=.016;setLevel(g==='fast'?3:g==='s
 function apply(){mute=!SET.sound;still=!SET.flash;document.body.classList.toggle('bigb',!!SET.size);document.body.classList.toggle('lefty',SET.hand==='l');if(gfx!==SET.gfx&&!(gfx==='done'&&SET.gfx==='auto'))graphics(SET.gfx);}
 const keep=()=>{try{localStorage.setItem('kenasaman.set',JSON.stringify(SET))}catch{}};
 const chips=k=>OPT.find(o=>o[0]===k)[2].map(([v,t],i)=>`<label><input type="radio" name="o-${k}" id="o-${k}-${i}" value="${i}"${SET[k]===v?' checked':''}><span>${t}</span></label>`).join('');
-const segs=L=>L.map(([k,l,c,,h])=>`<fieldset><legend>${l} <i>${h||''}</i></legend><div class="seg">${c.map(([v,t],i)=>`<label><input type="radio" name="o-${k}" id="o-${k}-${i}" value="${i}"${SET[k]===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`).join('');
-function rows(){const at=w=>OPT.filter(o=>(o[5]||'')===w),open=$('more')?.open;$('opts').innerHTML=segs(at(''))+`<div class="seg tick">${at('tick').map(([k,l])=>`<label><input type="checkbox" name="o-${k}" id="o-${k}"${SET[k]?' checked':''}><span>${l}</span></label>`).join('')}</div><details id="more"${open?' open':''}><summary>More settings</summary>${segs(at('more'))}<button class="alt" id="setR">Reset settings</button></details>`}
+const groups={game:['time','pace','strict','sound','buzz'],controls:['learn','steer','hand','size'],display:['gfx','flash']};
+const notes={
+  time:'Quick ride only. Applies on your next ride.',
+  pace:'Sets the pace of the whole game.',
+  strict:'“Every time” extends police reach citywide.',
+  learn:'Helps you steer, brake and follow walking routes.',
+  hand:'Choose which side the joystick sits on.',
+  size:'Enlarge buttons and text.',
+  gfx:'Try Fastest if the game feels jerky.',
+  flash:'Switch off for less motion.'
+};
+let prefGroup='game';
+function rows(group=prefGroup){
+  prefGroup=group;
+  for(const btn of $('prefNav').children)btn.setAttribute('aria-pressed',btn.dataset.group===group);
+  $('opts').innerHTML=groups[group].map(k=>{
+    const option=OPT.find(o=>o[0]===k);
+    if(!option)return '';
+    const label=option[1],hint=notes[k]||'';
+    if(option[5]==='tick')return `<label class="switch"><span>${label}<small>${hint}</small></span><input type="checkbox" name="o-${k}" id="o-${k}" ${SET[k]?'checked':''}></label>`;
+    return `<fieldset><legend>${label} <i>${hint}</i></legend><div class="seg">${chips(k)}</div></fieldset>`;
+  }).join('');
+  $('resetBox').hidden=true;
+  $('prefBody').scrollTop=0;
+}
+$('prefNav').onclick=e=>{if(e.target.dataset.group)rows(e.target.dataset.group)};
 $('menu').onchange=$('opts').onchange=e=>{const t=e.target,k=t.name.slice(2),o=OPT.find(q=>q[0]===k);SET[k]=t.type==='checkbox'?t.checked?+(t.dataset.v||1):0:o[2][+t.value][0];keep();apply();if(mode==='menu'){if(k!=='mode'){fresh();newJob(40,130)}title()}};
 // Small pixel sprites for the three ways to explore.
 const travelSprites={
@@ -2614,7 +2722,19 @@ const title=()=>{
   $('lpl').hidden=m==='tour'||m==='rpg'&&!C.use;$('lp').checked=!!SET.learn;$('anew').hidden=!sv;put('anew','New game');
   put('lead',m==='tour'?'Roam Singapore without orders, timers or fines.':m==='rpg'?sv?`Saved game: day ${C.day}${C.now?', '+hour(C.now.t):''}. You have ${cash(C.cash)}. ${C.now?`You are ${C.use?'on a '+WHEELS[C.use].n.toLowerCase():'on foot'}.`:C.use>1?`Today\u2019s ${WHEELS[C.use].n.toLowerCase()} costs ${cash(WHEELS[C.use].c)}.`:''}`:'Start on foot with nothing. Buy a bicycle, then rent a motorbike or a car.':`Earn ${cash(GOAL)} for your COE. ${SET.time?`You have ${SET.time/60} minutes.`:'No time limit.'}${(SET.learn?bestL:best)?` Your best: ${cash(SET.learn?bestL:best)}.`:''}`);
   if(!$('go').disabled)put('go',m==='rpg'?C.now?'Keep going':sv?`Start day ${C.day}`:'Start walking':'Start riding')};
-function settings(open){if(open){$('setH').hidden=mode!=='pause';put('setS',S.rpg?'your game is saved':S.tour?'':'ends this ride');$('opts').innerHTML='';rows()}panel('settings',open)}
+function toggleUpdates(open){
+  $('updates').hidden=!open;
+  $('prefOptions').hidden=$('prefNav').hidden=open;
+  $('resetBox').hidden=true;
+  $('updatesBtn').setAttribute('aria-expanded',String(open));
+  put('updatesBtn',open?'Settings':'What’s new?');
+  put('prefTitle',open?'Updates':'Settings');
+  $('prefBody').scrollTop=0;
+  if(!open)$('updatesBtn').focus({preventScroll:true});
+}
+$('updatesBtn').onclick=()=>toggleUpdates($('updates').hidden);
+$('updatesBack').onclick=()=>toggleUpdates(false);
+function settings(open){if(open){$('setH').hidden=mode!=='pause';put('setS',S.rpg?'your game is saved':S.tour?'':'ends this ride');rows('game')}else if(!$('updates').hidden)toggleUpdates(false);panel('settings',open)}
 $('anew').onclick=()=>{if($('anew').textContent==='New game')return put('anew','Tap again to erase the saved game');C={...C0,own:[0],gear:[]};try{localStorage.removeItem('kenasaman.rpg')}catch{}title()};
 function pauseHome(){
   if(S.rpg)saveC();
@@ -2624,7 +2744,13 @@ function pauseHome(){
 $('finish').onclick=over;
 $('pauseHome').onclick=pauseHome;
 $('cog').onclick=$('cog2').onclick=()=>settings(true);$('setX').onclick=()=>settings(false);$('setH').onclick=()=>{settings(false);pauseHome()};
-$('opts').onclick=e=>{if(e.target.id!=='setR')return;for(const[k,,,v]of OPT)SET[k]=v;keep();apply();rows();if(mode==='menu'){fresh();newJob(40,130);title()}};
+$('setR').onclick=()=>{$('resetBox').hidden=false;$('resetNo').focus();$('prefBody').scrollTop=$('prefBody').scrollHeight};
+$('resetNo').onclick=()=>{$('resetBox').hidden=true;$('setR').focus()};
+$('resetYes').onclick=()=>{
+  for(const[k,,,v,,where]of OPT)if(where!=='menu')SET[k]=v;
+  keep();apply();rows();$('prefNav').querySelector('[aria-pressed=true]').focus();
+  if(mode==='menu'){fresh();newJob(40,130);title()}
+};
 if(KOFI)for(const a of document.querySelectorAll('.kofi')){a.href=KOFI;a.hidden=false}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play'&&!cfg)show('pause');else releaseControls();ac?.suspend()}else ac?.resume()});
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(S.rpg)saveC();try{sessionStorage.setItem('kenasaman.lost',SET.mode)}catch{}const again=()=>location.reload();document.hidden?document.addEventListener('visibilitychange',again,{once:true}):setTimeout(again,250)});
