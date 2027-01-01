@@ -617,7 +617,8 @@ fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0 0 4px;font-weight:7
 <small id="criteria"></small>
 <form id="submitScore" hidden><label for="alias">Public nickname</label>
 <div class="pair"><input id="alias" required maxlength="16" placeholder="KopiBoss" autocomplete="off"><button id="postScore">Post score</button></div>
-<small>Your best score and nickname appear on both boards.</small></form>
+<small><span id="scope"></span></small></form>
+<label><input type="checkbox" id="autoShare" style="width:auto"> Auto-post future scores after I post once</label>
 <details id="localRuns" hidden><summary>My last 10 results · this browser</summary><div id="runList"></div></details>
 <div id="boardStatus" role="status"></div><ol id="scores"></ol>
 <small>Top 25 · Weeks start Monday, Singapore time. Your rank follows this browser.</small>
@@ -3830,7 +3831,7 @@ function start(m='quick',visit=false){audio();keep();if(mode!=='menu')HERE=null;
   if(w&&E[w.job?.e])S.job=restoreJob(w.job);else if(!S.tour)newJob(45,220);if(foot()&&!w&&!visit)putOn(surf(S.p.x,S.p.z));onWheels();LOOK.x=LOOK.y=0;yaw=S.p.h;pull=1;show('play');if(S.rpg)saveC();say(hi||(S.tour?`${surf(S.p.x,S.p.z).e.name}! ${UP} to ${foot()?'walk':'go'}. Tap Map to go elsewhere.`:foot()?`${UP} to walk. The big arrow shows where your order is.`:`${UP} to go. Follow the arrow, then stop beside the person.`),5200,1);careerBrief()}
 /* the end of a working day: pay for petrol, then a payslip, then choose the ride for tomorrow */
 const scoreResult=(()=>{
-// Only contact Firebase when the player opens the leaderboard.
+// Players can opt into automatic posting after choosing a nickname.
 const board=$('board'),boardMode=$('boardMode'),period=$('period'),nick=$('alias');
 let connected,entry,viewId=0;
 const weekId=()=> 'w'+Math.floor((Date.now()+288000000)/604800000);
@@ -3848,6 +3849,52 @@ for(const m of Object.keys(recentRuns))try{
   const list=JSON.parse(localStorage.getItem('kenasaman.runs.'+m));
   if(Array.isArray(list))recentRuns[m]=list.filter(r=>Number.isFinite(r?.cents)).slice(0,10);
 }catch{}
+const auto=$('autoShare'),pending={};
+let publicName='';
+try{
+  publicName=localStorage.getItem('kenasaman.nick')||'';
+  auto.checked=localStorage.getItem('kenasaman.autoShare')==='yes';
+  for(const mode of ['quick','rpg']){
+    const r=JSON.parse(localStorage.getItem('kenasaman.pending.'+mode));
+    if(r?.mode===mode&&Number.isInteger(r.cents)&&r.cents>0)pending[mode]=r;
+  }
+}catch{}
+function rememberChoice(){
+  try{localStorage.setItem('kenasaman.autoShare',auto.checked?'yes':'no')}catch{}
+}
+auto.onchange=rememberChoice;
+function queueScore(r){
+  pending[r.mode]=r;
+  try{localStorage.setItem('kenasaman.pending.'+r.mode,JSON.stringify(r))}catch{}
+}
+async function publish(candidate,name){
+  const {db,store,uid}=await (connected??=connectScores().catch(e=>{connected=null;throw e}));
+  const list=k=>db.collection(store,'leaderboards',candidate.mode,'periods',k,'scores');
+  const refs=(candidate.week===weekId()?[candidate.week,'all']:['all']).map(k=>db.doc(list(k),uid));
+  const changed=await db.runTransaction(store,async tx=>{
+    const old=await Promise.all(refs.map(ref=>tx.get(ref)));
+    let count=0;
+    old.forEach((v,i)=>{
+      if(!v.exists()||v.data().cents<candidate.cents){
+        tx.set(refs[i],{name,cents:candidate.cents,updated:db.serverTimestamp()});count++;
+      }
+    });
+    return count;
+  });
+
+  return changed?'Shared globally. ':'Global best kept. ';
+}
+async function syncScore(r){
+  if(!auto.checked||!publicName||!r)return;
+  try{
+    const status=await publish(r,publicName);
+    if(entry===r)put('resultBoard',status+'View rankings');
+    if(board.open&&boardMode.value===r.mode)standings();
+  }catch{
+    if(entry===r)put('resultBoard','Not shared · Retry on leaderboard');
+  }
+}
+window.addEventListener('online',()=>Object.values(pending).forEach(syncScore));
 function scoreResult(mode,value,previous,reason=''){
   const runs=recentRuns[mode];
   runs.unshift({cents:round(value*100),trips:S.n,suspended:!!S.sus,time:Date.now()});
@@ -3855,10 +3902,15 @@ function scoreResult(mode,value,previous,reason=''){
   let saved=true;
   try{localStorage.setItem('kenasaman.runs.'+mode,JSON.stringify(runs))}catch{saved=false}
   entry=!reason&&value>0?{mode,cents:round(value*100),week:weekId()}:null;
+  if(entry){
+    const old=pending[mode];
+    if(old?.week===entry.week&&old.cents>=entry.cents)entry=old;
+    else queueScore(entry);
+  }
   const card=$('recordCard'),record=value>previous;
   card.hidden=false;
   card.classList.toggle('win',!!entry&&record);
-  put('resultBoard',entry?'Post my score →':'Global leaderboard');
+  put('resultBoard',entry?(auto.checked&&publicName?'Sharing… View rankings':'Share my best globally →'):'Global leaderboard');
   if(!entry){
     put('recordTitle',saved?'Saved on this browser':'Session only');
     put('recordCash',cash(value));
@@ -3868,6 +3920,7 @@ function scoreResult(mode,value,previous,reason=''){
   put('recordTitle',record?(previous?'★ New personal best ★':'★ First score ★'):value===previous?'Best score matched!':'Your score');
   put('recordCash',dollars(entry.cents));
   put('recordGap',!previous?'Make your mark on the leaderboard!':record?'Shiok! Up '+dollars(round((value-previous)*100))+' on your best.':value===previous?'Can you beat it next time?':'Only '+dollars(round((previous-value)*100))+' off your best.');
+  syncScore(entry);
   if(record&&!still&&!calm&&card.animate){
     for(let i=0;i<24;i++){
       const bit=document.createElement('i');
@@ -3888,10 +3941,17 @@ async function standings(post=false){
     return row;
   }));
   const id=++viewId,m=boardMode.value,w=weekId(),key=period.value==='all'?'all':w;
-  const candidate=entry?.mode===m&&entry.week===w?entry:null;
+  const current=pending[m]?.week===w?pending[m]:null;
+  const cents=round((m==='quick'?max(best,bestL):C.best)*100);
+  const candidate=key==='all'&&cents>(current?.cents||0)?{mode:m,cents}:current;
+  put('scope',candidate?.week?'Public nickname and score on both boards.':'Saved personal best · All time only.');
+
+
   $('submitScore').hidden=!candidate;
+  auto.parentElement.hidden=!candidate&&!publicName;
   put('criteria',m==='quick'?'5-minute games · Normal or faster · Valid licence':'Best day after costs · Includes first shifts');
   put('postScore',candidate?'Post '+dollars(candidate.cents):'Post score');
+  if(!candidate&&cents>0)$('criteria').textContent+=' · Select All time to share your saved best.';
   $('scores').replaceChildren();
   put('boardStatus',post?'Saving…':'Loading…');
   $('postScore').disabled=true;
@@ -3901,19 +3961,11 @@ async function standings(post=false){
     const list=k=>db.collection(store,'leaderboards',m,'periods',k,'scores');
     if(post&&candidate){
       const name=nick.value.trim();
-      const refs=[w,'all'].map(k=>db.doc(list(k),uid));
-      const changed=await db.runTransaction(store,async tx=>{
-        const old=await Promise.all(refs.map(ref=>tx.get(ref)));
-        let count=0;
-        old.forEach((v,i)=>{
-          if(!v.exists()||v.data().cents<candidate.cents){
-            tx.set(refs[i],{name,cents:candidate.cents,updated:db.serverTimestamp()});count++;
-          }
-        });
-        return count;
-      });
+      message=await publish(candidate,name);
+      if(id!==viewId)return;
+      publicName=name;
       try{localStorage.setItem('kenasaman.nick',name)}catch{}
-      message=changed?'Score saved. ':'Best score kept. ';
+      rememberChoice();
     }
     const [top,own]=await Promise.all([db.getDocsFromServer(db.query(list(key),db.orderBy('cents','desc'),db.limit(25))),db.getDocFromServer(db.doc(list(key),uid))]);
     let rank=0,prev,personal='';
@@ -3942,7 +3994,7 @@ async function standings(post=false){
 }
 function openBoard(mode){
   boardMode.value=mode==='quick'?'quick':'rpg';
-  try{nick.value=localStorage.getItem('kenasaman.nick')||''}catch{}
+  nick.value=publicName;
   board.showModal();board.scrollTop=0;standings();
 }
 $('leaders').onclick=()=>{entry=null;openBoard(SET.mode)};
